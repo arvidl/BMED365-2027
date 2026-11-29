@@ -105,7 +105,8 @@ dependencies = [
     "transformers<5; sys_platform == 'darwin' and platform_machine == 'x86_64'",  # 5.x needs torch>=2.6
     "torch>=2.6; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "torchvision>=0.21; sys_platform != 'darwin' or platform_machine != 'x86_64'",
-    "tensorflow>=2.18; sys_platform != 'darwin' or platform_machine != 'x86_64'",
+    "tensorflow[and-cuda]>=2.18; sys_platform == 'linux'",
+    "tensorflow>=2.18; sys_platform == 'win32' or (sys_platform == 'darwin' and platform_machine != 'x86_64')",
     "numpy>=2; sys_platform != 'darwin' or platform_machine != 'x86_64'",
     "streamlit>=1.60.0",
 ]
