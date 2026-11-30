@@ -195,7 +195,7 @@ Artificial intelligence (AI) and machine learning are increasingly transforming 
 
 \subsection{The Course's Place in the Curriculum}
 
-BMED365 is an elective course worth 10 ECTS credits offered to students with interest in AI in a biomedical and health-related context. The course consists of two blocks: Block 1 (January) covers foundational AI and computational medicine, and Block 2 (February) includes additional labs on computational imaging and modeling.
+BMED365 is an elective course worth 10 ECTS credits offered to students with interest in AI in a biomedical and health-related context. The course consists of two blocks: Block 1 (January) covers foundational AI and computational medicine, and Block 2 (February) includes additional labs on computational imaging and modeling. For an overarching narrative guide connecting all 89 notebooks, the Kiwi 7\,T MRI red thread, and the assessments, see the open-access \href{https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/bmed365-2027-hands-on-companion.pdf}{\emph{BMED365-2027 Hands-On Course Companion}} (inspired by \citealp{lundervold2027handson}, with companion code at \url{https://github.com/arvidl/medAI-hands-on}).
 
 \subsection{Learning Outcomes}
 
@@ -245,7 +245,7 @@ The course is organized in two blocks. \textbf{Block 1} covers four laboratories
 \midrule
 \multicolumn{4}{l}{\textit{Block 1}} \\
 \midrule
-Quick Start & AI-assisted Python & Intro to Python and AI tools & 4 \\
+Quick Start & AI-assisted Python & Python, Colab pre-work \& Tue 12 Jan clinic & 4 \\
 Lab 0 & Machine Learning & ML with scikit-learn and PyCaret & 6 \\
 Lab 1 & Network Science & Graph theory and PSN with NetworkX & 6 \\
 Lab 2 & Deep Learning & CNN and neural networks with PyTorch & 8 \\
@@ -263,13 +263,13 @@ Individual Project & Topic of Choice & Digital poster and speed presentation & 1
 
 \subsection{Quick Start: AI-Assisted Python Programming}
 
-The quick start course is designed for students without prior programming experience. It provides a practical introduction to:
+The quick start course is designed for students without prior programming experience. Beginners are encouraged to complete Modules~1--2 in Google Colab (30--45~min, zero setup) during Week~1 before Lab~0 and Lab~1, and then join the live \textbf{Tuesday 12 January} hands-on workshop and debugging clinic. It provides a practical introduction to:
 
 \begin{itemize}[nosep]
-    \item Google Colab and Jupyter Notebooks
+    \item Google Colab and Jupyter Notebooks (zero installation)
     \item Python basics: variables, data types, lists, functions
-    \item AI as a programming partner (Gemini/ChatGPT)
-    \item Preview of Lab 0 (classification) and Lab 1 (networks)
+    \item AI as a programming partner with \emph{Productive Friction} (Centaur, Cyborg, and Conjurer collaboration modes)
+    \item Auditing plausible silent AI bugs and previewing Lab 0 (classification) and Lab 1 (networks)
 \end{itemize}
 
 \subsection{Lab 0: Machine Learning (ML)}
@@ -286,7 +286,7 @@ Lab 0 provides a practical introduction to machine learning with focus on classi
 \midrule
 01 & Simple examples & Features, labels, training, testing, decision trees \\
 02 & Binary classification & Confusion matrix, ROC, precision, recall, F1-score \\
-03 & PyCaret quick guide & AutoML for rapid prototyping \\
+03 & PyCaret quick guide & AutoML for rapid prototyping (optional; local \texttt{uv} Python~3.11) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -466,7 +466,7 @@ Lab 4 introduces computational imaging with focus on medical imaging modalities,
 03 & IMC intro & Introduction to Imaging Mass Cytometry \\
 \midrule
 -- & \texttt{mpMRI-glioma/} & Multiparametric brain tumor MRI (MONAI \& 3D BraTS segmentation) \\
-00--06 & \texttt{Kiwi-challenge/} & \textbf{7\,T MRI 3D Seed Challenge:} \texttt{DICOM$\to$NIfTI/BIDS} (\texttt{00}), 3D exploration (\texttt{01--02}), classical/deep paradigms \& semi-verifiability (\texttt{03}), interactive 3D GT + \texttt{STAPLE} inter-rater (\texttt{03b}), 3D semantic vs.\ instance/Panoptic \texttt{U-Net} (\texttt{04}), live \texttt{SAM\,2.1}/\texttt{MedSAM} foundation models (\texttt{05}), frontier AI capstone (\texttt{3D SSL}, \texttt{U-Mamba}, Diffusion, \texttt{LTN}; \texttt{06}), printable \texttt{docs/} guides, \& wet-lab GT protocols \\
+00--07 & \texttt{Kiwi-challenge/} & \textbf{7\,T MRI 3D Seed Challenge:} \texttt{DICOM$\to$NIfTI/BIDS} (\texttt{00}), 3D exploration (\texttt{01--02}), classical/deep paradigms \& semi-verifiability (\texttt{03}), interactive 3D GT + \texttt{STAPLE} inter-rater (\texttt{03b}), 3D semantic vs.\ instance/Panoptic \texttt{U-Net} (\texttt{04}), live \texttt{SAM\,2.1}/\texttt{MedSAM} foundation models (\texttt{05}), frontier AI capstone (\texttt{3D SSL}, \texttt{U-Mamba}, Diffusion, \texttt{LTN}; \texttt{06}), differentiable Neurosymbolic AI deep dive (\texttt{07}), 6-notebook Neurosymbolic IMRAD report \& canonical reslicing study, printable \texttt{docs/} guides, \& wet-lab GT protocols \\
 -- & \texttt{IMC-example/} & Multiplexed \texttt{.mcd} tissue imaging pipeline (\texttt{readimc}) \\
 \bottomrule
 \end{tabular}
@@ -1059,16 +1059,18 @@ The following topics may be covered in the exam:
 \toprule
 \textbf{Week} & \textbf{Date} & \textbf{Time} & \textbf{Activity} & \textbf{Location} \\
 \midrule
-1 & Mon 04.01 & 10:15--14:00 & Intro, SW installation & 9a110bp \\
+1 & Mon 04.01 & 10:15--14:00 & Intro, SW setup, Quick Start pre-work & 9a110bp \\
 1 & Wed 06.01 & 14:15--16:00 & Tools, team, Lab 0 & 9a110bp \\
 1 & Fri 08.01 & 10:15--13:00 & Lab 0, Lab 1 & 9a110bp \\
-2 & Tue 12.01 & 09:15--13:00 & Quick Start AI-Python & 9a110bp \\
+2 & Tue 12.01 & 09:15--13:00 & Quick Start AI-Python \& debugging clinic & 9a110bp \\
 2 & Fri 15.01 & 08:15--13:00 & Lab 2 (Deep Learning) & 9a110bp \\
 3 & Tue 19.01 & 08:15--12:00 & Lab 3 (GenAI+LLM) & 9a110bp \\
 3 & Tue 19.01 & 13:15--16:00 & Team project guidance & 9a110bp \\
 4 & Mon 25.01 & 10:15--12:00 & Imaging motivation & 9a110bp \\
 4 & Tue 26.01 & 08:15--10:00 & Team presentations & Aud 4 \\
+4 & Thu 28.01 & 16:00 & \textbf{Team report PDF deadline} & MittUiB \\
 6 & Mon 08.02 & 08:15--10:00 & Lab 4 (Comp.\ imaging) & 9a110bp \\
+6 & Tue 09.02 & 23:59 & \textbf{Individual poster PDF deadline} & MittUiB \\
 6 & Wed 10.02 & 08:15--12:00 & Speed poster presentations & 9a110bp \\
 7 & Mon 15.02 & 08:15--10:00 & Modelling motivation & 9a110bp \\
 7 & Fri 19.02 & 08:15--10:00 & Lab 5 (Comp.\ modeling) & 9a110bp \\
