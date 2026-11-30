@@ -45,11 +45,19 @@ BMED365 is an opportunity to acquire valuable skills and insights in the use of 
 All course material is openly available at [this](https://github.com/arvidl/BMED365-2027) GitHub repository.
 
 #### For Enrolled Students
-**Note**: Students enrolled in the course will find additional practical information on [MittUiB](https://mitt.uib.no/courses/62278).
+**Note**: Students enrolled in the course will find additional practical information, announcements, and the **course Discord invite link** (used for live Q&A and team project channels) on [MittUiB](https://mitt.uib.no/courses/62278).
 
 -  For **academic questions** about the course, contact course coordinator [Arvid Lundervold](https://www.uib.no/en/persons/Arvid.Lundervold) (UiB).
 
 - For **practical or administrative inquiries**, contact the Studies Section at the Department of Biomedicine at studie.biomed@uib.no
+
+#### Start Here — Minimum Path for Beginners
+> **New to Python or AI? You do *not* need to complete all 89 notebooks!**
+> 1. **Zero-install start:** Click any **Open in Colab** badge to run notebooks in your browser with a free GPU (local `uv` setup is optional; see [Running Jupyter Notebooks](#running-jupyter-notebooks)).
+> 2. **Optional conceptual warm-up (before Week 1):** Browse [AI and Health – Introduction](./AI-and-health-intro/README.md) (3 short, gentle notebooks on what AI/ML/DL are).
+> 3. **Week 1 Python pre-work → Week 2 live clinic:** If you are new to Python, try Modules 1–2 (~30–45 min) of [**Quick Start: AI-Assisted Python**](./Lab-QuickStart/README.md) in Google Colab during Week 1 alongside Lab 0 and Lab 1; we then meet live on **Tue 12 Jan** for the full hands-on Python & debugging clinic.
+> 4. **Follow the priority tiers:** Focus on **Core** notebooks first (marked in each lab's README) and treat **Optional / Extended** notebooks as self-study or Block 2 Individual Project inspiration.
+> 5. **Ask questions early:** Join the course Discord server via the invite link on [MittUiB](https://mitt.uib.no/courses/62278).
 
 
 <img src="./assets/cc_by_sa.png" width="75"> The course content is offered under a <b><a href="http://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></b> license unless otherwise stated.
@@ -70,21 +78,23 @@ All course material is openly available at [this](https://github.com/arvidl/BMED
 
 | Week | Date       | Time           | Activity                                                        | Lecturer | Location | Block         |
 |------|------------|----------------|------------------------------------------------------------------|----------|----------|---------------|
-| 1    | Mon 04.01.2027 | 10:15–14:00    | [Information](https://docs.google.com/presentation/d/e/2PACX-1vSUzLJUH1Z6uY9AmtnNFlLCQTLi7LGWe9CUlPs0W9Q1i_DpJQo5cm7Nzb09oj_iww_faonos6sKBtuv/pub?start=false&loop=false&delayms=3000), motivation [[medAI](https://docs.google.com/presentation/d/e/2PACX-1vRW8OpEevf4C4PbwzrjgNwWpyDabl8VWC8hJp6JUKTEf5w4RgoNxYBY5ZLshtYJY-NiMss83I-tfxZ1/pub?start=false&loop=false&delayms=3000)] [[CompMed](https://docs.google.com/presentation/d/e/2PACX-1vS6pP64igWpk-58UbNE5QtN2XLsrEyNVLsn8rBy8ef-CkKKZhlJeuIvUhKfxHsXju9Qdrv4sjnHXb_i/pub?start=false&loop=false&delayms=3000)] [[Kiwi teaser](https://github.com/arvidl/BMED365-2027/blob/main/Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf)], [SW installation](https://github.com/arvidl/BMED365-2027/blob/main/Lab-QuickStart/README.md) and practical intro   | AL       | 9a110bp  |    1          |
+| 1    | Mon 04.01.2027 | 10:15–14:00    | [Information](https://docs.google.com/presentation/d/e/2PACX-1vSUzLJUH1Z6uY9AmtnNFlLCQTLi7LGWe9CUlPs0W9Q1i_DpJQo5cm7Nzb09oj_iww_faonos6sKBtuv/pub?start=false&loop=false&delayms=3000), motivation [[medAI](https://docs.google.com/presentation/d/e/2PACX-1vRW8OpEevf4C4PbwzrjgNwWpyDabl8VWC8hJp6JUKTEf5w4RgoNxYBY5ZLshtYJY-NiMss83I-tfxZ1/pub?start=false&loop=false&delayms=3000)] [[CompMed](https://docs.google.com/presentation/d/e/2PACX-1vS6pP64igWpk-58UbNE5QtN2XLsrEyNVLsn8rBy8ef-CkKKZhlJeuIvUhKfxHsXju9Qdrv4sjnHXb_i/pub?start=false&loop=false&delayms=3000)] [[Kiwi teaser](https://github.com/arvidl/BMED365-2027/blob/main/Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf)], [SW installation](#running-jupyter-notebooks) and practical intro *(+ optional [Quick Start](./Lab-QuickStart/README.md) Colab pre-work)* | AL       | 9a110bp  |    1          |
 | 1    | Wed 06.01.2027 | 14:15–16:00    | SW installation, tools, teams, [Team Project](./Team-project) and<br> [Lab 0](./Lab0-ML/README.md) (ML) [[slides](https://docs.google.com/presentation/d/e/2PACX-1vQtNWIps34ApH9fXAplVT6aMzBL8gT00pRqaBtGmExc_M9KLVpu7YDFDJWL5V3rPNG3Md6EdUaeShZ4/pub?start=false&loop=false&delayms=3000)]| AL       | 9a110bp  |    1          |
 | 1    | Fri 08.01.2027 | 10:15–13:00    | [Lab 0](./Lab0-ML/README.md) (ML) [[slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/M-MachineLearning/main.pdf)], [Lab 1](./Lab1-NetworkSci-PSN/README.md) [[slides](https://docs.google.com/presentation/d/e/2PACX-1vTGlb33QLg_uIJ1a_abJKemS1_clBrsH5k8VNl7w-X2ywdjafvFzxV57BWEIIlg_0rBeafZyyRtCi-K/pub?start=false&loop=false&delayms=3000)] <br> (Network science) [[slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/N-GraphTheory/main.pdf)]                                                    | AL       | 9a110bp  |    1          |
-| 2    | Tue 12.01.2027 | 09:15–13:00    | [Quick Start](./Lab-QuickStart/README.md): AI-assisted Python programming <br>  [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Lab-QuickStart/Beamer/main.pdf)]   [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vTglMMlBOEnMGR3d7RGKlvXBrKGKRQF38SPvaq0Ie1AwlfqoUoB4rBVYi6qBtLzPYNZVNxLXXiHVyJK/pub?start=false&loop=false&delayms=3000)]          | AL       | 9a110bp  |    1          |
+| 2    | Tue 12.01.2027 | 09:15–13:00    | [Quick Start](./Lab-QuickStart/README.md): AI-assisted Python programming & live debugging clinic <br>  [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Lab-QuickStart/Beamer/main.pdf)]          | AL       | 9a110bp  |    1          |
 | 2    | Fri 15.01.2027 | 08:15–13:00    | [Lab 2](./Lab2-DL) (Deep Learning) <br> [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/D-DeepLearning/main.pdf)]  [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vQ1vgZxYk020gj0LgsdkTYl3sA23wvEIguTq1JhTrOXYfjcqTNOLefM0WW0luomCGFtOHufgD3RAVs7/pub?start=false&loop=false&delayms=3000)]                                     | AL       | 9a110bp  |    1          |
 | 3    | Mon 18 - Sun 24 |                | [TEAM PROJECT](./Team-project) (team collaboration during the week)        |          |          |    1          |
 | 3    | Tue 19.01.2027 | 08:15–12:00    | [Lab 3](./Lab3-GenAI-LLM) (Generative AI + Large Language Models) <br> [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/G-GenerativeAI/main.pdf)] [[google  slides](https://docs.google.com/presentation/d/e/2PACX-1vS5wcRaGUq8VJUOkKBBuOzSnglKO2lN1axv0_LsTMriSvLjRnX65VMh423AibTcLocxGxxS7Le2bdcG/pub?start=false&loop=false&delayms=3000)]               | AL       | 9a110bp  |    1          |
 | 3    | Tue 19.01.2027 | 13:15–16:00    | Meet-up for [Team Project](./Team-project) – brainstorming and coaching           | AL       | 9a110bp  |    1          |
-| 4    | Mon 25 - Sat 30 |                | INDIVIDUAL PROJECT (on your own during the week)                |          |          |    2          |
+| 4    | Mon 25 - Sat 30 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                |          |          |    2          |
 | 4    | Mon 25.01.2027 | 10:15–12:00    | Motivation, demonstration<br> - image processing [[slides](https://docs.google.com/presentation/d/e/2PACX-1vS1HPWw25dK-pVyicXSDSCiZsMfQn7aeZh6V-6DyUhBBRufqp6iR16sylAxA2QamyFQLsyanIboJjkN/pub?start=false&loop=false&delayms=3000)]                          | AL       | 9a110bp  |    2          |
 | 4    | Tue 26.01.2027 | 08:15–10:00    | [TEAM PROJECT](./Team-project) – group presentations                       | AL       | Aud 4    |    1          |
-| 5    | Mon 01 - Sat 06 |                | INDIVIDUAL PROJECT (on your own during the week)                | AL       |          |    2          |
-| 6    | Mon 08 - Sat 13 |                | INDIVIDUAL PROJECT (on your own during the week)                | AL       |          |    2          |
+| 4    | Thu 28.01.2027 | 16:00          | **Deadline:** [Team Project](./Team-project) report submission (PDF on MittUiB) |          | MittUiB  |    1          |
+| 5    | Mon 01 - Sat 06 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                | AL       |          |    2          |
+| 6    | Mon 08 - Sat 13 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                | AL       |          |    2          |
 | 6    | Mon 08.02.2027 | 08:15–10:00    | [Lab 4](./Lab4-Comp-Imag) (Computational Imaging) [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/Y-ComputationalImaging/main.pdf)] [[google  slides](https://docs.google.com/presentation/d/e/2PACX-1vQX01gO0c6tJ_TRz2OQjlFkwQXc0OsNSxnKRGUw58sLZp6uGy17txIy5aUbDSiBy3tABEmqfibNtNwV/pub?start=false&loop=false&delayms=3000)] [[Kiwi challenge](./Lab4-Comp-Imag/Kiwi-challenge)]                                | AL       | 9a110bp  |    2          |
-| 6    | Wed 10.02.2027 | 08:15–12:00    | INDIVIDUAL PROJECT - speed poster presentations      | AL       | 9a110bp  |    2          |
+| 6    | Tue 09.02.2027 | 23:59          | **Deadline:** [Individual Project](./Individual-project) digital poster submission (PDF on MittUiB) |          | MittUiB  |    2          |
+| 6    | Wed 10.02.2027 | 08:15–12:00    | [INDIVIDUAL PROJECT](./Individual-project) - speed poster presentations      | AL       | 9a110bp  |    2          |
 | 7    | Mon 15.02.2027 | 08:15–10:00    | Motivation, demonstration <br> - modeling  [[slides](https://docs.google.com/presentation/d/e/2PACX-1vQ379CEck_b_rA7prSAi3S7vsRTpgCFymsTSUyO8ZwyCgjniQzSbBiyuM6OmABiIWkl5Aa4-FaQmkP2/pub?start=false&loop=false&delayms=3000)]                        | AL       | 9a110bp  |    2          |
 | 7    | Fri 19.02.2027 | 08:15–10:00    | [Lab 5](./Lab5-Comp-Mod) (Computational Modeling)   [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/Z-ComputationalModeling/main.pdf)]   <br> [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vTN-ccwXAH4e4zPwH_XW7mBC2bjy08wtwo9zvn6wQnxBUjy5Cbls1YyunhjgprbvNvU8cGR8YDRqyxz/pub?start=false&loop=false&delayms=3000)] [[Kiwi Digital Twin](./Lab5-Comp-Mod/Kiwi-challenge)]                            | AL       | 9a110bp  |    2          |
 | 8    | Fri 26.02.2027 | 08:15–10:00    | Summary & reflections <br> [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vQKVKTWPB477w6mXiVs5boEdcQOc1C9HSHgLJIVzdI4bF1ZWWXMCZGYBn0R54lmkJdK1fNJdM39mZ0Q/pub?start=false&loop=false&delayms=3000)] [["AI vs HI"](https://docs.google.com/presentation/d/e/2PACX-1vSdq9Hw0iF9ZJ3CaxvtYGPawTUs_3tJd02VyrsnTCjEY7OuvwRyVM9b33n4IqrVYBFPtYsWK-5uD5Ml/pub?start=false&loop=false&delayms=3000)]                                    | AL       | 9a110bp  |    2          |
@@ -98,8 +108,9 @@ All course material is openly available at [this](https://github.com/arvidl/BMED
 
 | Activity | Topic | Description |
 |:---------|:------|:------------|
-| [**Quick Start**](./Lab-QuickStart/README.md) | AI-assisted Python | Introduction to Python programming with AI tools (Google Colab + Gemini/ChatGPT) |
-| [**Lab 0**](./Lab0-ML/README.md) | Machine Learning | Basic machine learning with PyCaret – simple examples and binary classification |
+| [**AI & Health Intro**](./AI-and-health-intro/README.md) | Optional Pre-Reading | Gentle conceptual intro: what AI is, medical AI history, and AI vs. ML vs. DL |
+| [**Quick Start**](./Lab-QuickStart/README.md) | AI-assisted Python | Python programming with *Productive Friction* (recommended Week 1 Colab pre-work + Tue 12 Jan live workshop) |
+| [**Lab 0**](./Lab0-ML/README.md) | Machine Learning | Basic machine learning with `scikit-learn` (core) and optional AutoML with `PyCaret` |
 | [**Lab 1**](./Lab1-NetworkSci-PSN/README.md) | Network Science & PSN | Graph theory, network analysis, and patient similarity networks with NetworkX |
 | [**Lab 2**](./Lab2-DL) | Deep Learning | Neural networks and deep learning for medical image analysis |
 | [**Lab 3**](./Lab3-GenAI-LLM) | Generative AI & LLM | Large language models and generative AI in medicine, prompt and context engineering |
@@ -273,7 +284,7 @@ Run a cell with `Shift+Enter`, or everything with **Runtime → Run all**. The f
 | **API keys** | Some notebooks use keys for e.g. Kaggle, Hugging Face, OpenAI or Anthropic. Never paste a key into a notebook. Store it under **Secrets** (key icon on the left) and give the notebook access to it. |
 | **GPU quota** | The free GPU has usage limits. Switch back to CPU when you don't need it, and close the tab when you are done. |
 | **AI help** | Click the Gemini icon to ask questions about the code or have an error explained. |
-| **Local-only notebooks** | A few notebooks cannot run in Colab because they use local models (Ollama in Lab 3; local 72B MLX mode in Lab 5, which needs a Mac with Apple Silicon). Run these locally instead. |
+| **Local-only notebooks** | A few notebooks cannot run in Colab because they require Python 3.11 (`03-PyCaret_quickguide.ipynb` in Lab 0) or local models (Ollama in Lab 3; local 72B MLX mode in Lab 5, which needs a Mac with Apple Silicon). Run these locally instead. |
 | **Colab-only notebook** | [`1-BRATS-3D-fastMONAI-extended.ipynb`](./Lab4-Comp-Imag/mpMRI-glioma/1-BRATS-3D-fastMONAI-extended.ipynb) uses `fastMONAI` (whose `fastai` pins conflict with the local `uv` environment) and is intended to run in Google Colab with a free T4 GPU. |
 
 > **Tip:** Regardless of which option you choose, all course material is free and openly available. Choose the solution that works best for you!
@@ -298,4 +309,4 @@ _"In Vivo Imaging and Physiological Modelling"_
 |2021 |https://github.com/computational-medicine/BMED360-2021 |
 |2020 |https://github.com/computational-medicine/BMED360-2020 |
 
-Updated: 2026-11-15
+Updated: 2026-11-30

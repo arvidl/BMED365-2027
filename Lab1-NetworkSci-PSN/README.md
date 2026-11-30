@@ -23,14 +23,10 @@ After completing this lab, you should be able to:
 
 ## New to Python?
 
-If you have little or no experience with Python programming, we recommend that you first complete the [**Quick Start: AI-Assisted Python Programming**](../Lab-QuickStart/README.md). This quick start course gives you:
+The live [**Quick Start: AI-Assisted Python Programming**](../Lab-QuickStart/README.md) workshop and debugging clinic is scheduled on **Tuesday, January 12 (Week 2)**. If you have little or no prior Python experience:
 
-- Practical introduction to Python and Google Colab
-- Basic Python syntax (variables, data types, lists)
-- Experience using AI tools (Gemini/ChatGPT) as a programming partner
-- Previews of both Lab 0 (machine learning) and Lab 1 (networks)
-
-The quick start is specially designed for medical students without programming experience.
+- **Recommended Week 1 pre-work (~30–45 min):** Open the Quick Start notebook in **1-click Google Colab** and run **Modules 1–2** (and optionally **Module 5**, which previews NetworkX and Patient Similarity Networks!).
+- **During Friday's session:** Focus on running the **Core** notebooks (`00`–`02`) top-to-bottom in Colab, and bring any Python or NetworkX questions to the live **Tuesday 12 Jan** Quick Start clinic.
 
 ---
 
@@ -59,13 +55,15 @@ All notebooks can be run in Google Colab or locally with the uv environment `bme
 
 ### Main Notebooks
 
-| Notebook | Description | Colab |
-|:---------|:------------|:-----:|
-| [00-introduction.ipynb](./notebooks/00-introduction.ipynb) | **Introduction to graph theory, network science, and PSN** – Basic concepts, graph types, adjacency matrices, centrality measures, and interactive learning module | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/00-introduction.ipynb) |
-| [01-networkx_tutorial.ipynb](./notebooks/01-networkx_tutorial.ipynb) | **NetworkX tutorial** – Practical introduction to NetworkX: creating graphs, manipulating nodes/edges, using attributes, analyzing structures, and visualizing networks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/01-networkx_tutorial.ipynb) |
-| [02-patient_similarity_network_iris.ipynb](./notebooks/02-patient_similarity_network_iris.ipynb) | **PSN with IRIS data** – Build your first similarity network with the classic IRIS dataset. Covers similarity calculation, visualization, network analysis, and community detection | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/02-patient_similarity_network_iris.ipynb) |
-| [03-patient_similarity_network_ibs_brain_cognition.ipynb](./notebooks/03-patient_similarity_network_ibs_brain_cognition.ipynb) | **PSN with clinical data (IBS)** – Application of PSN to real patient data: brain morphometry and cognition in irritable bowel syndrome, based on [Lundervold et al. (2025)](https://doi.org/10.3390/diagnostics15040470) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/03-patient_similarity_network_ibs_brain_cognition.ipynb) |
-| [04-patient_similarity_network_IQ.ipynb](./notebooks/04-patient_similarity_network_IQ.ipynb) | **PSN based on IQ testing (WAIS-IV)** – Construct similarity networks from intelligence test data to identify cognitive profiles and subgroups | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/04-patient_similarity_network_IQ.ipynb) |
+Start with the three **Core** notebooks (`00`–`02`), then pick **at least one** of the clinical application notebooks (`03` IBS or `04` WAIS-IV) based on your interest.
+
+| Priority | Notebook | Description | Colab |
+|:--------:|:---------|:------------|:-----:|
+| **Core** | [00-introduction.ipynb](./notebooks/00-introduction.ipynb) | **Introduction to graph theory, network science, and PSN** – Basic concepts, graph types, adjacency matrices, centrality measures, and interactive learning module | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/00-introduction.ipynb) |
+| **Core** | [01-networkx_tutorial.ipynb](./notebooks/01-networkx_tutorial.ipynb) | **NetworkX tutorial** – Practical introduction to NetworkX: creating graphs, manipulating nodes/edges, using attributes, analyzing structures, and visualizing networks | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/01-networkx_tutorial.ipynb) |
+| **Core** | [02-patient_similarity_network_iris.ipynb](./notebooks/02-patient_similarity_network_iris.ipynb) | **PSN with IRIS data** – Build your first similarity network with the classic IRIS dataset. Covers similarity calculation, visualization, network analysis, and community detection | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/02-patient_similarity_network_iris.ipynb) |
+| Recommended | [03-patient_similarity_network_ibs_brain_cognition.ipynb](./notebooks/03-patient_similarity_network_ibs_brain_cognition.ipynb) | **PSN with clinical data (IBS)** – Application of PSN to real patient data: brain morphometry and cognition in irritable bowel syndrome, based on [Lundervold et al. (2025)](https://doi.org/10.3390/diagnostics15040470) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/03-patient_similarity_network_ibs_brain_cognition.ipynb) |
+| Recommended | [04-patient_similarity_network_IQ.ipynb](./notebooks/04-patient_similarity_network_IQ.ipynb) | **PSN based on IQ testing (WAIS-IV)** – Construct similarity networks from intelligence test data to identify cognitive profiles and subgroups | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab1-NetworkSci-PSN/notebooks/04-patient_similarity_network_IQ.ipynb) |
 
 ### Solution Notebooks
 
