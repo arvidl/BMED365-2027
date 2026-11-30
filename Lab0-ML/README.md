@@ -25,14 +25,10 @@ After completing this lab, you should be able to:
 
 ## New to Python?
 
-If you have little or no experience with Python programming, we recommend that you first complete the [**Quick Start: AI-Assisted Python Programming**](../Lab-QuickStart/README.md). This quick start course gives you:
+The live [**Quick Start: AI-Assisted Python Programming**](../Lab-QuickStart/README.md) workshop and debugging clinic is scheduled on **Tuesday, January 12 (Week 2)**. If you have little or no prior Python experience, you have two easy ways to get started smoothly in Week 1:
 
-- Practical introduction to Python and Google Colab
-- Basic Python syntax (variables, data types, lists)
-- Experience using AI tools (Gemini/ChatGPT) as a programming partner
-- Previews of both Lab 0 and Lab 1
-
-The quick start is specially designed for medical students without programming experience.
+- **Recommended Week 1 pre-work (~30–45 min):** Open the Quick Start notebook in **1-click Google Colab** and run **Modules 1–2** (basic syntax, variables, lists, and Colab basics) before or alongside Lab 0.
+- **Learn by running first:** You can also jump straight into `01-Simple_examples.ipynb` in Google Colab, run the pre-written cells top-to-bottom (`Shift+Enter`), and bring any Python questions to the live **Tuesday 12 Jan** Quick Start clinic.
 
 ---
 
@@ -46,19 +42,21 @@ The quick start is specially designed for medical students without programming e
 
 ### Notebooks:
 
-| Notebook | Description | Colab |
-|:---------|:------------|:------|
-| [01-Simple_examples.ipynb](notebooks/01-Simple_examples.ipynb) | Build predictive models based on simple datasets. Practical introduction to basic ML. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/01-Simple_examples.ipynb) |
-| [02-Binary_classification.ipynb](notebooks/02-Binary_classification.ipynb) | Central concepts in binary classification: evaluation, metrics, validation. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/02-Binary_classification.ipynb) |
-| [03-PyCaret_quickguide.ipynb](notebooks/03-PyCaret_quickguide.ipynb) | AutoML with PyCaret – rapid prototyping with caveats for medical use. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/03-PyCaret_quickguide.ipynb) |
+Start with the two **Core** notebooks (`01` and `02`). Notebook `03` (PyCaret) is **Optional** and recommended locally via its isolated Python 3.11 environment.
+
+| Priority | Notebook | Description | Run |
+|:--------:|:---------|:------------|:----|
+| **Core** | [01-Simple_examples.ipynb](notebooks/01-Simple_examples.ipynb) | Build predictive models based on simple datasets. Practical introduction to basic ML. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/01-Simple_examples.ipynb) |
+| **Core** | [02-Binary_classification.ipynb](notebooks/02-Binary_classification.ipynb) | Central concepts in binary classification: evaluation, metrics, validation. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/02-Binary_classification.ipynb) |
+| Optional | [03-PyCaret_quickguide.ipynb](notebooks/03-PyCaret_quickguide.ipynb) | AutoML with PyCaret – rapid prototyping with caveats for medical use. *(Local `pycaret-env` recommended; see note below.)* | Local `uv` *(or view pre-run outputs on GitHub)* |
 
 ### Solution Notebooks:
 
-| Notebook | Description |
-|:---------|:------------|
-| [01a-Simple_examples_solutions.ipynb](notebooks/01a-Simple_examples_solutions.ipynb) | Solutions and discussions for exercises in notebook 01 |
-| [02a-Binary_classification_solutions.ipynb](notebooks/02a-Binary_classification_solutions.ipynb) | Solutions for exercises in notebook 02, incl. ROC, model comparison, TRIPOD |
-| [03a-PyCaret_quickguide_solutions.ipynb](notebooks/03a-PyCaret_quickguide_solutions.ipynb) | Solutions for exercises in notebook 03, incl. Iris, Breast Cancer, feature selection, hyperparameter tuning, model calibration |
+| Notebook | Description | Run |
+|:---------|:------------|:----|
+| [01a-Simple_examples_solutions.ipynb](notebooks/01a-Simple_examples_solutions.ipynb) | Solutions and discussions for exercises in notebook 01 | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/01a-Simple_examples_solutions.ipynb) |
+| [02a-Binary_classification_solutions.ipynb](notebooks/02a-Binary_classification_solutions.ipynb) | Solutions for exercises in notebook 02, incl. ROC, model comparison, TRIPOD | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/02a-Binary_classification_solutions.ipynb) |
+| [03a-PyCaret_quickguide_solutions.ipynb](notebooks/03a-PyCaret_quickguide_solutions.ipynb) | Solutions for exercises in notebook 03, incl. Iris, Breast Cancer, feature selection, hyperparameter tuning, model calibration | Local `uv` *(or view on GitHub)* |
 
 
 ## Machine Learning in Python
@@ -67,9 +65,9 @@ We use Python, the most popular programming language for machine learning. The p
 
 ### Environments
 
-**Main environment:** Use the course uv environment (`uv sync` in the root directory, see the main [README](../README.md)) for notebooks 01 and 02.
+**Main environment (Notebooks 01 & 02):** Run directly in **Google Colab** (recommended for quick start) or locally using the main course `uv` environment (`uv sync` in the root directory, kernel `bmed365-2027`; see the main [README](../README.md)).
 
-**PyCaret environment:** Notebook 03 requires PyCaret, which pins older dependencies that conflict with TensorFlow/PyTorch in the main environment. Use its isolated `uv` sub-environment in [`pycaret-env/`](pycaret-env/pyproject.toml):
+**PyCaret environment (Notebook 03 — Optional, local `uv` recommended):** Notebook 03 uses PyCaret 3.3.x, which requires **Python 3.11** and pins older `scikit-learn`/`pandas` versions that conflict with the main Python 3.12 environment — and with Google Colab's default Python 3.12+ runtime (while PyCaret 4.0+ dropped the legacy functional API). Use its isolated Python 3.11 `uv` sub-environment in [`pycaret-env/`](pycaret-env/pyproject.toml):
 
 ```bash
 cd Lab0-ML/pycaret-env
@@ -78,7 +76,7 @@ uv run python -m ipykernel install --user --name pycaret-bmed365 --display-name 
 uv run jupyter lab ..
 ```
 
-**Alternative: Google Colab** – All notebooks can be run in Colab without local installation. PyCaret is installed automatically when running.
+> **On Colab or Windows/Intel Mac?** You can complete all **Core** Lab 0 objectives using Notebooks `01` and `02` in Google Colab, and inspect the pre-executed outputs of Notebook `03` directly on GitHub without installing PyCaret locally.
 
 
 ## External Resources

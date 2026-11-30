@@ -59,6 +59,8 @@ Notebooks are organized into **6 parts (A-F)** with clear prioritization. **Star
 
 ### PART C: CNN Image Classification
 
+> **Google Colab note:** `C1`, `C2`, and `C3` pass saved intermediate files (`flower_data_info.pkl`, `trained_flower_model.pth`, `training_history.pkl`) from one notebook to the next. Because each Colab tab gets its own temporary VM, mount Google Drive (`drive.mount('/content/drive')`) and set a shared Drive folder when running Part C in Colab (instructions are included inside `C1`–`C3`), or run Part C locally with `uv`.
+
 | Priority | Notebook | Description | Colab |
 |:--------:|:---------|:------------|:------|
 | **2** | [C1-cnn-environment-architecture](notebooks/C1-cnn-environment-architecture.ipynb) | Environment setup and CNN architecture | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab2-DL/notebooks/C1-cnn-environment-architecture.ipynb) |
@@ -255,11 +257,11 @@ These short videos work well as lecture openers or between-section transitions:
 
 ### Notebook Priority for Session
 
-| Covered in Session | Self-Study Recommended |
-|-------------------|------------------------|
-| A1, A5, A6 (core) | A2, A3, A4 (optional) |
-| B1, B2, B3, B4 (core) | C1-C4 (recommended) |
-| C3, D1 (demo only) | E1-E3, F1-F2 (optional) |
+In class (4h 45m), we focus on **live demos** plus **hands-on runs of `A5` and `A6`** — do *not* try to finish all 7 Priority-1 notebooks during the session itself; complete the remaining core notebooks (`A1`, `B1`–`B4`) as self-study afterward.
+
+| In-Class Hands-On | In-Class Demo + Self-Study Core | Self-Study Recommended / Optional |
+|-------------------|---------------------------------|-----------------------------------|
+| **A5, A6** (run hands-on in session) | **A1, B1, B2, B3, B4** (demo in class; work through afterward) | **C1–C4, D1** (recommended; C3 & D1 demoed); **A2–A4, E1–E3, F1–F2** (optional) |
 
 ---
 

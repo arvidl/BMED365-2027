@@ -4,7 +4,9 @@
 **Location:** 9a110bp  
 **Lecturer:** [Arvid Lundervold](https://www.uib.no/en/persons/Arvid.Lundervold) (Department of Biomedicine & MMIV, UiB)  
 **Target audience:** Medical and biomedicine students (BSc/MSc/MD/PhD) — no prior programming experience required  
-**Materials:** [Notebook (`quickstart-ai-python.ipynb`)](./notebooks/quickstart-ai-python.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab-QuickStart/notebooks/quickstart-ai-python.ipynb) · [Beamer Slides (`main.pdf`)](./Beamer/main.pdf) · [Google Slides](https://docs.google.com/presentation/d/e/2PACX-1vTglMMlBOEnMGR3d7RGKlvXBrKGKRQF38SPvaq0Ie1AwlfqoUoB4rBVYi6qBtLzPYNZVNxLXXiHVyJK/pub?start=false&loop=false&delayms=3000)
+**Materials:** [Notebook (`quickstart-ai-python.ipynb`)](./notebooks/quickstart-ai-python.ipynb) · [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab-QuickStart/notebooks/quickstart-ai-python.ipynb) · [Beamer Slides (`main.pdf`)](./Beamer/main.pdf)
+
+> **How Quick Start Fits Into Weeks 1–2:** The live 3h 45m hands-on workshop and debugging clinic takes place on **Tuesday, January 12, 2027 (09:15–13:00)**. If you have little or no prior Python experience, we encourage you to open the notebook in **Google Colab during Week 1** and try **Modules 1–2 (~30–45 min)** as optional pre-work before/alongside Lab 0 and Lab 1 — then bring your questions to the live session on Jan 12, where we consolidate Modules 1–6 and bridge directly into Lab 2 and Block 2.
 
 ---
 
