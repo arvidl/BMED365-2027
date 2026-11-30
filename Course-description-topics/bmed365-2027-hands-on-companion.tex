@@ -28,6 +28,8 @@
 \usepackage{amssymb}
 \usepackage{listings}
 \usepackage[authoryear,round]{natbib}
+\usepackage{doi}
+\renewcommand{\doitext}{doi:\,}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
 
@@ -70,7 +72,7 @@
 \newtcolorbox{companionbox}[1][]{
     colback=softgray,
     colframe=uibblue,
-    title=#1,
+    title={#1},
     fonttitle=\bfseries\small,
     boxrule=0.6pt,
     arc=3pt,
@@ -80,7 +82,7 @@
 \newtcolorbox{clinicalbox}[1][]{
     colback=uibteal!6,
     colframe=uibteal,
-    title=#1,
+    title={#1},
     fonttitle=\bfseries\small,
     boxrule=0.6pt,
     arc=3pt,
@@ -90,7 +92,7 @@
 \newtcolorbox{cautionbox}[1][]{
     colback=uibred!5,
     colframe=uibred,
-    title=#1,
+    title={#1},
     fonttitle=\bfseries\small,
     boxrule=0.6pt,
     arc=3pt,
@@ -133,7 +135,7 @@
 {\Large\itshape A Hands-On Course Companion}\\[0.6cm]
 
 \rule{\textwidth}{1.2pt}\\[0.35cm]
-{\large\textbf{Arvid Lundervold}}\\[0.15cm]
+{\large\textbf{Arvid Lundervold}}{\small, BSc, MD, PhD}\\[0.15cm]
 {\normalsize Department of Biomedicine, University of Bergen (UiB) \&\\
 Mohn Medical Imaging and Visualization Center (MMIV), Bergen, Norway}\\[0.35cm]
 \rule{\textwidth}{1.2pt}
@@ -142,7 +144,7 @@ Mohn Medical Imaging and Visualization Center (MMIV), Bergen, Norway}\\[0.35cm]
 
 \begin{companionbox}[How to Use This Companion]
 \small
-This open-access monograph is the narrative bridge across BMED365-2027's \textbf{89 Jupyter notebooks}, \textbf{14 topic slide decks} (\texttt{A--Z}), \textbf{Team Project}, \textbf{Individual Speed Poster}, and \textbf{Inspera Home Exam}. Rather than replacing the notebooks, it explains \emph{why} each paradigm matters in biomedicine, \emph{how} the labs connect around the unifying formalism $y \approx f(\mathbf{X}; \theta)$ and the recurring \textbf{Kiwi 7\,T MRI Challenge}, and \emph{where} to start if you are new to programming.\\[4pt]
+This open-access monograph is the narrative bridge across BMED365-2027's \textbf{89 Jupyter notebooks}, \textbf{14 topic slide decks} (\texttt{A--Z}), \textbf{Team Project}, \textbf{Individual Speed Poster}, and \textbf{Inspera Home Exam}. Rather than replacing the notebooks, it explains \emph{why} each paradigm matters in biomedicine, \emph{how} the labs connect around the unifying formalism $y \approx f(\mathbf{X}; \theta)$ and the recurring \textbf{Kiwi 7\,T MRI Challenge}, and \emph{where} to start if you are new to programming. \textbf{Appendix~A} provides a plain-English ``Rosetta Stone'' for every mathematical symbol and abbreviation, and \textbf{Appendix~B} illustrates the Kiwi 7\,T MRI benchmark and a verbatim \emph{From Sketch to Experiment} AI-coding case study.\\[4pt]
 \textbf{Course repository:} \url{https://github.com/arvidl/BMED365-2027}
 \end{companionbox}
 
@@ -162,8 +164,8 @@ Whereas Chapter~22 synthesizes three end-to-end workflows (BraTS segmentation, m
 % =====================================================================
 % TABLE OF CONTENTS
 % =====================================================================
-\tableofcontents
-\vspace{0.4cm}
+{\setlength{\parskip}{0.22em}\small\tableofcontents}
+\vspace{0.35cm}
 \begin{companionbox}[Minimum Viable Path for Beginners]
 \small
 You are \textbf{not} expected to complete every notebook in the repository. Every lab flags \textbf{Core} notebooks first; start in \textbf{Google Colab} (zero installation, free GPU) and follow the four-step onboarding path: (1)~optional warm-up in \nb{AI-and-health-intro/README.md}{AI-and-health-intro/}, (2)~Modules 1--2 of \nb{Lab-QuickStart/notebooks/quickstart-ai-python.ipynb}{Lab-QuickStart} in Week~1 before the live Tue~12~Jan debugging clinic, (3)~Core notebooks in Labs~0--5, and (4)~extended/frontier modules as self-study or Block~2 Individual Project inspiration.
@@ -445,13 +447,13 @@ How does Lab~1 scale up to modern precision oncology (your \textbf{Glioblastoma 
 \end{figure}
 
 \begin{itemize}[nosep,leftmargin=1.5em]
-    \item \textbf{Adaptive multimodal fusion:} Modality-specific neural encoders map high-dimensional imaging radiomics \citep{aerts2014radiomics} and low-dimensional clinical variables into a shared latent space, then learn per-patient attention weights $[\alpha, \beta] = \mathrm{softmax}(g([\mathbf{z}_{\text{img}}; \mathbf{z}_{\text{clin}}]))$ so $\mathbf{z}_{\text{fused}} = \alpha \mathbf{z}_{\text{img}} + \beta \mathbf{z}_{\text{clin}}$. Beyond interpretability (revealing whether imaging or clinical features drove a prediction), training with modality dropout allows graceful degradation when an advanced MRI sequence or lab panel is missing \citep{lundervold2027handson}.
-    \item \textbf{Graph Convolutional Networks (GCNs):} Rather than stopping at static graph metrics, GCN layers iteratively refine each patient's embedding $\mathbf{h}_i^{(l)}$ by aggregating degree-normalized messages from similar neighbors $\mathcal{N}(i)$ \citep{kipf2017gcn,valous2024graph}:
+    \item \textbf{Adaptive multimodal fusion:} Modality-specific neural encoders ($f_{\text{img}}, f_{\text{clin}}$) compress high-dimensional imaging radiomics \citep{aerts2014radiomics} and low-dimensional clinical variables into equal-length $d$-dimensional numerical summaries ($\mathbf{z}_{\text{img}}, \mathbf{z}_{\text{clin}} \in \mathbb{R}^d$). A small gating network $g$ then scores both summaries and passes them through $\mathrm{softmax}$ (converting scores into positive weights summing to $1$) to obtain per-patient attention weights $[\alpha, \beta] = \mathrm{softmax}(g([\mathbf{z}_{\text{img}}; \mathbf{z}_{\text{clin}}]))$ and a fused representation $\mathbf{z}_{\text{fused}} = \alpha \mathbf{z}_{\text{img}} + \beta \mathbf{z}_{\text{clin}}$. Beyond interpretability (revealing whether imaging or clinical features drove a prediction $\hat{y}$), training with modality dropout allows graceful degradation when an advanced MRI sequence or lab panel is missing \citep{lundervold2027handson}.
+    \item \textbf{Graph Convolutional Networks (GCNs):} Rather than stopping at static graph metrics, GCN layers iteratively update each patient $i$'s hidden feature vector $\mathbf{h}_i^{(l)}$ at layer $l$ by averaging transformed messages from similar neighbors $j \in \mathcal{N}(i)$ \citep{kipf2017gcn,valous2024graph}:
     \begin{equation}
         \mathbf{h}_i^{(l+1)} = \sigma\!\left(\sum_{j \in \mathcal{N}(i)} \frac{1}{\sqrt{d_i d_j}}\,\mathbf{W}^{(l)}\mathbf{h}_j^{(l)}\right)
         \label{eq:gcn}
     \end{equation}
-    Because multi-hop message passing propagates known clinical outcomes across similar unlabeled patients, GCNs excel in biomedical cohorts where imaging is abundant but long-term follow-up labels are scarce.
+    Here $\mathbf{W}^{(l)}$ is a learned weight matrix, $\sigma(\cdot)$ is a nonlinear activation function (such as ReLU), and the symmetric scaling factor $1/\sqrt{d_i d_j}$ (using node degrees $d_i, d_j$, i.e., each patient's number of connections) prevents highly connected ``hub'' patients from dominating the sum (see Appendix~\ref{app:notation} for a complete notation guide). Because multi-hop message passing propagates known clinical outcomes across similar unlabeled patients, GCNs excel in biomedical cohorts where imaging is abundant but long-term follow-up labels are scarce.
 \end{itemize}
 
 % =====================================================================
@@ -485,7 +487,7 @@ Block~2 opens with \nb{Lab4-Comp-Imag/README.md}{Lab 4}, shifting from 2D classi
 
 \subsection{The Red Thread in Action: The Kiwi \texorpdfstring{7\,T}{7 T} MRI 3D Seed Challenge}
 
-To make 3D MRI physics, instance segmentation, and AI auditing tangible without clinical jargon on Day~1, BMED365-2027 introduces a real preclinical \textbf{7\,T Bruker Pharmascan} scan of an intact kiwifruit ($256\times 256\times 128$ anisotropic voxels, $0.234\times 0.234\times 0.500\,\text{mm}^3$) whose dark 3D seeds mirror focal clinical ``lesion load'' (such as MS plaques, cerebral microbleeds, or 3D cell nuclei). Crucially, \emph{nobody ever cut the 2005 fruit open to count its seeds} --- forcing students to confront real-world validation without complete ground truth.
+To make 3D MRI physics, instance segmentation, and AI auditing tangible without clinical jargon on Day~1, BMED365-2027 introduces a real preclinical \textbf{7\,T Bruker Pharmascan} scan of an intact kiwifruit ($256\times 256\times 128$ anisotropic voxels, $0.234\times 0.234\times 0.500\,\text{mm}^3$) whose dark 3D seeds mirror focal clinical ``lesion load'' (such as MS plaques, cerebral microbleeds, or 3D cell nuclei). Crucially, \emph{nobody ever cut the 2005 fruit open to count its seeds} --- forcing students to confront real-world validation without complete ground truth (see Appendix~\ref{app:kiwi} for visual anatomy, 7\,T MRI contrast inversion figures, and a verbatim \emph{From Sketch to Experiment} case study).
 
 Across \nb{Lab4-Comp-Imag/Kiwi-challenge/README.md}{Lab4-Comp-Imag/Kiwi-challenge} (Notebooks \texttt{00--07}, printable guides, and a 6-notebook Master's-level IMRAD technical report), students progress through the full modern imaging stack:
 \begin{enumerate}[nosep,leftmargin=1.5em]
@@ -505,7 +507,12 @@ Across \nb{Lab4-Comp-Imag/Kiwi-challenge/README.md}{Lab4-Comp-Imag/Kiwi-challeng
 \nb{Lab3-GenAI-LLM/README.md}{Lab 3} unpacks how modern LLMs work and how to deploy them safely across 9 tiered notebooks (\texttt{01--09}) plus clinical prompt templates (\texttt{prompts/}):
 
 \begin{itemize}[nosep,leftmargin=1.5em]
-    \item \textbf{Mechanics (\nb{Lab3-GenAI-LLM/notebooks/01-introduction-genai.ipynb}{01--03}):} Discriminative vs.\ generative modeling, Transformer self-attention ($\mathrm{Attention}(Q,K,V) = \mathrm{softmax}(QK^\top / \sqrt{d_k})V$; \citealp{vaswani2017attention}), subword tokenization of medical terminology, temperature/sampling control, and context-window limits.
+    \item \textbf{Mechanics (\nb{Lab3-GenAI-LLM/notebooks/01-introduction-genai.ipynb}{01--03}):} Discriminative vs.\ generative modeling, subword tokenization of medical terminology, temperature/sampling control, context-window limits, and \textbf{Transformer self-attention} \citep{vaswani2017attention}:
+    \begin{equation}
+        \mathrm{Attention}(Q,K,V) = \mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+        \label{eq:attention}
+    \end{equation}
+    Intuitively, each text token acts like a clinical lookup: its \textbf{Query} ($Q$) is compared against every other token's \textbf{Key} ($K$, transposed via $\top$ to compute dot-product similarity), divided by $\sqrt{d_k}$ (the square root of the key dimension) to keep scores numerically stable, converted by $\mathrm{softmax}$ into positive attention weights summing to $1$, and multiplied by the corresponding \textbf{Values} ($V$) to gather relevant context across the entire clinical note (see Appendix~\ref{app:notation}).
     \item \textbf{From Prompt Engineering to Context Engineering (\nb{Lab3-GenAI-LLM/notebooks/04-prompt-engineering.ipynb}{04}):} Zero-shot, few-shot, and chain-of-thought reasoning; structuring verifiable clinical context; and mitigating hallucinations through \textbf{Retrieval-Augmented Generation (RAG)} (also demonstrated end-to-end with open-weight Hugging Face models and ChromaDB in \texttt{03\_llm\_assisted\_computing.ipynb} of \citealp{lundervold2027handson}), calibrated confidence estimates, and human-in-the-loop audit trails.
     \item \textbf{Clinical Maturity \& Privacy Trade-Offs (\nb{Lab3-GenAI-LLM/notebooks/06-ai-ethics-medicine.ipynb}{06--09}):} Table~\ref{tab:llm_maturity} summarizes where LLMs add immediate value today versus where strict supervision remains mandatory. Because consumer cloud APIs generally prohibit protected health information (PHI) under GDPR/HIPAA, students learn when to use institutional tools (\href{https://chat.uib.no}{\texttt{chat.uib.no}}) or quantized local open-weight models (\texttt{Ollama} / \texttt{DeepSeek-R1} in \nb{Lab5-Comp-Mod/00-test-llm.ipynb}{00-test-llm.ipynb}; \citealp{deepseek2025r1}, or \texttt{MLX} in Lab~5). Notebook~\nb{Lab3-GenAI-LLM/notebooks/08-neurosymbolic-ai.ipynb}{08-neurosymbolic-ai.ipynb} links directly to the Team Project by encoding WHO~2021 CNS tumor criteria \citep{louis2021who} as structured knowledge graphs alongside neural imaging models \citep{prenosil2025neurosymbolic}.
 \end{itemize}
@@ -572,7 +579,7 @@ Whereas machine learning infers $f(\mathbf{X}; \theta)$ empirically from data, \
 
 \end{tikzpicture}%
 }
-\caption{Closing the computational biomedicine loop across Labs~3--5: forward biophysical models generate physics-grounded synthetic imaging benchmarks for AI segmentation, quantitative biomarkers calibrate inverse models, and human-in-the-loop verification governs every step.}
+\caption{Closing the computational biomedicine loop across Labs~3--5: forward biophysical models generate physics-grounded synthetic imaging benchmarks for AI segmentation, quantitative biomarkers calibrate inverse models, and human-in-the-loop verification governs every step. Every concept and abbreviation in this loop is defined in plain biomedical terms in Appendix~\ref{app:notation}, and the Kiwi 7\,T MRI benchmark is illustrated visually in Appendix~\ref{app:kiwi}.}
 \label{fig:loop}
 \end{figure}
 
@@ -623,5 +630,274 @@ Students who wish to inspect a compact, self-contained 3-notebook synthesis of \
 \newpage
 \bibliographystyle{plainnat}
 \bibliography{referanser}
+
+% =====================================================================
+% APPENDICES
+% =====================================================================
+\appendix
+\newpage
+
+% =====================================================================
+% APPENDIX A: MATHEMATICAL NOTATION, CONCEPTS & ABBREVIATIONS
+% =====================================================================
+\section{Mathematical Notation, Core Concepts, and Abbreviations}
+\label{app:notation}
+
+BMED365 welcomes students from biomedicine, medicine, psychology, and life sciences alongside students from quantitative disciplines. This appendix serves as a plain-English \emph{Rosetta Stone} for every mathematical symbol, equation, and technical concept appearing in Sections~1--6, Figures~1--3, and Appendix~\ref{app:kiwi} (complementing the interactive Visual Mathematical Primer in \nb{Lab5-Comp-Mod/Kiwi-challenge/notebooks/00-kiwi-math-primer-for-biomedicine.ipynb}{Lab 5 Kiwi NB 00}).
+
+\subsection{Mathematical Symbols and Equations}
+
+\begin{footnotesize}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{1.85cm} >{\raggedright\arraybackslash}p{9.95cm} @{}}
+\caption{Mathematical symbols and formulas used across the BMED365-2027 Hands-On Course Companion.}
+\label{tab:notation}\\
+\toprule
+\textbf{Symbol / Formula} & \textbf{Where} & \textbf{Plain-English Meaning \& Biomedical Role} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\itshape Table~\ref{tab:notation} (continued): Mathematical symbols and formulas} \\
+\toprule
+\textbf{Symbol / Formula} & \textbf{Where} & \textbf{Plain-English Meaning \& Biomedical Role} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+$y \approx f(\mathbf{X}; \theta)$ & Eq.~(\ref{eq:unifying}), \S\ref{sec:intro} & \textbf{Unifying modeling equation:} predicts a target $y$ (diagnosis, risk, voxel mask, next token) from input data $\mathbf{X}$ using model family $f$ with learned or physical parameters $\theta$. \\[3pt]
+
+$\mathbf{x}_i \in \mathbb{R}^p$ & \S\ref{sec:psn} & \textbf{Patient feature vector:} a list of $p$ real-valued measurements (e.g., lab values, MRI volumes, cognitive scores) describing patient $i$. \\[3pt]
+
+$G = (V, E)$, $w_{ij} \in [0,1]$ & Fig.~\ref{fig:multimodal_psn}, \S\ref{sec:psn} & \textbf{Graph / Patient Similarity Network (PSN):} vertices (nodes) $V = \{v_1,\dots,v_n\}$ represent patients; edges $E$ connect similar patients with similarity weight $w_{ij}$ (0 = dissimilar, 1 = identical). \\[3pt]
+
+$f_{\text{img}}, f_{\text{clin}}$;\newline $\mathbf{z}_{\text{img}}, \mathbf{z}_{\text{clin}} \in \mathbb{R}^d$ & Fig.~\ref{fig:multimodal_psn}, \S\ref{sec:psn} & \textbf{Modality encoders \& latent embeddings:} neural networks that compress raw imaging ($\mathbf{x}_{\text{img}}$) and clinical/molecular data ($\mathbf{x}_{\text{clin}}$) into equal-length $d$-dimensional numerical summaries so both modalities can be combined cleanly. \\[3pt]
+
+$\alpha, \beta$;\newline $\mathrm{softmax}(\cdot)$ & Fig.~\ref{fig:multimodal_psn}, \S\ref{sec:psn} & \textbf{Attention weights \& softmax normalization:} $\mathrm{softmax}(s_k) = e^{s_k}/\sum_m e^{s_m}$ turns raw scores into positive weights summing to $1$ ($\alpha+\beta=1$). In $\mathbf{z}_{\text{fused}} = \alpha\mathbf{z}_{\text{img}} + \beta\mathbf{z}_{\text{clin}}$, $(\alpha,\beta)$ reveals how much imaging vs.\ clinical data drove patient prediction $\hat{y}$. \\[3pt]
+
+$\mathbf{h}_i^{(l)}, \mathbf{h}_i^{(l+1)}$ & Eq.~(\ref{eq:gcn}), \S\ref{sec:psn} & \textbf{GCN node embeddings:} patient $i$'s learned numerical representation at network layer $l$, updated to layer $l+1$ by incorporating information from similar patients. \\[3pt]
+
+$\mathcal{N}(i)$, $d_i$, $1/\sqrt{d_i d_j}$ & Eq.~(\ref{eq:gcn}), \S\ref{sec:psn} & \textbf{Neighborhood \& symmetric degree normalization:} $\mathcal{N}(i)$ is the set of patients linked to patient $i$; $d_i$ is patient $i$'s degree (number of connections). Dividing by $\sqrt{d_i d_j}$ stops densely connected ``hub'' patients from skewing neighbor averages. \\[3pt]
+
+$\mathbf{W}^{(l)}$, $\sigma(\cdot)$ & Eq.~(\ref{eq:gcn}), \S\ref{sec:psn} & \textbf{Learned weight matrix \& nonlinear activation:} $\mathbf{W}^{(l)}$ transforms neighbor features before summing; $\sigma(\cdot)$ (e.g., ReLU: $\max(0, x)$) introduces nonlinearity so the network can learn complex patterns. \\[3pt]
+
+$I(x,y,z,t,s)$ & \S\ref{sec:imaging} & \textbf{Multidimensional biomedical image:} signal intensity indexed by 3D space $(x,y,z)$, time $t$ (e.g., dynamic contrast MRI), and spectral/modality channel $s$ (e.g., $T_1, T_2$, FLAIR, or 37 IMC protein markers). \\[3pt]
+
+$\mathcal{L}_{\text{Dice}}$;\newline $p_i, g_i, \epsilon$ & Eq.~(\ref{eq:dice}), \S\ref{sec:imaging} & \textbf{Soft Dice segmentation loss:} measures $1 - \text{overlap}$ between predicted lesion probability $p_i \in [0,1]$ and ground-truth label $g_i \in \{0,1\}$ across voxels $i$ ($\epsilon > 0$ avoids $0/0$). Crucial when small tumors/seeds occupy only 1--5\% of voxels. \\[3pt]
+
+$\mathrm{Attention}(Q,K,V)$;\newline $Q, K, V, K^\top, d_k$ & Eq.~(\ref{eq:attention}), \S\ref{sec:genai_mod} & \textbf{Scaled dot-product self-attention:} core mechanism of Transformers/LLMs. Each token compares its \textbf{Query} ($Q$) against every token's \textbf{Key} ($K$, transposed via $\top$ for dot products), scales by $1/\sqrt{d_k}$ ($d_k$ = key vector length) to prevent huge exponents, normalizes via $\mathrm{softmax}$, and blends the \textbf{Values} ($V$). \\[3pt]
+
+$\partial_t u = D\nabla^2 u + f(u)$ & \S\ref{sec:genai_mod} & \textbf{Reaction--diffusion PDE (Fisher--KPP / Turing):} tracks how a biological field $u(\mathbf{x},t)$ (cell density, morphogen concentration) changes over time ($\partial_t u$) through spatial diffusion ($D\nabla^2 u$, where $\nabla^2$ is the Laplacian curvature operator) plus local biological growth or reaction ($f(u)$). \\[3pt]
+
+$f = f_2 \circ f_1$, $f^{-1}$ & App.~\ref{app:kiwi} & \textbf{Composite geometric transformation \& inverse:} $f_1$ reslices anisotropic MRI voxels onto an isotropic cubic grid; $f_2$ rigidly rotates the organ's North--South axis onto $z'$ ($R \in SO(3)$). Invertibility ($f^{-1}$) maps segmented 3D seeds back onto the unaltered native scanner grid. \\
+\end{longtable}
+\end{footnotesize}
+
+\subsection{Core Concepts, Methods, and Abbreviations}
+
+\begin{footnotesize}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.10cm} >{\raggedright\arraybackslash}p{9.70cm} @{}}
+\caption{Plain-English definitions of core biomedical AI, machine learning, imaging, and modeling concepts across the companion (including Figures~1--3 and Appendix~\ref{app:kiwi}).}
+\label{tab:concepts}\\
+\toprule
+\textbf{Concept / Abbrev.} & \textbf{Module} & \textbf{Plain-English Meaning \& Role in BMED365} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{@{}l}{\footnotesize\itshape Table~\ref{tab:concepts} (continued): Core concepts, methods, and abbreviations} \\
+\toprule
+\textbf{Concept / Abbrev.} & \textbf{Module} & \textbf{Plain-English Meaning \& Role in BMED365} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{3}{r@{}}{\footnotesize\itshape Continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+
+\multicolumn{3}{@{}l}{\textit{\textbf{AI-Assisted Learning, Classical ML \& Graph Representations (Sections~\ref{sec:setup}--\ref{sec:psn}, Figures~\ref{fig:course_arch}--\ref{fig:multimodal_psn})}}} \\
+\midrule
+Productive Friction & Quick Start, \S\ref{sec:setup} & \textbf{Intentional cognitive engagement:} structuring AI-assisted study (\emph{Predict--Run--Explain}, auditing silent bugs) to prevent passive cognitive offloading and clinical \emph{never-skilling}. \\[3pt]
+
+Jagged Frontier & Quick Start, \S\ref{sec:setup} & \textbf{Uneven AI capability boundary:} tasks that look equally hard to humans can sit on opposite sides of what an LLM handles reliably vs.\ fails silently \citep{mollick2026coexistence}. \\[3pt]
+
+Centaur / Cyborg / Conjurer & Quick Start, \S\ref{sec:setup} & \textbf{Three deliberate human--AI collaboration modes} \citep{mollick2026coexistence}: \textbf{Centaur} divides tasks cleanly between human judgment and AI drafting; \textbf{Cyborg} co-thinks and debugs tightly line-by-line; \textbf{Conjurer} delegates an end-to-end task to an AI agent \emph{only} when you hold independent domain checks to audit the result. \\[3pt]
+
+$k$-fold cross-validation & Lab~0 (\texttt{02}) & \textbf{Resampling validation without leakage:} splits training data into $k$ equal subsets (e.g., $k=5$), iteratively training on $k-1$ folds and testing on the held-out fold so every patient is evaluated out-of-sample (with scaling fit strictly inside each training fold). \\[3pt]
+
+$F_1$-score & Lab~0 (\texttt{02}), Lab~4 & \textbf{Balanced precision--recall summary:} harmonic mean $F_1 = 2\,\mathrm{Precision}\cdot\mathrm{Recall}/(\mathrm{Precision}+\mathrm{Recall})$, penalizing classifiers that chase high recall at the expense of excessive false positives (or vice versa). \\[3pt]
+
+ROC / AUC (AUROC) & Lab~0 (\texttt{02}), \S\ref{sec:governance} & \textbf{Receiver Operating Characteristic \& Area Under the Curve:} plots sensitivity (true-positive rate) vs.\ $1-\text{specificity}$ (false-positive rate) across all decision thresholds; $\text{AUROC}\in[0.5,1.0]$ equals the probability that a random diseased patient receives a higher risk score than a random healthy control. \\[3pt]
+
+AUPRC & \S\ref{sec:governance} & \textbf{Area Under the Precision--Recall Curve:} focuses exclusively on positive predictions and misses, making it far more informative than AUROC under severe medical class imbalance (e.g., rare diseases or tiny lesions). \\[3pt]
+
+Encoder & Fig.~\ref{fig:multimodal_psn}, \S\ref{sec:psn} & \textbf{Neural feature compressor:} maps high-dimensional raw inputs (3D MRI volumes, EHR tables, clinical text) into a compact latent vector $\mathbf{z}\in\mathbb{R}^d$ capturing the patterns most informative for downstream tasks. \\[3pt]
+
+\texttt{PSN} & Lab~1, Fig.~\ref{fig:multimodal_psn} & \textbf{Patient Similarity Network:} cohort graph $G=(V,E)$ linking patients by multimodal similarity so community detection (e.g., Louvain) uncovers natural clinical subgroups without pre-assigned labels. \\[3pt]
+
+\texttt{GNN} \& \texttt{GCN} & \S\ref{sec:psn}, Fig.~\ref{fig:multimodal_psn} & \textbf{Graph Neural Network \& Graph Convolutional Network:} neural models operating directly on graphs; a \textbf{GCN} updates each patient's embedding via degree-normalized neighbor message passing (Eq.~\ref{eq:gcn}), propagating known clinical outcomes to similar unlabeled patients. \\[4pt]
+
+\midrule
+\multicolumn{3}{@{}l}{\textit{\textbf{Medical Imaging Standards, Benchmarks, Geometry \& Validation (Section~\ref{sec:imaging} \& Appendix~\ref{app:kiwi})}}} \\
+\midrule
+\texttt{NIfTI} \& \texttt{BIDS} & Lab~4 (\texttt{00--02}) & \textbf{Neuroimaging file \& dataset standards:} \textbf{NIfTI} (\texttt{.nii.gz}) stores 3D/4D voxel tensors together with a $4\times 4$ voxel-to-millimeter affine matrix; \textbf{BIDS} (Brain Imaging Data Structure) organizes NIfTI scans and JSON scanner metadata in a uniform, FAIR directory hierarchy. \\[3pt]
+
+\texttt{BraTS} & Lab~4, Team Proj. & \textbf{Brain Tumor Segmentation benchmark:} landmark multi-center glioma MRI dataset \citep{menze2015multimodal} pairing four coregistered contrasts ($T_1$, $T_1$-Gd, $T_2$, FLAIR) with expert sub-region labels (enhancing tumor, necrotic core, peritumoral edema). \\[3pt]
+
+Dice loss ($\mathcal{L}_{\text{Dice}}$) & Lab~4, Eq.~(\ref{eq:dice}) & \textbf{Overlap-based segmentation objective:} directly optimizes volumetric overlap between predicted and true masks so small lesions or seeds (1--5\% of voxels) are not overwhelmed by abundant background voxels. \\[3pt]
+
+\texttt{PCA} & App.~\ref{app:kiwi} (NB~\texttt{00}) & \textbf{Principal Component Analysis:} orthogonal linear projection finding directions of maximum variance; widely used for dimensionality reduction, though outer-shell 3D PCA can fail on near-spherical organs with RF shading (Figure~\ref{fig:kiwi_axis}). \\[3pt]
+
+\texttt{RMS} & App.~\ref{app:kiwi} (NB~\texttt{00}) & \textbf{Root Mean Square:} $\sqrt{\frac{1}{n}\sum_{i=1}^n e_i^2}$, quantifying typical error magnitude in physical units (e.g., $0.26\,\text{mm}$ straightness of the aligned kiwifruit columella centerline). \\[3pt]
+
+$SO(3)$ & App.~\ref{app:kiwi} (NB~\texttt{00}) & \textbf{3D Special Orthogonal Group:} the mathematical set of all rigid 3D rotations ($R^\top R = I$, $\det R = +1$), preserving physical distances, volumes, and handedness without shearing or mirroring. \\[3pt]
+
+EXIF-stripped & App.~\ref{app:kiwi} (Fig.~\ref{fig:kiwi_sketch}) & \textbf{Privacy-cleaned image metadata:} Exchangeable Image File Format tags (camera serial, exact timestamp, GPS coordinates) removed from photographs before sharing openly in public repositories. \\[3pt]
+
+Radiomics & Lab~4, Team Proj. & \textbf{Quantitative image phenotyping:} extracting mathematical shape, intensity, and texture features from segmented 3D tumors or organs to predict pathology, genomics (\textit{IDH}/\textit{MGMT}), or survival. \\[3pt]
+
+\texttt{STAPLE} & Lab~4 (Kiwi~\texttt{03b}) & \textbf{Simultaneous Truth and Performance Level Estimation:} statistical EM algorithm merging multiple imperfect human or AI segmentations into a probabilistic consensus while estimating each rater's sensitivity and specificity. \\[3pt]
+
+\texttt{PQ} (Panoptic Quality) & Lab~4 (Kiwi~\texttt{03b--04}) & \textbf{Instance segmentation metric:} $\text{PQ} = \text{SQ} \times \text{RQ}$ (Segmentation Quality $\times$ Recognition Quality); penalizes both merged/split objects and inaccurate boundaries, unlike voxel-only Dice. \\[3pt]
+
+\texttt{IMC} & Lab~4 (\texttt{03}) & \textbf{Imaging Mass Cytometry:} laser-ablation mass spectrometry measuring $\sim$37 metal-tagged protein markers simultaneously at $1\,\mu\text{m}$ single-cell resolution in intact tissue sections. \\[4pt]
+
+\midrule
+\multicolumn{3}{@{}l}{\textit{\textbf{Deep Learning, Foundation Models \& Mechanistic Digital Twins (Sections~\ref{sec:imaging}--\ref{sec:genai_mod}, Figure~\ref{fig:loop})}}} \\
+\midrule
+3D U-Net & Lab~4 & \textbf{Volumetric encoder--decoder CNN:} compresses a 3D MRI patch to capture broad anatomical context, then upsamples via skip connections to predict voxel-accurate 3D tumor or seed masks. \\[3pt]
+
+Self-Supervised Learning (\texttt{SSL}) & Lab~4 (Kiwi~\texttt{06}) & \textbf{Label-free pretraining:} trains a 3D encoder on unlabeled whole-organ scans (e.g., reconstructing masked image patches) so rich anatomical features transfer effectively when only a few dozen labeled instances exist. \\[3pt]
+
+\texttt{SAM\,2.1} / \texttt{MedSAM} & Lab~4 (Kiwi~\texttt{05}) & \textbf{Promptable vision foundation models:} Segment Anything Model~2.1 (with video-like 3D slice memory) and its medical adaptation \texttt{MedSAM} \citep{ma2024medsam,ma2025medsam2}, segmenting structures zero-shot from clicks or bounding boxes. \\[3pt]
+
+3D \texttt{U-Mamba} & Lab~4 (Kiwi~\texttt{06}) & \textbf{Selective State-Space Model (SSM):} combines CNN local detail with linear-time ($\mathcal{O}(N)$) long-range volumetric memory, avoiding the quadratic memory bottleneck of 3D Vision Transformers. \\[3pt]
+
+Conditional Diffusion & Lab~4 (Kiwi~\texttt{06}) & \textbf{Probabilistic generative segmentation:} models (e.g., \texttt{MedSegDiff}/\texttt{CIMD}) that iteratively denoise random noise conditioned on an MRI scan, producing calibrated posterior samples and boundary/count uncertainty $P(N\mid\mathbf{X})$. \\[3pt]
+
+Neurosymbolic \texttt{LTN} & Lab~3~(\texttt{08}), Lab~4~(\texttt{06--07}) & \textbf{Logic Tensor Networks:} couples neural perception with differentiable real-valued logical axioms (e.g., anatomical zone bounds, $T_2$ contrast rules, hard-core seed repulsion, or WHO~2021 glioma criteria) to prevent impossible predictions. \\[3pt]
+
+Digital Twin & Lab~5, Fig.~\ref{fig:loop} & \textbf{Physics-grounded virtual replica:} a mechanistic computational model of an organ or patient (e.g., Lab~5's 3D Bloch-MRI kiwifruit phantom) that simulates forward measurements, calibrates biophysical parameters, and audits AI against known ground truth. \\[3pt]
+
+ODE / PDE & Lab~5 & \textbf{Ordinary / Partial Differential Equations:} ODEs model rates of change over time alone (e.g., neuronal voltage, tumor volume, drug clearance); PDEs add spatial gradients (e.g., wound closure, tissue morphogenesis). \\[3pt]
+
+Bistable \texttt{XY} switch & Lab~5 (Kiwi~\texttt{01}) & \textbf{Genetic toggle switch:} a two-gene mutual-inhibition ODE (in kiwifruit sex determination, Y-linked \textit{SyGI}; analogous to mammalian \texttt{SRY/SOX9} vs.\ \texttt{WNT4}) that locks cells stably into one of two fate states. \\[3pt]
+
+Turing PDEs & Lab~5 (Kiwi~\texttt{01}) & \textbf{Reaction--diffusion self-organization:} coupled activator--inhibitor PDEs (Alan Turing, 1952) that spontaneously break symmetry to form periodic biological patterns --- e.g., kiwifruit carpel/locule rings or embryonic digit spacing. \\[3pt]
+
+3D Bloch $T_2$-MRI simulator & Lab~5 (Kiwi~\texttt{02}) & \textbf{Forward MRI physics twin:} solves nuclear spin relaxation ($S \propto \rho\,e^{-\text{TE}/T_2}$) on a known 3D digital tissue phantom to synthesize realistic MRI scans with exact ground-truth labels for benchmarking Lab~4 AI models. \\[3pt]
+
+Rician noise & Lab~5 (Kiwi~\texttt{02}) & \textbf{Magnitude MRI noise distribution:} because MRI images take the magnitude of complex quadrature signals ($\sqrt{S_{\text{Re}}^2 + S_{\text{Im}}^2}$), noise in dark background/seed voxels is non-Gaussian and positively skewed (a \emph{Rician floor}), biasing naive intensity thresholds. \\[3pt]
+
+Tikhonov SVD & Lab~5 (Kiwi~\texttt{02}) & \textbf{Regularized inverse-problem solver:} Singular Value Decomposition with Tikhonov damping stabilizes noisy ill-posed reconstructions (e.g., deblurring partial-volume MRI or clinical ECG/EEG source imaging) so measurement noise does not explode. \\[4pt]
+
+\midrule
+\multicolumn{3}{@{}l}{\textit{\textbf{Explainable, Trustworthy \& Regulated Biomedical AI (Sections~\ref{sec:genai_mod}--\ref{sec:governance}, Figure~\ref{fig:loop} Center)}}} \\
+\midrule
+Semi-Verifiability & Lab~4 (Kiwi~\texttt{03}), \S\ref{sec:governance} & \textbf{Auditing without complete ground truth:} verifying AI outputs through converging orthogonal checks --- physical size priors, anatomical bounds, multi-planar visual overlays, synthetic injections, micro-ground-truth sub-volumes, and cross-method consensus. \\[3pt]
+
+\texttt{XAI} & Lab~2--3, \S\ref{sec:governance} & \textbf{Explainable Artificial Intelligence:} methods making black-box model reasoning inspectable by clinicians and scientists (via saliency maps, feature attributions, or interpretable attention weights) to audit failure modes and build calibrated trust. \\[3pt]
+
+\texttt{Grad-CAM} & Lab~2 (\texttt{C3}) & \textbf{Gradient-weighted Class Activation Mapping:} highlights which spatial pixels or 3D image regions drove a CNN's classification, exposing shortcut learning (e.g., relying on hospital text markers rather than anatomy). \\[3pt]
+
+\texttt{SHAP} / \texttt{LIME} & Lab~3 (\texttt{05}) & \textbf{Feature-attribution XAI methods:} game-theoretic (SHAP) and local surrogate (LIME) methods quantifying how much each clinical variable pushed an individual patient's predicted risk up or down. \\[3pt]
+
+\texttt{RAG} & Lab~3 (\texttt{04}), \S\ref{sec:genai_mod} & \textbf{Retrieval-Augmented Generation:} grounds LLM answers by retrieving verified passages from guidelines or literature before generating text, drastically reducing fabricated citations and hallucinations. \\[3pt]
+
+EU AI Act & Lab~3 (\texttt{06}), \S\ref{sec:governance} & \textbf{Regulation (EU) 2024/1689:} risk-based European legal framework classifying most diagnostic/prognostic medical AI as \emph{high-risk}, mandating transparency, data governance, bias audits, post-market monitoring, and human oversight. \\[3pt]
+
+\texttt{FAIR} & Lab~4, \S\ref{sec:governance} & \textbf{Findable, Accessible, Interoperable, Reusable:} international principles for scientific data and code stewardship \citep{wilkinson2016fair}, ensuring datasets (such as BIDS MRI archives) and analyses remain reproducible by humans and machines. \\[3pt]
+
+\texttt{TRIPOD+AI} / \texttt{FUTURE-AI} & Lab~0, \S\ref{sec:governance} & \textbf{Clinical AI reporting \& lifecycle standards:} transparent reporting checklist for clinical prediction models (\texttt{TRIPOD+AI}; \citealp{collins2024tripodai}) and end-to-end international consensus guidelines for trustworthy medical AI (\texttt{FUTURE-AI}; \citealp{lekadir2025futureai}). \\
+\end{longtable}
+\end{footnotesize}
+
+% =====================================================================
+% APPENDIX B: THE KIWI 7T MRI CHALLENGE & SKETCH-TO-EXPERIMENT
+% =====================================================================
+\newpage
+\section{The Kiwi \texorpdfstring{7\,T}{7 T} MRI Challenge \& ``From Sketch to Experiment''}
+\label{app:kiwi}
+
+From Lecture~1 in January through Labs~4 and~5 in February, BMED365-2027 uses a real preclinical \textbf{7\,T Bruker Pharmascan} 3D MRI scan of an intact kiwifruit (\emph{Actinidia deliciosa}, acquired 17~February 2005 at UiB's Molecular Imaging Center; $256 \times 256 \times 128$ voxels, anisotropic spacing $0.2344 \times 0.2344 \times 0.5000\,\text{mm}^3$, 2D RARE $T_2$-weighted spin-echo, $\text{TR}=18{,}520.8\,\text{ms}$, $\text{TE}=63.9\,\text{ms}$) as a unifying 7-week benchmark (\nb{Lab4-Comp-Imag/Kiwi-challenge/README.md}{Lab4-Comp-Imag/Kiwi-challenge} and \nb{Lab5-Comp-Mod/Kiwi-challenge/README.md}{Lab5-Comp-Mod/Kiwi-challenge}).
+
+\subsection{Anatomy, \texorpdfstring{7\,T $T_2$}{7 T T2}-MRI Contrast Inversion, and Clinical Analogy}
+
+Everyone immediately recognizes a sliced kiwifruit optically --- yet MRI does not measure visible color. Instead, $T_2$-weighted RARE MRI measures local mobile-water relaxation. As shown in Figure~\ref{fig:kiwi_optics_mri}, this produces a dramatic \textbf{contrast inversion}: the bright-white central fibrous \emph{columella} contains tightly bound structural water with short $T_2$ and turns \textbf{jet black}, visually mimicking the dark lignified seeds embedded in the bright, water-rich \emph{locular mucilage}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{../Lab4-Comp-Imag/Kiwi-challenge/assets/photo_mri_kiwi_20050219.jpg}
+\caption{Optical cross-section (left) vs.\ 7\,T $T_2$-weighted RARE MRI axial slice (right) of \emph{Actinidia deliciosa} (UiB MIC, February 2005). Notice the MRI \emph{contrast inversion}: the optically white central fibrous \emph{columella} appears dark in $T_2$ MRI, alongside dark lignified seeds suspended in bright water-rich radial locules, fine radial \emph{septa}, and the outer peel.}
+\label{fig:kiwi_optics_mri}
+\end{figure}
+
+Table~\ref{tab:kiwi_analogy} maps each botanical structure directly to its clinical imaging counterpart, while Figure~\ref{fig:kiwi_teaser} illustrates why naive dark-intensity thresholding collapses on Day~1 (fragmenting the dark columella and peel into $64{,}291$ bogus objects) and how the curated 98-seed 3D Micro-Ground-Truth sector (\texttt{80 $\times$ 80 $\times$ 16} equatorial slab) enables quantitative auditing.
+
+\begin{table}[htbp]
+\centering
+\caption{Why a 7\,T kiwifruit scan mirrors real clinical biomedical imaging tasks.}
+\label{tab:kiwi_analogy}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{3.3cm} >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X @{}}
+\toprule
+\textbf{Kiwi 7\,T Feature} & \textbf{MRI Appearance \& Physics} & \textbf{Clinical / Biomedical Imaging Parallel} \\
+\midrule
+Whole intact berry & $\sim 74\,\text{cm}^3$ ellipsoid with RF $B_1$ shading & Whole organ (human brain, prostate, kidney) subject to scanner coil bias fields. \\
+Dark 3D seeds ($\sim$1--3\,mm$^3$) & Short-$T_2$ lignified \emph{testa} ($\sim$35--110 voxels) & Focal pathology / ``lesion load'' ($V_{\text{seeds}}/V_{\text{kiwi}}$): MS plaques, cerebral microbleeds, micrometastases, or 3D cell nuclei. \\
+Central \emph{columella} \& peel & Dark fibrous core mimicking seed intensity & Confounding dark anatomical structures (ventricles, vessels, bone/air boundaries) causing massive false positives under naive thresholding. \\
+Anisotropic $2.13:1$ voxels & $0.2344 \times 0.2344 \times 0.5000\,\text{mm}^3$ & Routine clinical 2D multi-slice MRI where thick slices cause partial-volume blurring and 2D stereological overcounting (\emph{Wicksell's fallacy}). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../Lab4-Comp-Imag/Kiwi-challenge/assets/kiwi_lecture1_teaser_card.png}
+\caption{The Lecture~1 Kiwi Challenge teaser card (\nb{Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf}{Beamer slides}): (1)~central 7\,T axial slice showing the Micro-GT sector; (2)~naive dark-intensity thresholding collapses into $64{,}291$ false fragments by leaking into the dark columella and peel; (3)~zoomed view of the curated 98-seed 3D Micro-Ground-Truth validation sector.}
+\label{fig:kiwi_teaser}
+\end{figure}
+
+Across Block~2, this single dataset anchors a complete end-to-end research ladder:
+\begin{itemize}[nosep,leftmargin=1.5em]
+    \item \textbf{Lab~4 (\nb{Lab4-Comp-Imag/Kiwi-challenge/README.md}{Notebooks 00--07} + \texttt{docs/}):} Progresses from raw \texttt{DICOM $\to$ NIfTI/BIDS} (\texttt{00--02}) and semi-verifiability + interactive 3D \texttt{STAPLE} inter-rater consensus (\texttt{03--03b}) through 3D semantic vs.\ instance U-Net (\texttt{04}), live \texttt{SAM\,2.1}/\texttt{MedSAM} foundation models (\texttt{05}), pure-PyTorch frontier paradigms (\texttt{3D SSL}, \texttt{3D U-Mamba}, Conditional Diffusion, \texttt{LTN}; \texttt{06}), and a full differentiable Neurosymbolic AI deep dive (\texttt{07}) --- plus a prospective $<90$-minute wet-lab gold-standard protocol (\emph{Archimedes volumetry $\to$ pectinase digestion $\to$ ethanol pycnometry $\to$ 600\,dpi monolayer optical census}).
+    \item \textbf{Lab~5 (\nb{Lab5-Comp-Mod/Kiwi-challenge/README.md}{Notebooks 00, 00a, 01--02}):} Closes the loop from the physics/biology side with a Visual Mathematical Primer (\texttt{00}), open-access histology \& MRI contrast atlas (\texttt{00a}), developmental morphogenesis ODEs/Turing PDEs (\texttt{01}), and 3D point-process repulsion, Tikhonov SVD inverse regularization, and a \textbf{Generative 3D Synthetic Bloch-MRI Digital Twin} (\texttt{02}) with exact known ground truth.
+\end{itemize}
+
+\subsection{AI-Assisted Scientific Coding Case Study: ``From Sketch to Experiment''}
+
+How does BMED365's \emph{Centaur/Cyborg} workflow (Section~\ref{sec:setup}) look in real biomedical research? Companion Notebook~00 of the Neurosymbolic Technical Report (\nb{Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/notebooks/00_isotropic_reslicing_and_polar_alignment.ipynb}{NB 00: isotropic reslicing \& polar alignment}) documents an authentic research episode \emph{from handwritten notepad sketch to quantitative experiment}.
+
+Because the 2005 kiwifruit rested obliquely inside the 7\,T bore with anisotropic ($2.13:1$) voxels, the author formulated a two-stage canonical preprocessing map $f = f_2 \circ f_1 : \Omega_{\text{native}} \to \Omega_{\text{canon}}$ on paper during a quiet writing retreat (\emph{Stilleskriving HKS, 26/11-26}; Figure~\ref{fig:kiwi_sketch}): first reslicing to an isotropic cubic grid ($f_1$), then rigidly aligning the fruit's North--South poles parallel to the $z$-axis ($f_2$), while preserving exact invertibility ($f^{-1}$) back to the unaltered scanner coordinates. That sketch was paired with the single unedited domain-grounded prompt reproduced verbatim below.
+
+\begin{figure}[htbp]
+\centering
+\fbox{\includegraphics[width=0.52\textwidth]{../Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/figures/fig00_sketch_stilleskriving_20261126.jpg}}
+\caption{Original handwritten formulation (\emph{Stilleskriving HKS, 26/11-26}; illumination-enhanced and EXIF-stripped): tilted anisotropic kiwifruit lattice mapped by $f = f_2 \circ f_1$ onto an isotropic cubic grid with North--South (N--S) poles aligned strictly parallel to the $z$-axis.}
+\label{fig:kiwi_sketch}
+\end{figure}
+
+\begin{companionbox}[{Original Prompt (Reproduced Verbatim, 26/11-26 --- Original Typos Intact)}]
+\footnotesize\itshape
+In the relation to the Lab4 Kiwi-challenge I wnat to explore the following transformations (being sketched at Stilleskriving HKS 26/11-26 ). This relates to \nolinkurl{https://github.com/arvidl/BMED365-2027/tree/main/Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/notebooks} and a possible set of initial transformations of the intact 2005 UiB 7\,T Bruker Pharmascan RARE kiwifruit MRI (\texttt{256 $\times$ 256 $\times$ 128}, anisotropic voxel spacing \texttt{0.2344 $\times$ 0.2344 $\times$ 0.5000 mm$^3$}) with implications for the curated 3D Micro-Ground-Truth (\texttt{98} 3D seed instances). The idea behind these intitial transformation is to better deal with the seed segmentation problem (both manual segmentation and automated neurosymbolic segmentation) by making the voxels isotropic obtained by slice interpolation and reslicing along the long axis of the fruit, and then make an affine (rigid) transformation of the Kiwifruit object such that the (estimated) ``North pole'' and ``South pole'' is paralell to the z-axis in the intrisic coordinate system of the kiwi. By proper initial transformations and interpolation techniques - brining the origninal Kiwi recording into a new geometric representation - I thereby expect the manual and automated segmentation problem to be easier to perform and also visualize / evaluate. Eventually, the instance-segmented seeds can also be transformed back to the original Kiwi acquisition. If this is an interesting avenue to explore, please consider an implementation as a new Jupyter notebook 00 in \nolinkurl{Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/notebooks}.
+\end{companionbox}
+
+Rather than blindly confirming the hypothesis, the resulting Notebook~00 empirically tested three polar-axis estimators and uncovered a striking biomedical geometry pitfall (Figure~\ref{fig:kiwi_axis}): naive outer-mask PCA failed by $>17^\circ$ ($29.2^\circ$ vs.\ $11.8^\circ$) because the near-spherical berry ($1.10:1$ aspect ratio) plus 7\,T RF $B_1$ polar shading destabilize the outer-shell covariance eigenvector. Locking onto the internal fibrous \emph{columella} centerline instead pierced the exact anatomical N--S poles and cut transverse slice eccentricity by $>50\%$ (mean $1.24\,\text{mm} \to 0.55\,\text{mm}$; columella RMS $0.26\,\text{mm}$).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/figures/fig00a_ns_axis_estimation.png}
+\caption{Empirical discovery from Companion \nb{Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/notebooks/00_isotropic_reslicing_and_polar_alignment.ipynb}{Notebook 00}: (a)~native sagittal slice showing why naive outer-mask PCA ($29.2^\circ$, dashed red) slices out of the core whereas the internal fibrous columella axis ($11.8^\circ$, gold) pierces the exact N and S poles; (b)~native coronal view ($+1.9^\circ$ tilt); (c)~canonical N--S alignment cuts transverse centroid eccentricity along the berry axis by $>50\%$.}
+\label{fig:kiwi_axis}
+\end{figure}
+
+\begin{clinicalbox}[Didactic Note --- What Makes This Human--AI Workflow Effective in Biomedicine?]
+\small
+\begin{itemize}[nosep,leftmargin=1.4em]
+    \item \textbf{Domain scientist leads the formulation:} Clear physical insight (anisotropy + bore tilt), algebraic structure ($f = f_2 \circ f_1$), and the metrological requirement of \textbf{invertibility} ($f^{-1}$) matter far more than polished prose or typo-free ``prompt engineering.''
+    \item \textbf{High-signal context anchors:} Specifying exact scanner geometry (\texttt{256$\times$256$\times$128}, \texttt{0.2344$\times$0.2344$\times$0.5000\,mm$^3$}), ground-truth scale (\texttt{98} seeds), a visual sketch, and the exact repository path anchors the generated code in verifiable biomedical reality.
+    \item \textbf{Hypothesis-testing rather than confirmation:} Open-ended framing (\emph{``If this is an interesting avenue to explore\dots''}) invites the AI coding collaborator to \textbf{empirically stress-test} the hypothesis --- revealing non-obvious pitfalls (outer-mask PCA bias, two-pass vs.\ single-pass cubic B-spline pullback PSNR loss, and discrete vs.\ soft label warping) instead of rubber-stamping assumptions.
+\end{itemize}
+\end{clinicalbox}
 
 \end{document}
