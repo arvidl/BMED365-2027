@@ -1,0 +1,395 @@
+% =============================================================================
+% BMED365 (Spring 2027) — Course Presentation Poster (A4 Portrait, 210x297 mm)
+% Editable LaTeX / TikZ source
+%
+% University of Bergen (Department of Biomedicine) & MMIV
+%
+% Compile (run twice so TikZ page anchors settle):
+%   pdflatex bmed365-2027-poster-tikz.tex
+%   pdflatex bmed365-2027-poster-tikz.tex
+% =============================================================================
+\documentclass[10pt]{article}
+
+\usepackage{fix-cm}
+\usepackage[a4paper, margin=0pt]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[sfdefault,lining,scaled=0.95]{FiraSans}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{qrcode}
+\usepackage{tikz}
+\usetikzlibrary{calc, positioning, shapes.geometric, arrows.meta, shadings}
+\usepackage[hidelinks]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% =============================================================================
+% EASY-TO-EDIT COURSE METADATA (update here for future semesters)
+% =============================================================================
+\newcommand{\CourseCode}{BMED365}
+\newcommand{\CourseTitleLineOne}{Computational Imaging, Modeling}
+\newcommand{\CourseTitleLineTwo}{\& AI in Biomedicine}
+\newcommand{\SemesterTag}{SPRING 2027}
+\newcommand{\CreditsTag}{10 ECTS}
+\newcommand{\CourseDates}{Jan 4 -- Mar 5, 2027}
+\newcommand{\CourseRoom}{9a110bp (BB-bygget)}
+\newcommand{\Coordinator}{Arvid Lundervold, BSc, MD, PhD}
+\newcommand{\AdminEmail}{studie.biomed@uib.no}
+\newcommand{\RepoURL}{https://github.com/arvidl/BMED365-2027}
+\newcommand{\RepoShort}{github.com/arvidl/BMED365-2027}
+\newcommand{\UiBURL}{https://www4.uib.no/en/studies/courses/bmed365?start_semester=2027V}
+\newcommand{\UiBShort}{uib.no/en/studies/courses/bmed365}
+
+% =============================================================================
+% UIB / MMIV BIOMEDICAL COLOR PALETTE
+% =============================================================================
+\definecolor{uibnavy}{RGB}{0, 31, 61}
+\definecolor{uibblue}{RGB}{0, 61, 115}
+\definecolor{uibblueMid}{RGB}{12, 86, 150}
+\definecolor{uibteal}{RGB}{0, 118, 138}
+\definecolor{uibcyan}{RGB}{77, 216, 230}
+\definecolor{uibred}{RGB}{175, 28, 44}
+\definecolor{uibgreen}{RGB}{24, 114, 72}
+\definecolor{uibemerald}{RGB}{56, 214, 155}
+\definecolor{uibgold}{RGB}{176, 122, 18}
+\definecolor{uibamber}{RGB}{240, 184, 66}
+\definecolor{pagebg}{RGB}{246, 248, 251}
+\definecolor{cardborder}{RGB}{212, 224, 235}
+\definecolor{inkdark}{RGB}{24, 38, 54}
+\definecolor{inkmuted}{RGB}{78, 98, 118}
+\definecolor{softblue}{RGB}{237, 243, 249}
+\definecolor{softteal}{RGB}{233, 246, 248}
+\definecolor{softgreen}{RGB}{237, 248, 242}
+\definecolor{softgold}{RGB}{253, 248, 235}
+\definecolor{softred}{RGB}{253, 241, 242}
+
+\begin{document}
+\begin{tikzpicture}[remember picture, overlay, x=1mm, y=-1mm]
+  % Set origin (0,0) to top-left corner of A4 page (210mm x 297mm)
+  \begin{scope}[shift={(current page.north west)}]
+
+    % =========================================================================
+    % 1. PAGE BACKGROUND
+    % =========================================================================
+    \fill[pagebg] (0,0) rectangle (210,297);
+
+    % =========================================================================
+    % 2. TOP ARCHITECTURAL HERO BANNER (y: 0..68 mm)
+    % =========================================================================
+    \shade[left color=uibnavy, right color=uibblue] (0,0) rectangle (132,68);
+    \shade[top color=uibnavy!85!uibteal, bottom color=uibteal!75!uibnavy] (132,0) rectangle (210,68);
+    % Left vertical UiB crimson bar
+    \fill[uibred] (0,0) rectangle (4.2,68);
+    % Subtle architectural grid lines in right diagram panel
+    \begin{scope}[opacity=0.08, white, line width=0.2pt]
+      \foreach \gx in {142,154,166,178,190,202} \draw (\gx,0) -- (\gx,68);
+      \foreach \gy in {12,24,36,48,60} \draw (132,\gy) -- (210,\gy);
+    \end{scope}
+    % Crisp hairline divider between left & right hero panels
+    \draw[uibcyan, opacity=0.35, line width=0.5pt] (132,0) -- (132,68);
+    % Multicolor bottom rule
+    \fill[uibcyan]    (0,68)   rectangle (62,69.5);
+    \fill[uibemerald] (62,68)  rectangle (118,69.5);
+    \fill[uibamber]   (118,68) rectangle (168,69.5);
+    \fill[uibred]     (168,68) rectangle (210,69.5);
+
+    % Left Hero Typography
+    \node[anchor=north west, text=uibcyan!85!white, font=\fontsize{7.3}{9}\selectfont\bfseries]
+      at (11, 7.5) {UNIVERSITY OF BERGEN \;\textperiodcentered\; DEPT.\ OF BIOMEDICINE \;\textperiodcentered\; MMIV};
+
+    % Pills: Spring 2027 | 10 ECTS | Open Access
+    \node[anchor=north west, fill=uibred, text=white, rounded corners=2.4mm,
+          inner xsep=2.8mm, inner ysep=1.1mm, font=\fontsize{7.1}{8}\selectfont\bfseries]
+      at (11, 13.5) {\SemesterTag};
+    \node[anchor=north west, fill=uibcyan!18!uibnavy, draw=uibcyan!70!white, line width=0.45pt,
+          text=uibcyan!30!white, rounded corners=2.4mm,
+          inner xsep=2.8mm, inner ysep=1.1mm, font=\fontsize{7.1}{8}\selectfont\bfseries]
+      at (38.5, 13.5) {\CreditsTag};
+    \node[anchor=north west, fill=uibemerald!18!uibnavy, draw=uibemerald!70!white, line width=0.45pt,
+          text=uibemerald!25!white, rounded corners=2.4mm,
+          inner xsep=2.8mm, inner ysep=1.1mm, font=\fontsize{7.1}{8}\selectfont\bfseries]
+      at (59.5, 13.5) {OPEN ACCESS \textperiodcentered{} CC BY-SA 4.0};
+
+    % Giant Course Code
+    \node[anchor=north west, text=white, font=\fontsize{38}{40}\selectfont\bfseries]
+      at (10.2, 22.0) {\CourseCode};
+
+    % Title lines
+    \node[anchor=north west, text=white!94!uibcyan, font=\fontsize{13.8}{16}\selectfont\bfseries]
+      at (11, 37.8) {\CourseTitleLineOne};
+    \node[anchor=north west, text=uibcyan!90!white, font=\fontsize{13.8}{16}\selectfont\bfseries]
+      at (11, 44.3) {\CourseTitleLineTwo};
+
+    % Value proposition tagline
+    \node[anchor=north west, text width=114mm, align=left, text=white!82!uibcyan,
+          font=\fontsize{8.5}{11.5}\selectfont]
+      at (11, 52.8) {\raggedright Hands-on biomedical AI --- from medical images and patient similarity networks to foundation models, trustworthy AI, and biophysical digital twins.};
+
+    % Right Hero Panel: Native LaTeX Math + Bespoke TikZ Computational Triad
+    \node[anchor=north, fill=uibnavy!75!black, fill opacity=0.72, text opacity=1,
+          draw=uibcyan!65!white, line width=0.55pt, rounded corners=2.2mm,
+          minimum width=64mm, minimum height=14.5mm, align=center]
+      (eqbox) at (171, 6.0) {
+        {\color{uibcyan!85!white}\fontsize{6.6}{7.5}\selectfont\bfseries UNIFYING MATHEMATICAL LENS}\\[1.6pt]
+        {\color{white}\fontsize{13.5}{15}\selectfont$y \approx f(\mathbf{X};\,\boldsymbol{\theta})$}\\[1pt]
+        {\color{white!75!uibcyan}\fontsize{6.4}{7.5}\selectfont Classical ML $\cdot$ Deep Learning $\cdot$ LLMs $\cdot$ Physics}
+      };
+
+    % Top-left mini visual: 7T MRI Kiwi slice
+    \begin{scope}[shift={(152, 37.5)}]
+      \fill[uibgreen!65!uibnavy, draw=uibemerald, line width=0.6pt] (0,0) ellipse (11.2mm and 9.8mm);
+      \draw[uibemerald!60!white, dashed, line width=0.35pt] (0,0) ellipse (8.1mm and 7.0mm);
+      \fill[uibemerald!22!white, draw=white!80!uibemerald, line width=0.4pt] (0,0) ellipse (3.4mm and 2.9mm);
+      \foreach \a in {0,30,...,330} {
+        \pgfmathsetmacro{\sx}{5.8*cos(\a+15)}
+        \pgfmathsetmacro{\sy}{5.0*sin(\a+15)}
+        \fill[uibnavy, draw=uibcyan!85!white, line width=0.25pt] (\sx,\sy) circle (0.65mm);
+      }
+      \foreach \a in {45,165,285} {
+        \pgfmathsetmacro{\sx}{5.8*cos(\a)}
+        \pgfmathsetmacro{\sy}{5.0*sin(\a)}
+        \draw[uibamber, line width=0.5pt] (\sx,\sy) circle (1.25mm);
+      }
+      \node[text=white, font=\fontsize{6.2}{7}\selectfont\bfseries] at (0, 12.6) {7\,T MRI Kiwi};
+    \end{scope}
+
+    % Top-right mini visual: Patient Similarity Network (PSN)
+    \begin{scope}[shift={(190, 37.5)}]
+      \fill[uibnavy!65!black, fill opacity=0.45, draw=uibcyan!65!white, line width=0.5pt] (0,0) circle (10.5mm);
+      \draw[uibcyan!70!white, line width=0.45pt] (-5.5,-3.5) -- (0.5,-5.8) -- (5.8,-1.8) -- (2.0,4.5) -- (-4.5,3.8) -- (-5.5,-3.5);
+      \draw[uibcyan!55!white, line width=0.4pt] (-5.5,-3.5) -- (2.0,4.5);
+      \draw[uibcyan!55!white, line width=0.4pt] (0.5,-5.8) -- (-0.8,0.2) -- (5.8,-1.8);
+      \draw[uibcyan!55!white, line width=0.4pt] (-4.5,3.8) -- (-0.8,0.2);
+      \fill[uibcyan]    (-5.5,-3.5) circle (1.4mm);
+      \fill[uibcyan]    (-4.5, 3.8) circle (1.2mm);
+      \fill[uibamber]   ( 0.5,-5.8) circle (1.5mm);
+      \fill[uibamber]   ( 5.8,-1.8) circle (1.3mm);
+      \fill[uibemerald] (-0.8, 0.2) circle (1.5mm);
+      \fill[uibred!85!white] (2.0, 4.5) circle (1.4mm);
+      \node[text=white, font=\fontsize{6.2}{7}\selectfont\bfseries] at (0, 12.6) {PSN \& Graphs};
+    \end{scope}
+
+    % Connecting arrow between Kiwi and PSN
+    \draw[-{Stealth[length=2.2mm]}, uibamber, line width=0.7pt] (164.5, 37.5) -- (178.0, 37.5);
+
+    % Bottom mini visual: Mechanistic Bloch / ODE Signal Wave
+    \draw[uibcyan!40!white, line width=0.35pt] (141, 59.5) -- (201, 59.5);
+    \draw[uibamber, line width=0.85pt, smooth, samples=70, domain=0:58]
+      plot ({142 + \x}, {59.5 - 4.2*exp(-0.055*\x)*sin(deg(0.58*\x))});
+    \node[text=uibcyan!85!white, font=\fontsize{6.2}{7}\selectfont\bfseries]
+      at (171, 64.6) {MECHANISTIC ODE/PDE \& BLOCH DIGITAL TWIN};
+
+    % =========================================================================
+    % 3. TARGET AUDIENCE & BEGINNER WELCOME STRIP (y: 73..96 mm)
+    % =========================================================================
+    % Left card: Who Is This For?
+    \filldraw[fill=white, draw=cardborder, line width=0.45pt, rounded corners=2.2mm]
+      (11, 73) rectangle (115, 96);
+    \begin{scope}
+      \clip[rounded corners=2.2mm] (11, 73) rectangle (115, 96);
+      \fill[uibred] (11, 73) rectangle (13.3, 96);
+    \end{scope}
+    \node[anchor=north west, text=uibblue, font=\fontsize{8.5}{10}\selectfont\bfseries]
+      at (16, 75.5) {\faUserGraduate\;\;WHO IS THIS COURSE FOR?};
+    \node[anchor=north west, text width=95mm, text=inkdark, font=\fontsize{7.7}{10.5}\selectfont]
+      at (16, 81.2) {\raggedright Master's and PhD students in \textbf{Biomedicine}, \textbf{Molecular Biology}, \textbf{Bioinformatics}, \textbf{Medical Physics}, \textbf{MedTech}, and \textbf{Medicine}. \textbf{No prior coding background required} --- concepts are explained plainly for life scientists.};
+
+    % Right card: Zero-Install Start
+    \filldraw[fill=softteal, draw=uibteal!35!white, line width=0.45pt, rounded corners=2.2mm]
+      (119, 73) rectangle (199, 96);
+    \begin{scope}
+      \clip[rounded corners=2.2mm] (119, 73) rectangle (199, 96);
+      \fill[uibteal] (119, 73) rectangle (121.3, 96);
+    \end{scope}
+    \node[anchor=north west, text=uibteal!90!black, font=\fontsize{8.5}{10}\selectfont\bfseries]
+      at (124, 75.5) {\faRocket\;\;ZERO-INSTALL BEGINNER PATH};
+    \node[anchor=north west, text width=72mm, text=inkdark, font=\fontsize{7.7}{10.5}\selectfont]
+      at (124, 81.2) {\raggedright Run notebooks free in \textbf{Google Colab} (with GPU) or locally via \texttt{uv}. Focus on the curated \textbf{Core} track, join the \textbf{Tue 12 Jan} live Python clinic, and practice \textit{Productive Friction} AI co-coding.};
+
+    % =========================================================================
+    % 4. MAIN ASYMMETRIC TWO-COLUMN BODY (y: 100..219 mm)
+    % =========================================================================
+
+    % ----- LEFT MAIN COLUMN (x: 11..128 mm): TWO-BLOCK CURRICULUM -----
+    \filldraw[fill=white, draw=cardborder, line width=0.45pt, rounded corners=2.5mm]
+      (11, 100) rectangle (128, 219);
+
+    % Block 1 Header Bar
+    \begin{scope}
+      \clip[rounded corners=2.5mm] (11, 100) rectangle (128, 219);
+      \shade[left color=uibblue, right color=uibblueMid] (11, 100) rectangle (128, 109.2);
+    \end{scope}
+    \node[anchor=west, text=white, font=\fontsize{9.0}{10.5}\selectfont\bfseries]
+      at (15, 104.6) {BLOCK 1 \;\textperiodcentered\; JANUARY \quad{\color{uibcyan!75!white}\fontsize{7.8}{9}\selectfont Foundational AI \& Computational Medicine}};
+
+    % Helper for clean ragged-right lab rows (zero hyphenation!)
+    \newcommand{\labitem}[5]{% y, color, icon, title, desc
+      \node[anchor=north west, text=#2, font=\fontsize{8.0}{9}\selectfont] at (14.6, #1) {#3};
+      \node[anchor=north west, text width=103mm, text=inkdark, font=\fontsize{7.5}{9.6}\selectfont]
+        at (21.2, #1-0.4) {\raggedright\textbf{\color{#2}#4}\;---\;#5};
+    }
+
+    \labitem{111.6}{uibblue}{\faLaptopCode}{Quick Start: AI-Assisted Python}{Zero-install Google Colab pre-work + Tue 12 Jan live clinic; Centaur/Cyborg AI workflows \& silent bug auditing.}
+    \labitem{121.6}{uibblue}{\faChartBar}{Lab 0: Classical Machine Learning}{\texttt{scikit-learn} classification, cross-validation, ROC/AUC, calibration, TRIPOD+AI reporting \& optional PyCaret AutoML.}
+    \labitem{131.6}{uibblue}{\faProjectDiagram}{Lab 1: Network Science \& PSN}{Graph theory, \texttt{NetworkX}, Patient Similarity Networks \& Louvain subgroups on clinical IBS and WAIS-IV cognitive profiles.}
+    \labitem{141.6}{uibblue}{\faBrain}{Lab 2: Deep Learning in Medicine}{Neural networks, PyTorch CNNs, Grad-CAM XAI, ECG arrhythmia classification \& medical image analysis.}
+    \labitem{151.6}{uibblue}{\faRobot}{Lab 3: Generative AI, LLMs \& Ethics}{Transformers, RAG, context engineering, neurosymbolic AI, XAI, trustworthy AI \& the EU AI Act.}
+
+    % Team Project highlight box inside Block 1 (clean wrapped 2 lines, stays inside border)
+    \filldraw[fill=softblue, draw=uibblue!28!white, line width=0.4pt, rounded corners=1.8mm]
+      (14.6, 162.4) rectangle (124.4, 173.4);
+    \node[anchor=north west, text=uibblue, font=\fontsize{8.0}{9}\selectfont] at (16.8, 165.4) {\faUsers};
+    \node[anchor=north west, text width=100mm, text=inkdark, font=\fontsize{7.4}{9.5}\selectfont]
+      at (23.2, 163.8) {\raggedright\textbf{\color{uibblue}Team Project (Jan 26 Talk \textperiodcentered{} Jan 28 Report):} Interdisciplinary grant proposal on \textit{Precision Medicine \& Quantitative Imaging in Glioblastoma}.};
+
+    % Block 2 Subheader Bar inside Left Card
+    \shade[left color=uibteal!92!black, right color=uibteal] (11, 176.2) rectangle (128, 185.0);
+    \node[anchor=west, text=white, font=\fontsize{9.0}{10.5}\selectfont\bfseries]
+      at (15, 180.6) {BLOCK 2 \;\textperiodcentered\; FEBRUARY \quad{\color{uibcyan!65!white}\fontsize{7.8}{9}\selectfont Computational Imaging \& Modeling}};
+
+    \labitem{187.4}{uibteal!90!black}{\faMicroscope}{Lab 4: Computational Imaging}{MRI physics, 3D mpMRI glioma segmentation (BraTS), Imaging Mass Cytometry (IMC), SAM 2.1 / MedSAM \& Kiwi 7\,T benchmark.}
+    \labitem{197.6}{uibteal!90!black}{\faWaveSquare}{Lab 5: Computational Modeling}{ODE/PDE physiology (action potentials, tumor growth, blood flow, kidney, DCE-MRI), LLM consciousness \& Kiwi 3D Bloch Twin.}
+
+    % Individual Project highlight box inside Block 2 (symmetric with Team Project!)
+    \filldraw[fill=softteal, draw=uibteal!32!white, line width=0.4pt, rounded corners=1.8mm]
+      (14.6, 207.8) rectangle (124.4, 216.6);
+    \node[anchor=west, text=uibteal!90!black, font=\fontsize{8.0}{9}\selectfont] at (16.8, 212.2) {\faChalkboardTeacher};
+    \node[anchor=west, text width=100mm, text=inkdark, font=\fontsize{7.4}{9.5}\selectfont]
+      at (23.2, 212.2) {\raggedright\textbf{\color{uibteal!90!black}Individual Project (Feb 9 PDF \textperiodcentered{} Feb 10 Talk):} Student-defined research topic presented as a Digital Speed Poster with AI reflection.};
+
+    % ----- RIGHT SIDEBAR (x: 132..199 mm): 3 STACKED SIGNATURE CARDS -----
+
+    % Card A: 7T MRI Kiwi Red Thread (y: 100..154 mm)
+    \filldraw[fill=softgreen, draw=uibgreen!40!white, line width=0.45pt, rounded corners=2.4mm]
+      (132, 100) rectangle (199, 154);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (132, 100) rectangle (199, 154);
+      \fill[uibgreen] (132, 100) rectangle (199, 107.6);
+    \end{scope}
+    \node[anchor=west, text=white, font=\fontsize{7.9}{9}\selectfont\bfseries]
+      at (135.2, 103.8) {\faSeedling\;\;THE 7\,T MRI KIWI RED THREAD};
+
+    % 4 Vertical Connected Pipeline Steps (generous arrow gaps!)
+    \newcommand{\kiwistep}[4]{% y, accent, title, sub
+      \filldraw[fill=white, draw=#2!45!white, line width=0.4pt, rounded corners=1.5mm]
+        (135.5, #1) rectangle (195.5, #1+8.0);
+      \node[anchor=north west, text=#2, font=\fontsize{7.4}{8.5}\selectfont\bfseries] at (137.8, #1+1.0) {#3};
+      \node[anchor=north west, text=inkmuted, font=\fontsize{6.6}{7.8}\selectfont] at (137.8, #1+4.5) {#4};
+    }
+    \kiwistep{109.8}{uibgreen}{1.\;7\,T MRI Acquisition}{DICOM $\rightarrow$ canonical isotropic 3D NIfTI}
+    \draw[-{Stealth[length=1.8mm]}, uibgreen, line width=0.65pt] (165.5, 118.2) -- (165.5, 120.7);
+    \kiwistep{121.0}{uibblue}{2.\;AI \& Foundation Models}{Classical, MedSAM / SAM 2.1 \& 3D U-Net}
+    \draw[-{Stealth[length=1.8mm]}, uibblue, line width=0.65pt] (165.5, 129.4) -- (165.5, 131.9);
+    \kiwistep{132.2}{uibteal}{3.\;Wet-Lab \& Neurosymbolic}{Semi-verifiable seed counting \& logic audit}
+    \draw[-{Stealth[length=1.8mm]}, uibgold, line width=0.65pt] (165.5, 140.6) -- (165.5, 143.1);
+    \kiwistep{143.4}{uibgold}{4.\;3D Bloch Digital Twin}{Reaction--diffusion morphogenesis \& MRI sim}
+
+    % Card B: Open-Access Toolkit (y: 158..189 mm)
+    \filldraw[fill=softgold, draw=uibgold!42!white, line width=0.45pt, rounded corners=2.4mm]
+      (132, 158) rectangle (199, 189);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (132, 158) rectangle (199, 189);
+      \fill[uibgold] (132, 158) rectangle (199, 165.2);
+    \end{scope}
+    \node[anchor=west, text=white, font=\fontsize{7.9}{9}\selectfont\bfseries]
+      at (135.2, 161.6) {\faBookOpen\;\;OPEN-ACCESS TOOLKIT};
+    \node[anchor=north west, text width=61.5mm, text=inkdark, font=\fontsize{7.25}{9.9}\selectfont]
+      at (135.2, 166.8) {\raggedright
+        {\color{uibgold}\faCheckCircle}\;\textbf{89} Jupyter notebooks + \textbf{14} Beamer decks\\
+        {\color{uibgold}\faCheckCircle}\;\textbf{Course Companion PDF} (Rosetta Stone)\\
+        {\color{uibgold}\faCheckCircle}\;ChatGPT, Gemini, Claude \& Cursor\\
+        {\color{uibgold}\faCheckCircle}\;100\% open access (\textbf{CC BY-SA 4.0})
+      };
+
+    % Card C: Assessment & Exam (y: 193..219 mm)
+    \filldraw[fill=softred, draw=uibred!38!white, line width=0.45pt, rounded corners=2.4mm]
+      (132, 193) rectangle (199, 219);
+    \begin{scope}
+      \clip[rounded corners=2.4mm] (132, 193) rectangle (199, 219);
+      \fill[uibred] (132, 193) rectangle (199, 200.0);
+    \end{scope}
+    \node[anchor=west, text=white, font=\fontsize{7.9}{9}\selectfont\bfseries]
+      at (135.2, 196.5) {\faClipboardCheck\;\;ASSESSMENT \& EXAM};
+    \node[anchor=north west, text width=61.5mm, text=inkdark, font=\fontsize{7.25}{9.6}\selectfont]
+      at (135.2, 201.4) {\raggedright
+        \textbf{Team Project:} Glioblastoma grant plan\\
+        \textbf{Individual Project:} Digital speed poster\\
+        \textbf{Home Exam (Fri Mar 5, 09--11):} Inspera,\\
+        MCQ + essay, \textit{no coding}, all aids allowed.
+      };
+
+    % =========================================================================
+    % 5. 9-WEEK TIMELINE & MILESTONES BAR (y: 223..249 mm)
+    % =========================================================================
+    \filldraw[fill=white, draw=cardborder, line width=0.45pt, rounded corners=2.4mm]
+      (11, 223) rectangle (199, 249);
+    \node[anchor=north west, text=uibblue, font=\fontsize{8.0}{9.5}\selectfont\bfseries]
+      at (15.2, 225.5) {\faCalendar\;\;SPRING 2027 ROADMAP \;\textperiodcentered\; \CourseDates{} \;\textperiodcentered\; \CourseRoom};
+
+    % Block span colored segments
+    \fill[uibblue!15!white, rounded corners=1.2mm] (16, 232.0) rectangle (103, 235.6);
+    \node[text=uibblue, font=\fontsize{6.3}{7}\selectfont\bfseries] at (59.5, 233.8) {BLOCK 1 \textperiodcentered{} WEEKS 1--4 (JAN)};
+    \fill[uibteal!18!white, rounded corners=1.2mm] (105, 232.0) rectangle (172, 235.6);
+    \node[text=uibteal!90!black, font=\fontsize{6.3}{7}\selectfont\bfseries] at (138.5, 233.8) {BLOCK 2 \textperiodcentered{} WEEKS 4--8 (FEB)};
+    \fill[uibred!18!white, rounded corners=1.2mm] (174, 232.0) rectangle (194, 235.6);
+    \node[text=uibred, font=\fontsize{6.3}{7}\selectfont\bfseries] at (184, 233.8) {W9 EXAM};
+
+    % Milestone line & pins
+    \draw[cardborder!85!uibblue, line width=1.1pt] (26, 239.0) -- (184, 239.0);
+    \newcommand{\mstone}[4]{% x, color, date, label
+      \filldraw[fill=#2, draw=white, line width=0.7pt] (#1, 239.0) circle (1.9mm);
+      \node[anchor=north, text=#2, font=\fontsize{7.4}{8.5}\selectfont\bfseries] at (#1, 241.0) {#3};
+      \node[anchor=north, text=inkmuted, font=\fontsize{6.5}{7.5}\selectfont] at (#1, 244.4) {#4};
+    }
+    \mstone{26}{uibblue}{Mon Jan 4}{Kickoff \& 7T Teaser}
+    \mstone{65}{uibgreen}{Tue Jan 12}{Python Live Clinic}
+    \mstone{104}{uibteal}{Jan 26 / 28}{Team Talk \& Report}
+    \mstone{144}{uibgold}{Feb 9 / 10}{Speed Posters}
+    \mstone{184}{uibred}{Fri Mar 5}{2-hr Home Exam}
+
+    % =========================================================================
+    % 6. FOOTER ACTION BAND & NATIVE QR CODES (y: 253..297 mm)
+    % =========================================================================
+    \shade[left color=uibnavy, right color=uibblue!90!uibnavy] (0, 253) rectangle (210, 297);
+    \fill[uibcyan]    (0,253)   rectangle (62,254.1);
+    \fill[uibemerald] (62,253)  rectangle (118,254.1);
+    \fill[uibamber]   (118,253) rectangle (168,254.1);
+    \fill[uibred]     (168,253) rectangle (210,254.1);
+
+    % Left Contact & Links
+    \node[anchor=north west, text=white, font=\fontsize{11.5}{13}\selectfont\bfseries]
+      at (11, 257.5) {Start Exploring Open-Access Material \& Enroll};
+
+    \node[anchor=north west, text width=116mm, text=white!88!uibcyan, font=\fontsize{7.8}{11.2}\selectfont]
+      at (11, 264.8) {\raggedright
+        {\color{uibcyan}\faUserTie}\;\;\textbf{Coordinator:} \Coordinator{} (Dept.\ of Biomedicine, UiB \& MMIV)\\
+        {\color{uibcyan}\faEnvelope}\;\;\textbf{Admin:} \texttt{\AdminEmail} \;\textperiodcentered\; \textbf{Enrolled:} MittUiB \& Course Discord\\
+        {\color{uibcyan}\faGithub}\;\;\texttt{\RepoShort} \;\textperiodcentered\; \texttt{\UiBShort}
+      };
+
+    \node[anchor=north west, text width=116mm, text=white!65!uibcyan, font=\fontsize{6.7}{9.2}\selectfont]
+      at (11, 283.2) {\raggedright
+        Offered by the Department of Biomedicine, Faculty of Medicine, University of Bergen (UiB) in collaboration with the Mohn Medical Imaging and Visualization Center (MMIV). Course content licensed under \textbf{CC BY-SA 4.0}.
+      };
+
+    % Right Native Vector QR Cards (using qrcode.sty)
+    \filldraw[fill=white, draw=uibcyan!40!white, line width=0.4pt, rounded corners=2mm]
+      (132, 257.4) rectangle (163, 293.0);
+    \node[anchor=center] at (147.5, 272.2) {\color{uibnavy}\qrcode[level=M,height=24.8mm]{\RepoURL}};
+    \node[anchor=south, text=uibblue, font=\fontsize{7.1}{8}\selectfont\bfseries]
+      at (147.5, 291.6) {\faGithub\; GitHub Repo};
+
+    \filldraw[fill=white, draw=uibcyan!40!white, line width=0.4pt, rounded corners=2mm]
+      (167, 257.4) rectangle (198, 293.0);
+    \node[anchor=center] at (182.5, 272.2) {\color{uibnavy}\qrcode[level=M,height=24.8mm]{\UiBURL}};
+    \node[anchor=south, text=uibred, font=\fontsize{7.1}{8}\selectfont\bfseries]
+      at (182.5, 291.6) {\faUniversity\; UiB Course};
+
+  \end{scope}
+\end{tikzpicture}
+\end{document}
