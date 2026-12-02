@@ -7,6 +7,13 @@ This folder contains detailed course descriptions and topic-specific Beamer pres
 - [bmed365-2027-hands-on-companion.pdf](./bmed365-2027-hands-on-companion.pdf) ([LaTeX source](./bmed365-2027-hands-on-companion.tex)) — Original open-access (`CC BY-SA 4.0`) narrative Hands-On Course Companion bridging all 89 notebooks, the 7T Kiwi MRI red thread, projects, and exam (inspired by and complementary to Lundervold 2027, Ch. 22 in *Medical Applications of Artificial Intelligence*, 2nd ed., CRC Press, DOI: [10.1201/9781003727644-22](https://doi.org/10.1201/9781003727644-22), and [arvidl/medAI-hands-on](https://github.com/arvidl/medAI-hands-on))
 - [course-description-and-topics.pdf](./course-description-and-topics.pdf) ([LaTeX source](./course-description-and-topics.tex)) — Comprehensive course description, learning outcomes, 154-code topic list (`A01–Z15`), and schedule
 
+## Course Posters (A4 Portrait)
+
+Two editable A4 portrait (`210 × 297 mm`) presentation posters introducing BMED365-2027 to prospective Master's and PhD students in biomedicine and life sciences:
+
+- **SVG version (editorial Bento-grid design):** [bmed365-2027-poster-svg.pdf](./bmed365-2027-poster-svg.pdf) ([editable SVG source](./bmed365-2027-poster-svg.svg)) — Layered pure-vector SVG (`210 × 297 mm` millimeter `viewBox`) editable in Inkscape, Illustrator, Affinity Designer, or a text editor
+- **LaTeX / TikZ version (Swiss-academic design):** [bmed365-2027-poster-tikz.pdf](./bmed365-2027-poster-tikz.pdf) ([editable LaTeX/TikZ source](./bmed365-2027-poster-tikz.tex)) — Pure `pdflatex` + TikZ poster with top-level `\newcommand` semester metadata macros, native TeX math, `fontawesome5` icons, and `qrcode` blocks
+
 ## Topic Presentations (Beamer)
 
 | Topic | Folder | Description |
@@ -47,6 +54,17 @@ Each Beamer presentation in the subfolders can be compiled with:
 ```bash
 cd Beamer/[folder]
 pdflatex main.tex
+```
+
+To rebuild the A4 course posters:
+
+```bash
+# SVG -> PDF
+rsvg-convert -f pdf -o bmed365-2027-poster-svg.pdf bmed365-2027-poster-svg.svg
+
+# LaTeX / TikZ -> PDF (run twice so TikZ page anchors settle)
+pdflatex bmed365-2027-poster-tikz.tex
+pdflatex bmed365-2027-poster-tikz.tex
 ```
 
 ---

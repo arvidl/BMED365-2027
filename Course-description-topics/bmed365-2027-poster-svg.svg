@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  BMED365 (Spring 2027) — Course Poster (A4 Portrait, 210mm x 297mm)
+  University of Bergen (Dept. of Biomedicine) & MMIV
+  Editable vector source: open in Inkscape, Illustrator, Affinity Designer, or any text editor.
+  Convert to PDF via: rsvg-convert -f pdf -o bmed365-2027-poster-svg.pdf bmed365-2027-poster-svg.svg
+-->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="210mm" height="297mm" viewBox="0 0 210 297"
+     font-family="Avenir Next, Helvetica Neue, Arial, sans-serif">
+
+  <defs>
+    <!-- Hero, Card & Footer Gradients -->
+    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001B36"/>
+      <stop offset="55%" stop-color="#003D73"/>
+      <stop offset="100%" stop-color="#005F73"/>
+    </linearGradient>
+    <linearGradient id="accentStripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#18B8C8"/>
+      <stop offset="35%" stop-color="#2EA463"/>
+      <stop offset="70%" stop-color="#E6A938"/>
+      <stop offset="100%" stop-color="#AF1C2C"/>
+    </linearGradient>
+    <linearGradient id="block1Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#003D73"/>
+      <stop offset="100%" stop-color="#0A5A9E"/>
+    </linearGradient>
+    <linearGradient id="block2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#006A7A"/>
+      <stop offset="100%" stop-color="#00899B"/>
+    </linearGradient>
+    <linearGradient id="kiwiBandGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#EEF8F2"/>
+      <stop offset="100%" stop-color="#EAF6F8"/>
+    </linearGradient>
+    <radialGradient id="kiwiGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1C6B4C" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#145A46" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0B3B3A" stop-opacity="0.25"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#E8FFF6" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#7CD8B8" stop-opacity="0.45"/>
+    </radialGradient>
+    <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#001F3D"/>
+      <stop offset="100%" stop-color="#003866"/>
+    </linearGradient>
+  </defs>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 1: PAGE BACKGROUND                                            -->
+  <!-- =================================================================== -->
+  <g id="layer-background">
+    <rect x="0" y="0" width="210" height="297" fill="#F6F8FB"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 2: HERO HEADER & BIOMEDICAL VECTOR ARTWORK (y: 0..76.5mm)     -->
+  <!-- =================================================================== -->
+  <g id="layer-hero">
+    <rect x="0" y="0" width="210" height="76.5" fill="url(#heroGrad)"/>
+    <!-- Subtle coordinate grid backdrop -->
+    <g stroke="#FFFFFF" stroke-width="0.15" opacity="0.06">
+      <line x1="0" y1="15" x2="210" y2="15"/>
+      <line x1="0" y1="30" x2="210" y2="30"/>
+      <line x1="0" y1="45" x2="210" y2="45"/>
+      <line x1="0" y1="60" x2="210" y2="60"/>
+      <line x1="35" y1="0" x2="35" y2="76"/>
+      <line x1="70" y1="0" x2="70" y2="76"/>
+      <line x1="105" y1="0" x2="105" y2="76"/>
+      <line x1="140" y1="0" x2="140" y2="76"/>
+      <line x1="175" y1="0" x2="175" y2="76"/>
+    </g>
+
+    <!-- Bespoke 7T MRI Kiwi + PSN + Bloch Digital Twin artwork -->
+    <g id="layer-hero-artwork">
+    <circle cx="168.0" cy="38.0" r="31.5" fill="none" stroke="#4DD8E6" stroke-width="0.35" opacity="0.15" stroke-dasharray="2,2"/>
+    <circle cx="168.0" cy="38.0" r="27.2" fill="none" stroke="#4DD8E6" stroke-width="0.35" opacity="0.22"/>
+    <circle cx="168.0" cy="38.0" r="23.2" fill="none" stroke="#4DD8E6" stroke-width="0.35" opacity="0.16" stroke-dasharray="1.2,1.8"/>
+    <ellipse cx="168.0" cy="38.0" rx="22.0" ry="19.6" fill="url(#kiwiGlow)" stroke="#38D69B" stroke-width="0.7" opacity="0.92"/>
+    <ellipse cx="168.0" cy="38.0" rx="16.6" ry="14.7" fill="none" stroke="#8CF0C5" stroke-width="0.4" stroke-dasharray="1.4,1.2" opacity="0.55"/>
+    <line x1="175.00" y1="38.00" x2="187.00" y2="38.00" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="174.47" y1="40.33" x2="185.55" y2="44.47" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="172.95" y1="42.31" x2="181.44" y2="49.95" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="170.68" y1="43.64" x2="175.27" y2="53.61" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="168.00" y1="44.10" x2="168.00" y2="54.90" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="165.32" y1="43.64" x2="160.73" y2="53.61" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="163.05" y1="42.31" x2="154.56" y2="49.95" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="161.53" y1="40.33" x2="150.45" y2="44.47" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="161.00" y1="38.00" x2="149.00" y2="38.00" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="161.53" y1="35.67" x2="150.45" y2="31.53" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="163.05" y1="33.69" x2="154.56" y2="26.05" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="165.32" y1="32.36" x2="160.73" y2="22.39" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="168.00" y1="31.90" x2="168.00" y2="21.10" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="170.68" y1="32.36" x2="175.27" y2="22.39" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="172.95" y1="33.69" x2="181.44" y2="26.05" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <line x1="174.47" y1="35.67" x2="185.55" y2="31.53" stroke="#B6FCE0" stroke-width="0.22" opacity="0.28"/>
+    <ellipse cx="168.0" cy="38.0" rx="7.3" ry="6.3" fill="url(#coreGlow)" stroke="#D9FFF2" stroke-width="0.45" opacity="0.88"/>
+    <ellipse cx="180.82" cy="40.16" rx="1.3" ry="0.7" transform="rotate(10.9 180.82 40.16)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <circle cx="177.64" cy="43.59" r="2.15" fill="none" stroke="#F5B942" stroke-width="0.45" opacity="0.92"/>
+    <ellipse cx="177.64" cy="43.59" rx="1.3" ry="0.7" transform="rotate(33.4 177.64 43.59)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="175.32" cy="47.48" rx="1.3" ry="0.7" transform="rotate(55.9 175.32 47.48)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="170.33" cy="47.94" rx="1.3" ry="0.7" transform="rotate(78.4 170.33 47.94)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <circle cx="165.54" cy="49.24" r="2.15" fill="none" stroke="#F5B942" stroke-width="0.45" opacity="0.92"/>
+    <ellipse cx="165.54" cy="49.24" rx="1.3" ry="0.7" transform="rotate(100.9 165.54 49.24)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="161.64" cy="46.48" rx="1.3" ry="0.7" transform="rotate(123.4 161.64 46.48)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="157.20" cy="44.42" rx="1.3" ry="0.7" transform="rotate(145.9 157.20 44.42)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <circle cx="156.69" cy="40.04" r="2.15" fill="none" stroke="#F5B942" stroke-width="0.45" opacity="0.92"/>
+    <ellipse cx="156.69" cy="40.04" rx="1.3" ry="0.7" transform="rotate(168.4 156.69 40.04)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="155.18" cy="35.84" rx="1.3" ry="0.7" transform="rotate(190.9 155.18 35.84)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="158.36" cy="32.41" rx="1.3" ry="0.7" transform="rotate(213.4 158.36 32.41)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="160.68" cy="28.52" rx="1.3" ry="0.7" transform="rotate(235.9 160.68 28.52)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <circle cx="165.67" cy="28.06" r="2.15" fill="none" stroke="#F5B942" stroke-width="0.45" opacity="0.92"/>
+    <ellipse cx="165.67" cy="28.06" rx="1.3" ry="0.7" transform="rotate(258.4 165.67 28.06)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="170.46" cy="26.76" rx="1.3" ry="0.7" transform="rotate(280.9 170.46 26.76)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="174.36" cy="29.52" rx="1.3" ry="0.7" transform="rotate(303.4 174.36 29.52)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <circle cx="178.80" cy="31.58" r="2.15" fill="none" stroke="#F5B942" stroke-width="0.45" opacity="0.92"/>
+    <ellipse cx="178.80" cy="31.58" rx="1.3" ry="0.7" transform="rotate(325.9 178.80 31.58)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <ellipse cx="179.31" cy="35.96" rx="1.3" ry="0.7" transform="rotate(348.4 179.31 35.96)" fill="#07223B" stroke="#7AEBF7" stroke-width="0.25"/>
+    <line x1="142.5" y1="38.0" x2="145.2" y2="38.0" stroke="#7AEBF7" stroke-width="0.55" opacity="0.75"/>
+    <line x1="190.8" y1="38.0" x2="193.5" y2="38.0" stroke="#7AEBF7" stroke-width="0.55" opacity="0.75"/>
+    <line x1="168.0" y1="15.2" x2="168.0" y2="17.7" stroke="#7AEBF7" stroke-width="0.55" opacity="0.75"/>
+    <line x1="168.0" y1="58.3" x2="168.0" y2="60.8" stroke="#7AEBF7" stroke-width="0.55" opacity="0.75"/>
+    <line x1="138.0" y1="16.5" x2="146.5" y2="11.8" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="146.5" y1="11.8" x2="154.2" y2="14.3" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="138.0" y1="16.5" x2="135.8" y2="25.8" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="135.8" y1="25.8" x2="146.5" y2="11.8" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="191.8" y1="15.8" x2="198.2" y2="23.8" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="196.2" y1="55.2" x2="188.0" y2="62.5" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <line x1="142.0" y1="58.2" x2="149.5" y2="63.4" stroke="#7AEBF7" stroke-width="0.32" opacity="0.45"/>
+    <circle cx="138.0" cy="16.5" r="2.2" fill="#4DD8E6" opacity="0.22"/>
+    <circle cx="138.0" cy="16.5" r="1.4" fill="#4DD8E6" opacity="0.92"/>
+    <circle cx="146.5" cy="11.8" r="2.0" fill="#F5B942" opacity="0.22"/>
+    <circle cx="146.5" cy="11.8" r="1.2" fill="#F5B942" opacity="0.92"/>
+    <circle cx="154.2" cy="14.3" r="1.8" fill="#8CF0C5" opacity="0.22"/>
+    <circle cx="154.2" cy="14.3" r="1.0" fill="#8CF0C5" opacity="0.92"/>
+    <circle cx="135.8" cy="25.8" r="1.9" fill="#8CF0C5" opacity="0.22"/>
+    <circle cx="135.8" cy="25.8" r="1.1" fill="#8CF0C5" opacity="0.92"/>
+    <circle cx="191.8" cy="15.8" r="2.2" fill="#F5B942" opacity="0.22"/>
+    <circle cx="191.8" cy="15.8" r="1.4" fill="#F5B942" opacity="0.92"/>
+    <circle cx="198.2" cy="23.8" r="1.9" fill="#4DD8E6" opacity="0.22"/>
+    <circle cx="198.2" cy="23.8" r="1.1" fill="#4DD8E6" opacity="0.92"/>
+    <circle cx="196.2" cy="55.2" r="2.2" fill="#E05A6D" opacity="0.22"/>
+    <circle cx="196.2" cy="55.2" r="1.4" fill="#E05A6D" opacity="0.92"/>
+    <circle cx="188.0" cy="62.5" r="1.9" fill="#4DD8E6" opacity="0.22"/>
+    <circle cx="188.0" cy="62.5" r="1.1" fill="#4DD8E6" opacity="0.92"/>
+    <circle cx="142.0" cy="58.2" r="2.0" fill="#F5B942" opacity="0.22"/>
+    <circle cx="142.0" cy="58.2" r="1.2" fill="#F5B942" opacity="0.92"/>
+    <circle cx="149.5" cy="63.4" r="1.9" fill="#8CF0C5" opacity="0.22"/>
+    <circle cx="149.5" cy="63.4" r="1.1" fill="#8CF0C5" opacity="0.92"/>
+    <polyline points="136.00,68.50 137.08,67.40 138.17,66.53 139.25,65.96 140.34,65.74 141.42,65.85 142.51,66.26 143.59,66.89 144.68,67.65 145.76,68.44 146.85,69.16 147.93,69.75 149.02,70.13 150.10,70.29 151.19,70.23 152.27,69.98 153.36,69.58 154.44,69.09 155.53,68.58 156.61,68.10 157.69,67.72 158.78,67.45 159.86,67.34 160.95,67.37 162.03,67.52 163.12,67.78 164.20,68.09 165.29,68.42 166.37,68.74 167.46,68.99 168.54,69.17 169.63,69.25 170.71,69.24 171.80,69.15 172.88,68.99 173.97,68.78 175.05,68.57 176.14,68.36 177.22,68.19 178.31,68.07 179.39,68.01 180.47,68.01 181.56,68.07 182.64,68.18 183.73,68.31 184.81,68.45 185.90,68.58 186.98,68.69 188.07,68.77 189.15,68.82 190.24,68.82 191.32,68.78 192.41,68.72 193.49,68.63 194.58,68.54 195.66,68.45 196.75,68.38 197.83,68.32 198.92,68.30 200.00,68.29" fill="none" stroke="#4DD8E6" stroke-width="0.5" opacity="0.65"/>
+    <text x="168.0" y="73.2" text-anchor="middle" font-size="2.3" font-weight="600" letter-spacing="0.35" fill="#9EEAF2" opacity="0.92">7T MRI KIWI · PSN · BLOCH DIGITAL TWIN</text>
+    </g>
+
+    <!-- Institutional eyebrow -->
+    <text x="12" y="12.2" font-size="2.7" font-weight="600" letter-spacing="0.45" fill="#9DDCE6">
+      UNIVERSITY OF BERGEN  ·  DEPARTMENT OF BIOMEDICINE  ·  MMIV
+    </text>
+
+    <!-- Status pill tags (generous padding on all three) -->
+    <rect x="12" y="15.4" width="28.0" height="5.4" rx="2.7" fill="#AF1C2C"/>
+    <text x="26.0" y="19.1" text-anchor="middle" font-size="2.6" font-weight="700" letter-spacing="0.3" fill="#FFFFFF">
+      SPRING 2027
+    </text>
+    <rect x="42.0" y="15.4" width="20.5" height="5.4" rx="2.7" fill="#18B8C8" fill-opacity="0.22" stroke="#4DD8E6" stroke-width="0.35"/>
+    <text x="52.25" y="19.1" text-anchor="middle" font-size="2.6" font-weight="700" letter-spacing="0.25" fill="#CCF7FC">
+      10 ECTS
+    </text>
+    <rect x="64.5" y="15.4" width="43.5" height="5.4" rx="2.7" fill="#2EA463" fill-opacity="0.24" stroke="#62DF9B" stroke-width="0.35"/>
+    <text x="86.25" y="19.1" text-anchor="middle" font-size="2.6" font-weight="700" letter-spacing="0.25" fill="#D5FCE6">
+      OPEN ACCESS · CC BY-SA
+    </text>
+
+    <!-- Main Course Code & Title -->
+    <text x="11.5" y="38.2" font-size="16.5" font-weight="800" letter-spacing="0.4" fill="#FFFFFF">
+      BMED365
+    </text>
+    <text x="12" y="46.2" font-size="5.6" font-weight="700" fill="#E8F6FA">
+      Computational Imaging, Modeling
+    </text>
+    <text x="12" y="52.6" font-size="5.6" font-weight="700" fill="#5CE1E6">
+      &amp; AI in Biomedicine
+    </text>
+
+    <!-- Punchy value proposition -->
+    <text x="12" y="60.4" font-size="3.15" font-weight="400" fill="#D6E6F2">
+      From medical images &amp; patient similarity networks to foundation
+    </text>
+    <text x="12" y="65.0" font-size="3.15" font-weight="400" fill="#D6E6F2">
+      models &amp; biophysical digital twins — hands-on AI for biomedicine.
+    </text>
+
+    <!-- Luminous bottom stripe -->
+    <rect x="0" y="75.3" width="210" height="1.5" fill="url(#accentStripe)"/>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 3: AT-A-GLANCE METRIC RIBBON (y: 80..96.5mm)                  -->
+  <!-- =================================================================== -->
+  <g id="layer-metrics">
+    <!-- Card 1 -->
+    <rect x="12" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
+    <path d="M12.00 82.20 V82.20 Q12.00 80.00 14.20 80.00 H54.00 Q56.20 80.00 56.20 82.20 V82.20 Z" fill="#003D73"/>
+    <text x="34.1" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#003D73">9 Weeks</text>
+    <text x="34.1" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">Jan 4 – Mar 5, 2027 · 2 Blocks</text>
+
+    <!-- Card 2 -->
+    <rect x="59.25" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
+    <path d="M59.25 82.20 V82.20 Q59.25 80.00 61.45 80.00 H101.25 Q103.45 80.00 103.45 82.20 V82.20 Z" fill="#00768A"/>
+    <text x="81.35" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#00768A">89 Notebooks</text>
+    <text x="81.35" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">+ 14 Slide Decks &amp; Companion</text>
+
+    <!-- Card 3 -->
+    <rect x="106.5" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
+    <path d="M106.50 82.20 V82.20 Q106.50 80.00 108.70 80.00 H148.50 Q150.70 80.00 150.70 82.20 V82.20 Z" fill="#187248"/>
+    <text x="128.6" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#187248">Zero-Install</text>
+    <text x="128.6" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">Free Google Colab GPU or uv</text>
+
+    <!-- Card 4 -->
+    <rect x="153.8" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
+    <path d="M153.80 82.20 V82.20 Q153.80 80.00 156.00 80.00 H195.80 Q198.00 80.00 198.00 82.20 V82.20 Z" fill="#AF1C2C"/>
+    <text x="175.9" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" font-style="italic" fill="#AF1C2C">y ≈ f(X; θ)</text>
+    <text x="175.9" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">Unifying ML, AI &amp; Physics Lens</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 4: TARGET AUDIENCE & BEGINNER WELCOME (y: 100..121.5mm)       -->
+  <!-- =================================================================== -->
+  <g id="layer-audience">
+    <rect x="12" y="100" width="186" height="21.5" rx="2.5" fill="#FFFFFF" stroke="#C9DCE6" stroke-width="0.4"/>
+    <path d="M14.50 100.00 H14.50 Q12.00 100.00 12.00 102.50 V119.00 Q12.00 121.50 14.50 121.50 H14.50 Z" fill="#AF1C2C"/>
+
+    <text x="17.8" y="106.1" font-size="3.05" font-weight="800" letter-spacing="0.28" fill="#003D73">
+      WHO IS THIS FOR?  —  BUILT FOR BIOMEDICINE STUDENTS, NO CODING PREREQUISITE
+    </text>
+    <text x="17.8" y="111.2" font-size="2.75" fill="#233648">
+      <tspan font-weight="700" fill="#00768A">Target audience:</tspan> Master’s &amp; PhD students in Biomedicine, Molecular Biology, Bioinformatics, Medical Physics, MedTech &amp; Medicine.
+    </text>
+    <text x="17.8" y="115.5" font-size="2.75" fill="#233648">
+      <tspan font-weight="700" fill="#187248">New to Python or AI?</tspan> You do <tspan font-style="italic">not</tspan> need to complete all 89 notebooks! Follow the curated <tspan font-weight="700">Core</tspan> path in Google Colab, join the
+    </text>
+    <text x="17.8" y="119.3" font-size="2.75" fill="#233648">
+      Week 1 Quick Start + Tue 12 Jan live debugging clinic, and learn critical AI co-coding with <tspan font-weight="700">Productive Friction</tspan>.
+    </text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 5: TWO-BLOCK CURRICULUM CARDS (y: 125..205mm)                 -->
+  <!-- =================================================================== -->
+  <g id="layer-curriculum">
+    <!-- BLOCK 1 CARD (Left: x=12..103) -->
+    <g id="card-block1">
+      <rect x="12" y="125" width="91" height="80" rx="2.8" fill="#FFFFFF" stroke="#D2DFEA" stroke-width="0.4"/>
+      <path d="M12.00 135.20 V127.80 Q12.00 125.00 14.80 125.00 H100.20 Q103.00 125.00 103.00 127.80 V135.20 Z" fill="url(#block1Grad)"/>
+      <text x="16" y="130.0" font-size="2.45" font-weight="700" letter-spacing="0.4" fill="#9EEAF2">BLOCK 1  ·  JANUARY</text>
+      <text x="16" y="133.9" font-size="3.6" font-weight="800" fill="#FFFFFF">Foundational AI &amp; Comp. Medicine</text>
+
+      <!-- Block 1 Items -->
+      <g font-size="2.72" fill="#233648">
+        <!-- Quick Start -->
+        <circle cx="16.5" cy="140.4" r="1.2" fill="#003D73"/>
+        <text x="19.5" y="141.3"><tspan font-weight="700" fill="#003D73">Quick Start — AI-Assisted Python</tspan></text>
+        <text x="19.5" y="144.8" font-size="2.52" fill="#4E6278">Colab pre-work + Tue 12 Jan live debugging clinic; Centaur &amp;</text>
+        <text x="19.5" y="147.9" font-size="2.52" fill="#4E6278">Cyborg workflows, auditing silent AI bugs.</text>
+
+        <!-- Lab 0 -->
+        <circle cx="16.5" cy="153.2" r="1.2" fill="#003D73"/>
+        <text x="19.5" y="154.1"><tspan font-weight="700" fill="#003D73">Lab 0 — Machine Learning &amp; Evaluation</tspan></text>
+        <text x="19.5" y="157.6" font-size="2.52" fill="#4E6278">scikit-learn, cross-validation, ROC/AUC, calibration &amp; TRIPOD+AI.</text>
+
+        <!-- Lab 1 -->
+        <circle cx="16.5" cy="162.8" r="1.2" fill="#003D73"/>
+        <text x="19.5" y="163.7"><tspan font-weight="700" fill="#003D73">Lab 1 — Network Science &amp; PSN</tspan></text>
+        <text x="19.5" y="167.2" font-size="2.52" fill="#4E6278">Graph theory, NetworkX, Patient Similarity Networks &amp; Louvain</text>
+        <text x="19.5" y="170.3" font-size="2.52" fill="#4E6278">subgroups on clinical IBS &amp; cognitive data.</text>
+
+        <!-- Lab 2 -->
+        <circle cx="16.5" cy="175.6" r="1.2" fill="#003D73"/>
+        <text x="19.5" y="176.5"><tspan font-weight="700" fill="#003D73">Lab 2 — Deep Learning in Medicine</tspan></text>
+        <text x="19.5" y="180.0" font-size="2.52" fill="#4E6278">PyTorch CNNs, Grad-CAM explainability, ECG &amp; medical images.</text>
+
+        <!-- Lab 3 -->
+        <circle cx="16.5" cy="185.2" r="1.2" fill="#003D73"/>
+        <text x="19.5" y="186.1"><tspan font-weight="700" fill="#003D73">Lab 3 — Generative AI, LLMs &amp; Ethics</tspan></text>
+        <text x="19.5" y="189.6" font-size="2.52" fill="#4E6278">Transformers, RAG, context engineering, XAI &amp; EU AI Act.</text>
+      </g>
+
+      <!-- Team Project Mini Banner -->
+      <rect x="15.5" y="192.6" width="84" height="9.8" rx="1.8" fill="#EDF3F9" stroke="#BDD2E6" stroke-width="0.35"/>
+      <text x="18.2" y="196.4" font-size="2.65" font-weight="800" fill="#003D73">TEAM PROJECT (Jan 26 Talk · Jan 28 Report)</text>
+      <text x="18.2" y="200.2" font-size="2.48" fill="#324B63">Grant proposal: Precision Medicine &amp; Imaging in Glioblastoma.</text>
+    </g>
+
+    <!-- BLOCK 2 CARD (Right: x=107..198) -->
+    <g id="card-block2">
+      <rect x="107" y="125" width="91" height="80" rx="2.8" fill="#FFFFFF" stroke="#CAE2E6" stroke-width="0.4"/>
+      <path d="M107.00 135.20 V127.80 Q107.00 125.00 109.80 125.00 H195.20 Q198.00 125.00 198.00 127.80 V135.20 Z" fill="url(#block2Grad)"/>
+      <text x="111" y="130.0" font-size="2.45" font-weight="700" letter-spacing="0.4" fill="#B6F4F9">BLOCK 2  ·  FEBRUARY</text>
+      <text x="111" y="133.9" font-size="3.6" font-weight="800" fill="#FFFFFF">Computational Imaging &amp; Modeling</text>
+
+      <!-- Block 2 Items -->
+      <g font-size="2.72" fill="#233648">
+        <!-- Lab 4 -->
+        <circle cx="111.5" cy="140.4" r="1.2" fill="#00768A"/>
+        <text x="114.5" y="141.3"><tspan font-weight="700" fill="#00768A">Lab 4 — Computational Imaging</tspan></text>
+        <text x="114.5" y="144.8" font-size="2.52" fill="#4E6278">MRI physics, 3D mpMRI glioma segmentation (BraTS), Imaging</text>
+        <text x="114.5" y="147.9" font-size="2.52" fill="#4E6278">Mass Cytometry (IMC), SAM 2.1 / MedSAM &amp; neurosymbolic AI.</text>
+
+        <!-- Lab 5 -->
+        <circle cx="111.5" cy="153.6" r="1.2" fill="#00768A"/>
+        <text x="114.5" y="154.5"><tspan font-weight="700" fill="#00768A">Lab 5 — Mechanistic Modeling &amp; Digital Twins</tspan></text>
+        <text x="114.5" y="158.0" font-size="2.52" fill="#4E6278">ODE/PDE physiology: action potentials, tumor growth, blood</text>
+        <text x="114.5" y="161.1" font-size="2.52" fill="#4E6278">flow, kidney filtration, DCE-MRI &amp; 3D Bloch-MRI Digital Twin.</text>
+
+        <!-- Companion & Cross-Cutting -->
+        <circle cx="111.5" cy="166.8" r="1.2" fill="#B07A12"/>
+        <text x="114.5" y="167.7"><tspan font-weight="700" fill="#9A680C">Hands-On Course Companion &amp; AI Tools</tspan></text>
+        <text x="114.5" y="171.2" font-size="2.52" fill="#4E6278">Open-access PDF narrative guide with math “Rosetta Stone”,</text>
+        <text x="114.5" y="174.3" font-size="2.52" fill="#4E6278">14 Beamer decks, ChatGPT, Gemini, Claude, Cursor &amp; Antigravity.</text>
+
+        <!-- Ethics & Trustworthy AI -->
+        <circle cx="111.5" cy="180.0" r="1.2" fill="#AF1C2C"/>
+        <text x="114.5" y="180.9"><tspan font-weight="700" fill="#AF1C2C">Trustworthy, Open &amp; Reproducible Science</tspan></text>
+        <text x="114.5" y="184.4" font-size="2.52" fill="#4E6278">FAIR data, bias &amp; safety audits, explainability, and critical</text>
+        <text x="114.5" y="187.5" font-size="2.52" fill="#4E6278">evaluation of AI vs. Human Intelligence (HI) in healthcare.</text>
+      </g>
+
+      <!-- Individual Project Mini Banner -->
+      <rect x="110.5" y="192.6" width="84" height="9.8" rx="1.8" fill="#E9F6F8" stroke="#B7DEE5" stroke-width="0.35"/>
+      <text x="113.2" y="196.4" font-size="2.65" font-weight="800" fill="#006A7A">INDIVIDUAL PROJECT (Feb 9 PDF · Feb 10 Talk)</text>
+      <text x="113.2" y="200.2" font-size="2.48" fill="#2A4D56">Student-defined topic presented as a Digital Speed Poster.</text>
+    </g>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 6: SIGNATURE RED THREAD — 7T MRI KIWI CHALLENGE (y: 209..231) -->
+  <!-- =================================================================== -->
+  <g id="layer-kiwi-thread">
+    <rect x="12" y="209" width="186" height="22" rx="2.5" fill="url(#kiwiBandGrad)" stroke="#AED9C0" stroke-width="0.45"/>
+    <text x="16.5" y="214.2" font-size="2.9" font-weight="800" letter-spacing="0.3" fill="#187248">
+      SIGNATURE RED THREAD  ·  THE 7T MRI KIWI CHALLENGE  (LECTURE 1 → LAB 4 → LAB 5)
+    </text>
+
+    <!-- 4-step pipeline boxes -->
+    <rect x="16.5" y="216.6" width="40.5" height="11.6" rx="1.8" fill="#FFFFFF" stroke="#8BC9A8" stroke-width="0.35"/>
+    <text x="36.75" y="221.3" text-anchor="middle" font-size="2.65" font-weight="800" fill="#187248">1. 7T Acquisition</text>
+    <text x="36.75" y="225.4" text-anchor="middle" font-size="2.3" fill="#466357">DICOM → canonical 3D NIfTI</text>
+
+    <path d="M58.0 222.4 H61.8 M60.6 221.1 L62.0 222.4 L60.6 223.7" fill="none" stroke="#187248" stroke-width="0.55" stroke-linecap="round"/>
+
+    <rect x="63.0" y="216.6" width="41.5" height="11.6" rx="1.8" fill="#FFFFFF" stroke="#8BC9A8" stroke-width="0.35"/>
+    <text x="83.75" y="221.3" text-anchor="middle" font-size="2.65" font-weight="800" fill="#003D73">2. AI Segmentation</text>
+    <text x="83.75" y="225.4" text-anchor="middle" font-size="2.3" fill="#46586B">Classical, MedSAM &amp; 3D U-Net</text>
+
+    <path d="M105.5 222.4 H109.3 M108.1 221.1 L109.5 222.4 L108.1 223.7" fill="none" stroke="#00768A" stroke-width="0.55" stroke-linecap="round"/>
+
+    <rect x="110.5" y="216.6" width="40.5" height="11.6" rx="1.8" fill="#FFFFFF" stroke="#8BC9A8" stroke-width="0.35"/>
+    <text x="130.75" y="221.3" text-anchor="middle" font-size="2.65" font-weight="800" fill="#00768A">3. Wet-Lab Audit</text>
+    <text x="130.75" y="225.4" text-anchor="middle" font-size="2.3" fill="#426169">Neurosymbolic &amp; seed truth</text>
+
+    <path d="M152.0 222.4 H155.8 M154.6 221.1 L156.0 222.4 L154.6 223.7" fill="none" stroke="#B07A12" stroke-width="0.55" stroke-linecap="round"/>
+
+    <rect x="157.0" y="216.6" width="36.5" height="11.6" rx="1.8" fill="#FFFFFF" stroke="#E0BE78" stroke-width="0.4"/>
+    <text x="175.25" y="221.3" text-anchor="middle" font-size="2.65" font-weight="800" fill="#9A680C">4. Digital Twin</text>
+    <text x="175.25" y="225.4" text-anchor="middle" font-size="2.3" fill="#6B5A38">Morphogenesis &amp; Bloch MRI</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 7: SPRING 2027 KEY DATES TIMELINE (y: 235..256.5mm)           -->
+  <!-- =================================================================== -->
+  <g id="layer-timeline">
+    <rect x="12" y="235" width="186" height="21.5" rx="2.5" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.4"/>
+    <text x="16.5" y="240.0" font-size="2.8" font-weight="800" letter-spacing="0.3" fill="#003D73">
+      SPRING 2027 MILESTONES  ·  BB-BYGGET (ROOM 9a110bp) &amp; INSPERA
+    </text>
+
+    <line x1="29" y1="244.6" x2="181" y2="244.6" stroke="#C5D4E3" stroke-width="0.8"/>
+
+    <circle cx="29" cy="244.6" r="2.1" fill="#003D73" stroke="#FFFFFF" stroke-width="0.5"/>
+    <text x="29" y="249.6" text-anchor="middle" font-size="2.65" font-weight="800" fill="#003D73">Mon Jan 4</text>
+    <text x="29" y="253.2" text-anchor="middle" font-size="2.25" fill="#52667A">Kickoff &amp; 7T Teaser</text>
+
+    <circle cx="67" cy="244.6" r="2.1" fill="#187248" stroke="#FFFFFF" stroke-width="0.5"/>
+    <text x="67" y="249.6" text-anchor="middle" font-size="2.65" font-weight="800" fill="#187248">Tue Jan 12</text>
+    <text x="67" y="253.2" text-anchor="middle" font-size="2.25" fill="#52667A">Python Live Clinic</text>
+
+    <circle cx="105" cy="244.6" r="2.1" fill="#00768A" stroke="#FFFFFF" stroke-width="0.5"/>
+    <text x="105" y="249.6" text-anchor="middle" font-size="2.65" font-weight="800" fill="#00768A">Jan 26 / 28</text>
+    <text x="105" y="253.2" text-anchor="middle" font-size="2.25" fill="#52667A">Team Talk &amp; Report</text>
+
+    <circle cx="143" cy="244.6" r="2.1" fill="#B07A12" stroke="#FFFFFF" stroke-width="0.5"/>
+    <text x="143" y="249.6" text-anchor="middle" font-size="2.65" font-weight="800" fill="#9A680C">Feb 9 / 10</text>
+    <text x="143" y="253.2" text-anchor="middle" font-size="2.25" fill="#52667A">Speed Posters</text>
+
+    <circle cx="181" cy="244.6" r="2.1" fill="#AF1C2C" stroke="#FFFFFF" stroke-width="0.5"/>
+    <text x="181" y="249.6" text-anchor="middle" font-size="2.65" font-weight="800" fill="#AF1C2C">Fri Mar 5</text>
+    <text x="181" y="253.2" text-anchor="middle" font-size="2.25" fill="#52667A">2-hr Home Exam*</text>
+  </g>
+
+  <!-- =================================================================== -->
+  <!-- LAYER 8: FOOTER, CONTACT & SCANNABLE QR CODES (y: 260..297mm)       -->
+  <!-- =================================================================== -->
+  <g id="layer-footer">
+    <rect x="0" y="260" width="210" height="37" fill="url(#footerGrad)"/>
+    <rect x="0" y="260" width="210" height="0.9" fill="url(#accentStripe)"/>
+
+    <!-- Left contact & metadata block -->
+    <text x="12" y="267.2" font-size="4.2" font-weight="800" fill="#FFFFFF">
+      Explore Open-Access Material &amp; Enroll
+    </text>
+    <text x="12" y="272.5" font-size="2.75" fill="#D5E7F5">
+      <tspan font-weight="700" fill="#5CE1E6">Course Coordinator:</tspan> Arvid Lundervold, BSc, MD, PhD (Dept. of Biomedicine, UiB &amp; MMIV)
+    </text>
+    <text x="12" y="276.8" font-size="2.75" fill="#D5E7F5">
+      <tspan font-weight="700" fill="#5CE1E6">Administration:</tspan> studie.biomed@uib.no  ·  <tspan font-weight="700" fill="#5CE1E6">Enrolled Students:</tspan> MittUiB &amp; Course Discord
+    </text>
+    <text x="12" y="281.3" font-size="2.55" font-family="Menlo, monospace" fill="#9FD6E8">
+      github.com/arvidl/BMED365-2027   ·   uib.no/en/studies/courses/bmed365
+    </text>
+    <text x="12" y="286.6" font-size="2.35" fill="#A9C4DA">
+      *Home Exam (Inspera, 09:00–11:00): MCQ + essay, no coding expected, all aids allowed with reflection.
+    </text>
+    <text x="12" y="291.0" font-size="2.3" fill="#89A9C4">
+      All course notebooks, slides &amp; companion guide are openly available under CC BY-SA 4.0 · Spring 2027 Edition
+    </text>
+
+    <!-- QR 1: GitHub Repository -->
+    <g id="qr-github">
+      <rect x="134" y="263.2" width="28" height="31.2" rx="1.8" fill="#FFFFFF"/>
+      <path d="M136.600 265.200h5.507v0.790h-5.507ZM142.890 265.200h1.576v0.790h-1.576ZM145.248 265.200h2.363v0.790h-2.363ZM148.393 265.200h0.790v0.790h-0.790ZM149.966 265.200h1.576v0.790h-1.576ZM153.897 265.200h5.507v0.790h-5.507ZM136.600 265.986h0.790v0.790h-0.790ZM141.317 265.986h0.790v0.790h-0.790ZM146.034 265.986h0.790v0.790h-0.790ZM147.607 265.986h0.790v0.790h-0.790ZM150.752 265.986h2.363v0.790h-2.363ZM153.897 265.986h0.790v0.790h-0.790ZM158.614 265.986h0.790v0.790h-0.790ZM136.600 266.772h0.790v0.790h-0.790ZM138.172 266.772h2.363v0.790h-2.363ZM141.317 266.772h0.790v0.790h-0.790ZM143.676 266.772h3.149v0.790h-3.149ZM148.393 266.772h4.721v0.790h-4.721ZM153.897 266.772h0.790v0.790h-0.790ZM155.469 266.772h2.363v0.790h-2.363ZM158.614 266.772h0.790v0.790h-0.790ZM136.600 267.559h0.790v0.790h-0.790ZM138.172 267.559h2.363v0.790h-2.363ZM141.317 267.559h0.790v0.790h-0.790ZM142.890 267.559h0.790v0.790h-0.790ZM144.462 267.559h0.790v0.790h-0.790ZM146.034 267.559h1.576v0.790h-1.576ZM148.393 267.559h0.790v0.790h-0.790ZM150.752 267.559h0.790v0.790h-0.790ZM152.324 267.559h0.790v0.790h-0.790ZM153.897 267.559h0.790v0.790h-0.790ZM155.469 267.559h2.363v0.790h-2.363ZM158.614 267.559h0.790v0.790h-0.790ZM136.600 268.345h0.790v0.790h-0.790ZM138.172 268.345h2.363v0.790h-2.363ZM141.317 268.345h0.790v0.790h-0.790ZM142.890 268.345h1.576v0.790h-1.576ZM145.248 268.345h2.363v0.790h-2.363ZM148.393 268.345h0.790v0.790h-0.790ZM150.752 268.345h0.790v0.790h-0.790ZM153.897 268.345h0.790v0.790h-0.790ZM155.469 268.345h2.363v0.790h-2.363ZM158.614 268.345h0.790v0.790h-0.790ZM136.600 269.131h0.790v0.790h-0.790ZM141.317 269.131h0.790v0.790h-0.790ZM142.890 269.131h0.790v0.790h-0.790ZM146.034 269.131h0.790v0.790h-0.790ZM151.538 269.131h1.576v0.790h-1.576ZM153.897 269.131h0.790v0.790h-0.790ZM158.614 269.131h0.790v0.790h-0.790ZM136.600 269.917h5.507v0.790h-5.507ZM142.890 269.917h0.790v0.790h-0.790ZM144.462 269.917h0.790v0.790h-0.790ZM146.034 269.917h0.790v0.790h-0.790ZM147.607 269.917h0.790v0.790h-0.790ZM149.179 269.917h0.790v0.790h-0.790ZM150.752 269.917h0.790v0.790h-0.790ZM152.324 269.917h0.790v0.790h-0.790ZM153.897 269.917h5.507v0.790h-5.507ZM142.890 270.703h1.576v0.790h-1.576ZM145.248 270.703h0.790v0.790h-0.790ZM147.607 270.703h0.790v0.790h-0.790ZM149.179 270.703h1.576v0.790h-1.576ZM151.538 270.703h0.790v0.790h-0.790ZM136.600 271.490h0.790v0.790h-0.790ZM139.745 271.490h0.790v0.790h-0.790ZM141.317 271.490h2.363v0.790h-2.363ZM145.248 271.490h0.790v0.790h-0.790ZM146.821 271.490h1.576v0.790h-1.576ZM149.179 271.490h1.576v0.790h-1.576ZM151.538 271.490h0.790v0.790h-0.790ZM153.110 271.490h3.935v0.790h-3.935ZM158.614 271.490h0.790v0.790h-0.790ZM136.600 272.276h0.790v0.790h-0.790ZM138.172 272.276h0.790v0.790h-0.790ZM142.103 272.276h0.790v0.790h-0.790ZM147.607 272.276h1.576v0.790h-1.576ZM149.966 272.276h1.576v0.790h-1.576ZM153.110 272.276h6.294v0.790h-6.294ZM138.172 273.062h2.363v0.790h-2.363ZM141.317 273.062h3.149v0.790h-3.149ZM145.248 273.062h0.790v0.790h-0.790ZM146.821 273.062h2.363v0.790h-2.363ZM149.966 273.062h1.576v0.790h-1.576ZM152.324 273.062h0.790v0.790h-0.790ZM153.897 273.062h1.576v0.790h-1.576ZM158.614 273.062h0.790v0.790h-0.790ZM138.172 273.848h0.790v0.790h-0.790ZM139.745 273.848h0.790v0.790h-0.790ZM143.676 273.848h0.790v0.790h-0.790ZM145.248 273.848h0.790v0.790h-0.790ZM146.821 273.848h0.790v0.790h-0.790ZM148.393 273.848h0.790v0.790h-0.790ZM149.966 273.848h0.790v0.790h-0.790ZM153.897 273.848h3.149v0.790h-3.149ZM157.828 273.848h1.576v0.790h-1.576ZM136.600 274.634h1.576v0.790h-1.576ZM139.745 274.634h0.790v0.790h-0.790ZM141.317 274.634h0.790v0.790h-0.790ZM142.890 274.634h2.363v0.790h-2.363ZM146.034 274.634h1.576v0.790h-1.576ZM148.393 274.634h0.790v0.790h-0.790ZM149.966 274.634h3.935v0.790h-3.935ZM157.828 274.634h0.790v0.790h-0.790ZM136.600 275.421h0.790v0.790h-0.790ZM138.172 275.421h2.363v0.790h-2.363ZM142.103 275.421h0.790v0.790h-0.790ZM146.821 275.421h2.363v0.790h-2.363ZM149.966 275.421h1.576v0.790h-1.576ZM153.897 275.421h5.507v0.790h-5.507ZM137.386 276.207h0.790v0.790h-0.790ZM138.959 276.207h1.576v0.790h-1.576ZM141.317 276.207h0.790v0.790h-0.790ZM142.890 276.207h0.790v0.790h-0.790ZM145.248 276.207h0.790v0.790h-0.790ZM148.393 276.207h0.790v0.790h-0.790ZM150.752 276.207h0.790v0.790h-0.790ZM152.324 276.207h3.149v0.790h-3.149ZM156.255 276.207h1.576v0.790h-1.576ZM158.614 276.207h0.790v0.790h-0.790ZM136.600 276.993h3.149v0.790h-3.149ZM142.103 276.993h2.363v0.790h-2.363ZM145.248 276.993h0.790v0.790h-0.790ZM147.607 276.993h1.576v0.790h-1.576ZM149.966 276.993h3.935v0.790h-3.935ZM157.828 276.993h1.576v0.790h-1.576ZM137.386 277.779h0.790v0.790h-0.790ZM138.959 277.779h6.294v0.790h-6.294ZM146.821 277.779h1.576v0.790h-1.576ZM149.179 277.779h0.790v0.790h-0.790ZM152.324 277.779h0.790v0.790h-0.790ZM154.683 277.779h0.790v0.790h-0.790ZM157.828 277.779h0.790v0.790h-0.790ZM136.600 278.566h1.576v0.790h-1.576ZM142.103 278.566h1.576v0.790h-1.576ZM144.462 278.566h0.790v0.790h-0.790ZM148.393 278.566h0.790v0.790h-0.790ZM150.752 278.566h0.790v0.790h-0.790ZM152.324 278.566h0.790v0.790h-0.790ZM153.897 278.566h3.149v0.790h-3.149ZM157.828 278.566h1.576v0.790h-1.576ZM139.745 279.352h0.790v0.790h-0.790ZM141.317 279.352h2.363v0.790h-2.363ZM146.821 279.352h3.149v0.790h-3.149ZM152.324 279.352h0.790v0.790h-0.790ZM157.041 279.352h0.790v0.790h-0.790ZM158.614 279.352h0.790v0.790h-0.790ZM138.172 280.138h0.790v0.790h-0.790ZM139.745 280.138h0.790v0.790h-0.790ZM142.890 280.138h3.149v0.790h-3.149ZM146.821 280.138h0.790v0.790h-0.790ZM149.966 280.138h0.790v0.790h-0.790ZM152.324 280.138h1.576v0.790h-1.576ZM154.683 280.138h1.576v0.790h-1.576ZM157.828 280.138h1.576v0.790h-1.576ZM136.600 280.924h1.576v0.790h-1.576ZM138.959 280.924h0.790v0.790h-0.790ZM141.317 280.924h0.790v0.790h-0.790ZM143.676 280.924h1.576v0.790h-1.576ZM146.034 280.924h1.576v0.790h-1.576ZM149.179 280.924h0.790v0.790h-0.790ZM152.324 280.924h4.721v0.790h-4.721ZM158.614 280.924h0.790v0.790h-0.790ZM142.890 281.710h0.790v0.790h-0.790ZM144.462 281.710h0.790v0.790h-0.790ZM146.034 281.710h3.149v0.790h-3.149ZM149.966 281.710h3.149v0.790h-3.149ZM155.469 281.710h0.790v0.790h-0.790ZM158.614 281.710h0.790v0.790h-0.790ZM136.600 282.497h5.507v0.790h-5.507ZM142.890 282.497h3.149v0.790h-3.149ZM148.393 282.497h0.790v0.790h-0.790ZM149.966 282.497h3.149v0.790h-3.149ZM153.897 282.497h0.790v0.790h-0.790ZM155.469 282.497h2.363v0.790h-2.363ZM158.614 282.497h0.790v0.790h-0.790ZM136.600 283.283h0.790v0.790h-0.790ZM141.317 283.283h0.790v0.790h-0.790ZM143.676 283.283h0.790v0.790h-0.790ZM145.248 283.283h1.576v0.790h-1.576ZM147.607 283.283h0.790v0.790h-0.790ZM149.179 283.283h3.935v0.790h-3.935ZM155.469 283.283h0.790v0.790h-0.790ZM157.828 283.283h0.790v0.790h-0.790ZM136.600 284.069h0.790v0.790h-0.790ZM138.172 284.069h2.363v0.790h-2.363ZM141.317 284.069h0.790v0.790h-0.790ZM142.890 284.069h2.363v0.790h-2.363ZM146.034 284.069h2.363v0.790h-2.363ZM149.179 284.069h0.790v0.790h-0.790ZM151.538 284.069h5.507v0.790h-5.507ZM157.828 284.069h0.790v0.790h-0.790ZM136.600 284.855h0.790v0.790h-0.790ZM138.172 284.855h2.363v0.790h-2.363ZM141.317 284.855h0.790v0.790h-0.790ZM143.676 284.855h0.790v0.790h-0.790ZM146.034 284.855h0.790v0.790h-0.790ZM148.393 284.855h0.790v0.790h-0.790ZM150.752 284.855h0.790v0.790h-0.790ZM153.110 284.855h0.790v0.790h-0.790ZM158.614 284.855h0.790v0.790h-0.790ZM136.600 285.641h0.790v0.790h-0.790ZM138.172 285.641h2.363v0.790h-2.363ZM141.317 285.641h0.790v0.790h-0.790ZM143.676 285.641h0.790v0.790h-0.790ZM145.248 285.641h0.790v0.790h-0.790ZM146.821 285.641h7.080v0.790h-7.080ZM156.255 285.641h3.149v0.790h-3.149ZM136.600 286.428h0.790v0.790h-0.790ZM141.317 286.428h0.790v0.790h-0.790ZM143.676 286.428h1.576v0.790h-1.576ZM146.034 286.428h0.790v0.790h-0.790ZM147.607 286.428h1.576v0.790h-1.576ZM149.966 286.428h1.576v0.790h-1.576ZM152.324 286.428h2.363v0.790h-2.363ZM155.469 286.428h1.576v0.790h-1.576ZM157.828 286.428h1.576v0.790h-1.576ZM136.600 287.214h5.507v0.790h-5.507ZM142.890 287.214h0.790v0.790h-0.790ZM144.462 287.214h3.935v0.790h-3.935ZM152.324 287.214h4.721v0.790h-4.721ZM157.828 287.214h0.790v0.790h-0.790Z" fill="#001B36"/>
+      <text x="148" y="292.6" text-anchor="middle" font-size="2.25" font-weight="700" fill="#003D73">GitHub Repo</text>
+    </g>
+
+    <!-- QR 2: UiB Course Page -->
+    <g id="qr-uib">
+      <rect x="168" y="263.2" width="28" height="31.2" rx="1.8" fill="#FFFFFF"/>
+      <path d="M170.600 265.200h4.318v0.620h-4.318ZM176.146 265.200h1.236v0.620h-1.236ZM178.611 265.200h1.236v0.620h-1.236ZM181.076 265.200h1.853v0.620h-1.853ZM183.541 265.200h3.085v0.620h-3.085ZM189.086 265.200h4.318v0.620h-4.318ZM170.600 265.816h0.620v0.620h-0.620ZM174.297 265.816h0.620v0.620h-0.620ZM175.530 265.816h2.469v0.620h-2.469ZM178.611 265.816h0.620v0.620h-0.620ZM182.308 265.816h0.620v0.620h-0.620ZM184.157 265.816h0.620v0.620h-0.620ZM185.389 265.816h1.236v0.620h-1.236ZM187.854 265.816h0.620v0.620h-0.620ZM189.086 265.816h0.620v0.620h-0.620ZM192.784 265.816h0.620v0.620h-0.620ZM170.600 266.432h0.620v0.620h-0.620ZM171.832 266.432h1.853v0.620h-1.853ZM174.297 266.432h0.620v0.620h-0.620ZM175.530 266.432h0.620v0.620h-0.620ZM177.378 266.432h1.853v0.620h-1.853ZM182.308 266.432h1.853v0.620h-1.853ZM184.773 266.432h0.620v0.620h-0.620ZM189.086 266.432h0.620v0.620h-0.620ZM190.319 266.432h1.853v0.620h-1.853ZM192.784 266.432h0.620v0.620h-0.620ZM170.600 267.049h0.620v0.620h-0.620ZM171.832 267.049h1.853v0.620h-1.853ZM174.297 267.049h0.620v0.620h-0.620ZM175.530 267.049h1.236v0.620h-1.236ZM177.378 267.049h0.620v0.620h-0.620ZM178.611 267.049h0.620v0.620h-0.620ZM179.843 267.049h0.620v0.620h-0.620ZM181.076 267.049h0.620v0.620h-0.620ZM182.308 267.049h0.620v0.620h-0.620ZM183.541 267.049h0.620v0.620h-0.620ZM186.005 267.049h1.236v0.620h-1.236ZM187.854 267.049h0.620v0.620h-0.620ZM189.086 267.049h0.620v0.620h-0.620ZM190.319 267.049h1.853v0.620h-1.853ZM192.784 267.049h0.620v0.620h-0.620ZM170.600 267.665h0.620v0.620h-0.620ZM171.832 267.665h1.853v0.620h-1.853ZM174.297 267.665h0.620v0.620h-0.620ZM176.146 267.665h0.620v0.620h-0.620ZM177.378 267.665h0.620v0.620h-0.620ZM182.308 267.665h1.236v0.620h-1.236ZM184.157 267.665h1.236v0.620h-1.236ZM187.854 267.665h0.620v0.620h-0.620ZM189.086 267.665h0.620v0.620h-0.620ZM190.319 267.665h1.853v0.620h-1.853ZM192.784 267.665h0.620v0.620h-0.620ZM170.600 268.281h0.620v0.620h-0.620ZM174.297 268.281h0.620v0.620h-0.620ZM177.378 268.281h1.236v0.620h-1.236ZM179.227 268.281h0.620v0.620h-0.620ZM181.692 268.281h0.620v0.620h-0.620ZM182.924 268.281h1.853v0.620h-1.853ZM186.622 268.281h0.620v0.620h-0.620ZM187.854 268.281h0.620v0.620h-0.620ZM189.086 268.281h0.620v0.620h-0.620ZM192.784 268.281h0.620v0.620h-0.620ZM170.600 268.897h4.318v0.620h-4.318ZM175.530 268.897h0.620v0.620h-0.620ZM176.762 268.897h0.620v0.620h-0.620ZM177.995 268.897h0.620v0.620h-0.620ZM179.227 268.897h0.620v0.620h-0.620ZM180.459 268.897h0.620v0.620h-0.620ZM181.692 268.897h0.620v0.620h-0.620ZM182.924 268.897h0.620v0.620h-0.620ZM184.157 268.897h0.620v0.620h-0.620ZM185.389 268.897h0.620v0.620h-0.620ZM186.622 268.897h0.620v0.620h-0.620ZM187.854 268.897h0.620v0.620h-0.620ZM189.086 268.897h4.318v0.620h-4.318ZM175.530 269.514h1.236v0.620h-1.236ZM178.611 269.514h1.853v0.620h-1.853ZM182.308 269.514h1.853v0.620h-1.853ZM184.773 269.514h1.236v0.620h-1.236ZM170.600 270.130h0.620v0.620h-0.620ZM174.297 270.130h0.620v0.620h-0.620ZM175.530 270.130h0.620v0.620h-0.620ZM178.611 270.130h0.620v0.620h-0.620ZM181.692 270.130h3.085v0.620h-3.085ZM186.005 270.130h1.236v0.620h-1.236ZM187.854 270.130h1.853v0.620h-1.853ZM190.935 270.130h1.853v0.620h-1.853ZM170.600 270.746h0.620v0.620h-0.620ZM171.832 270.746h0.620v0.620h-0.620ZM176.146 270.746h0.620v0.620h-0.620ZM177.995 270.746h1.236v0.620h-1.236ZM182.924 270.746h0.620v0.620h-0.620ZM184.157 270.746h0.620v0.620h-0.620ZM186.005 270.746h1.853v0.620h-1.853ZM188.470 270.746h0.620v0.620h-0.620ZM189.703 270.746h3.085v0.620h-3.085ZM172.449 271.362h1.236v0.620h-1.236ZM174.297 271.362h1.236v0.620h-1.236ZM176.146 271.362h0.620v0.620h-0.620ZM177.995 271.362h1.853v0.620h-1.853ZM181.076 271.362h1.236v0.620h-1.236ZM182.924 271.362h1.853v0.620h-1.853ZM186.005 271.362h3.701v0.620h-3.701ZM190.319 271.362h3.085v0.620h-3.085ZM170.600 271.978h1.853v0.620h-1.853ZM174.914 271.978h0.620v0.620h-0.620ZM176.146 271.978h0.620v0.620h-0.620ZM177.378 271.978h3.701v0.620h-3.701ZM181.692 271.978h0.620v0.620h-0.620ZM184.157 271.978h1.236v0.620h-1.236ZM187.854 271.978h1.236v0.620h-1.236ZM192.784 271.978h0.620v0.620h-0.620ZM172.449 272.595h3.085v0.620h-3.085ZM176.146 272.595h1.236v0.620h-1.236ZM177.995 272.595h0.620v0.620h-0.620ZM180.459 272.595h0.620v0.620h-0.620ZM182.308 272.595h1.236v0.620h-1.236ZM184.773 272.595h0.620v0.620h-0.620ZM187.238 272.595h1.236v0.620h-1.236ZM189.086 272.595h0.620v0.620h-0.620ZM192.784 272.595h0.620v0.620h-0.620ZM171.216 273.211h0.620v0.620h-0.620ZM176.762 273.211h1.236v0.620h-1.236ZM178.611 273.211h0.620v0.620h-0.620ZM179.843 273.211h1.853v0.620h-1.853ZM182.308 273.211h1.236v0.620h-1.236ZM184.773 273.211h0.620v0.620h-0.620ZM187.238 273.211h1.853v0.620h-1.853ZM189.703 273.211h0.620v0.620h-0.620ZM190.935 273.211h0.620v0.620h-0.620ZM192.168 273.211h0.620v0.620h-0.620ZM170.600 273.827h0.620v0.620h-0.620ZM171.832 273.827h1.236v0.620h-1.236ZM174.297 273.827h0.620v0.620h-0.620ZM175.530 273.827h1.236v0.620h-1.236ZM177.378 273.827h0.620v0.620h-0.620ZM178.611 273.827h0.620v0.620h-0.620ZM179.843 273.827h1.853v0.620h-1.853ZM182.924 273.827h1.236v0.620h-1.236ZM186.622 273.827h4.934v0.620h-4.934ZM192.784 273.827h0.620v0.620h-0.620ZM170.600 274.443h0.620v0.620h-0.620ZM172.449 274.443h1.236v0.620h-1.236ZM177.995 274.443h1.853v0.620h-1.853ZM181.076 274.443h2.469v0.620h-2.469ZM184.773 274.443h0.620v0.620h-0.620ZM189.086 274.443h1.236v0.620h-1.236ZM190.935 274.443h1.853v0.620h-1.853ZM170.600 275.059h0.620v0.620h-0.620ZM174.297 275.059h0.620v0.620h-0.620ZM176.762 275.059h1.236v0.620h-1.236ZM178.611 275.059h0.620v0.620h-0.620ZM180.459 275.059h0.620v0.620h-0.620ZM183.541 275.059h0.620v0.620h-0.620ZM184.773 275.059h0.620v0.620h-0.620ZM186.005 275.059h1.853v0.620h-1.853ZM188.470 275.059h2.469v0.620h-2.469ZM191.551 275.059h0.620v0.620h-0.620ZM192.784 275.059h0.620v0.620h-0.620ZM170.600 275.676h0.620v0.620h-0.620ZM171.832 275.676h0.620v0.620h-0.620ZM173.065 275.676h1.236v0.620h-1.236ZM175.530 275.676h1.236v0.620h-1.236ZM177.995 275.676h1.236v0.620h-1.236ZM181.692 275.676h0.620v0.620h-0.620ZM182.924 275.676h0.620v0.620h-0.620ZM184.157 275.676h6.166v0.620h-6.166ZM190.935 275.676h0.620v0.620h-0.620ZM192.168 275.676h0.620v0.620h-0.620ZM171.216 276.292h1.236v0.620h-1.236ZM173.065 276.292h2.469v0.620h-2.469ZM176.146 276.292h1.853v0.620h-1.853ZM178.611 276.292h1.853v0.620h-1.853ZM181.692 276.292h0.620v0.620h-0.620ZM182.924 276.292h1.236v0.620h-1.236ZM184.773 276.292h1.236v0.620h-1.236ZM187.238 276.292h0.620v0.620h-0.620ZM189.086 276.292h0.620v0.620h-0.620ZM190.319 276.292h0.620v0.620h-0.620ZM191.551 276.292h0.620v0.620h-0.620ZM192.784 276.292h0.620v0.620h-0.620ZM170.600 276.908h0.620v0.620h-0.620ZM171.832 276.908h0.620v0.620h-0.620ZM175.530 276.908h1.236v0.620h-1.236ZM177.378 276.908h0.620v0.620h-0.620ZM178.611 276.908h1.236v0.620h-1.236ZM182.308 276.908h1.236v0.620h-1.236ZM184.773 276.908h1.236v0.620h-1.236ZM187.854 276.908h1.236v0.620h-1.236ZM192.784 276.908h0.620v0.620h-0.620ZM171.216 277.524h0.620v0.620h-0.620ZM172.449 277.524h0.620v0.620h-0.620ZM173.681 277.524h1.236v0.620h-1.236ZM176.146 277.524h1.236v0.620h-1.236ZM179.843 277.524h0.620v0.620h-0.620ZM181.076 277.524h0.620v0.620h-0.620ZM182.308 277.524h0.620v0.620h-0.620ZM184.157 277.524h0.620v0.620h-0.620ZM185.389 277.524h1.853v0.620h-1.853ZM187.854 277.524h1.853v0.620h-1.853ZM190.319 277.524h0.620v0.620h-0.620ZM191.551 277.524h0.620v0.620h-0.620ZM173.065 278.141h0.620v0.620h-0.620ZM174.914 278.141h0.620v0.620h-0.620ZM179.227 278.141h1.236v0.620h-1.236ZM181.692 278.141h1.236v0.620h-1.236ZM183.541 278.141h2.469v0.620h-2.469ZM186.622 278.141h1.236v0.620h-1.236ZM188.470 278.141h0.620v0.620h-0.620ZM190.319 278.141h0.620v0.620h-0.620ZM191.551 278.141h1.236v0.620h-1.236ZM171.216 278.757h0.620v0.620h-0.620ZM172.449 278.757h0.620v0.620h-0.620ZM174.297 278.757h0.620v0.620h-0.620ZM176.146 278.757h0.620v0.620h-0.620ZM177.378 278.757h0.620v0.620h-0.620ZM178.611 278.757h0.620v0.620h-0.620ZM179.843 278.757h0.620v0.620h-0.620ZM181.692 278.757h0.620v0.620h-0.620ZM182.924 278.757h0.620v0.620h-0.620ZM184.157 278.757h0.620v0.620h-0.620ZM185.389 278.757h1.236v0.620h-1.236ZM187.238 278.757h0.620v0.620h-0.620ZM188.470 278.757h0.620v0.620h-0.620ZM189.703 278.757h1.853v0.620h-1.853ZM192.784 278.757h0.620v0.620h-0.620ZM171.216 279.373h0.620v0.620h-0.620ZM176.146 279.373h1.853v0.620h-1.853ZM178.611 279.373h1.853v0.620h-1.853ZM182.308 279.373h1.853v0.620h-1.853ZM184.773 279.373h0.620v0.620h-0.620ZM187.238 279.373h1.853v0.620h-1.853ZM189.703 279.373h1.853v0.620h-1.853ZM192.784 279.373h0.620v0.620h-0.620ZM171.216 279.989h0.620v0.620h-0.620ZM173.681 279.989h4.318v0.620h-4.318ZM179.843 279.989h2.469v0.620h-2.469ZM183.541 279.989h0.620v0.620h-0.620ZM186.622 279.989h0.620v0.620h-0.620ZM187.854 279.989h0.620v0.620h-0.620ZM189.086 279.989h1.236v0.620h-1.236ZM192.784 279.989h0.620v0.620h-0.620ZM170.600 280.605h0.620v0.620h-0.620ZM172.449 280.605h0.620v0.620h-0.620ZM173.681 280.605h0.620v0.620h-0.620ZM174.914 280.605h1.236v0.620h-1.236ZM176.762 280.605h1.236v0.620h-1.236ZM180.459 280.605h0.620v0.620h-0.620ZM183.541 280.605h0.620v0.620h-0.620ZM184.773 280.605h4.318v0.620h-4.318ZM189.703 280.605h0.620v0.620h-0.620ZM190.935 280.605h1.236v0.620h-1.236ZM170.600 281.222h0.620v0.620h-0.620ZM173.065 281.222h1.853v0.620h-1.853ZM176.146 281.222h0.620v0.620h-0.620ZM177.995 281.222h0.620v0.620h-0.620ZM182.924 281.222h1.236v0.620h-1.236ZM185.389 281.222h4.318v0.620h-4.318ZM191.551 281.222h1.853v0.620h-1.853ZM170.600 281.838h0.620v0.620h-0.620ZM172.449 281.838h1.236v0.620h-1.236ZM174.914 281.838h0.620v0.620h-0.620ZM176.146 281.838h4.318v0.620h-4.318ZM182.924 281.838h0.620v0.620h-0.620ZM185.389 281.838h0.620v0.620h-0.620ZM188.470 281.838h0.620v0.620h-0.620ZM189.703 281.838h3.085v0.620h-3.085ZM170.600 282.454h0.620v0.620h-0.620ZM173.065 282.454h2.469v0.620h-2.469ZM176.146 282.454h1.236v0.620h-1.236ZM179.227 282.454h0.620v0.620h-0.620ZM181.076 282.454h0.620v0.620h-0.620ZM184.157 282.454h0.620v0.620h-0.620ZM185.389 282.454h1.236v0.620h-1.236ZM187.238 282.454h3.701v0.620h-3.701ZM191.551 282.454h0.620v0.620h-0.620ZM192.784 282.454h0.620v0.620h-0.620ZM175.530 283.070h1.236v0.620h-1.236ZM177.378 283.070h0.620v0.620h-0.620ZM179.843 283.070h1.853v0.620h-1.853ZM182.308 283.070h0.620v0.620h-0.620ZM184.773 283.070h0.620v0.620h-0.620ZM186.005 283.070h0.620v0.620h-0.620ZM187.854 283.070h0.620v0.620h-0.620ZM190.319 283.070h0.620v0.620h-0.620ZM170.600 283.686h4.318v0.620h-4.318ZM176.146 283.686h0.620v0.620h-0.620ZM177.378 283.686h0.620v0.620h-0.620ZM178.611 283.686h1.853v0.620h-1.853ZM182.308 283.686h0.620v0.620h-0.620ZM183.541 283.686h1.853v0.620h-1.853ZM186.005 283.686h0.620v0.620h-0.620ZM187.854 283.686h0.620v0.620h-0.620ZM189.086 283.686h0.620v0.620h-0.620ZM190.319 283.686h0.620v0.620h-0.620ZM192.784 283.686h0.620v0.620h-0.620ZM170.600 284.303h0.620v0.620h-0.620ZM174.297 284.303h0.620v0.620h-0.620ZM176.146 284.303h1.236v0.620h-1.236ZM179.843 284.303h3.085v0.620h-3.085ZM184.157 284.303h0.620v0.620h-0.620ZM186.622 284.303h0.620v0.620h-0.620ZM187.854 284.303h0.620v0.620h-0.620ZM190.319 284.303h0.620v0.620h-0.620ZM192.168 284.303h1.236v0.620h-1.236ZM170.600 284.919h0.620v0.620h-0.620ZM171.832 284.919h1.853v0.620h-1.853ZM174.297 284.919h0.620v0.620h-0.620ZM177.995 284.919h0.620v0.620h-0.620ZM180.459 284.919h0.620v0.620h-0.620ZM183.541 284.919h0.620v0.620h-0.620ZM186.005 284.919h0.620v0.620h-0.620ZM187.238 284.919h3.701v0.620h-3.701ZM191.551 284.919h1.853v0.620h-1.853ZM170.600 285.535h0.620v0.620h-0.620ZM171.832 285.535h1.853v0.620h-1.853ZM174.297 285.535h0.620v0.620h-0.620ZM176.146 285.535h1.236v0.620h-1.236ZM177.995 285.535h1.236v0.620h-1.236ZM180.459 285.535h0.620v0.620h-0.620ZM181.692 285.535h0.620v0.620h-0.620ZM184.773 285.535h1.853v0.620h-1.853ZM187.854 285.535h0.620v0.620h-0.620ZM189.086 285.535h0.620v0.620h-0.620ZM191.551 285.535h0.620v0.620h-0.620ZM192.784 285.535h0.620v0.620h-0.620ZM170.600 286.151h0.620v0.620h-0.620ZM171.832 286.151h1.853v0.620h-1.853ZM174.297 286.151h0.620v0.620h-0.620ZM176.146 286.151h0.620v0.620h-0.620ZM177.995 286.151h0.620v0.620h-0.620ZM179.843 286.151h3.085v0.620h-3.085ZM183.541 286.151h1.236v0.620h-1.236ZM185.389 286.151h1.853v0.620h-1.853ZM188.470 286.151h0.620v0.620h-0.620ZM191.551 286.151h1.853v0.620h-1.853ZM170.600 286.768h0.620v0.620h-0.620ZM174.297 286.768h0.620v0.620h-0.620ZM176.146 286.768h0.620v0.620h-0.620ZM177.378 286.768h1.853v0.620h-1.853ZM182.308 286.768h1.236v0.620h-1.236ZM184.157 286.768h1.853v0.620h-1.853ZM186.622 286.768h0.620v0.620h-0.620ZM187.854 286.768h0.620v0.620h-0.620ZM189.086 286.768h0.620v0.620h-0.620ZM190.319 286.768h1.236v0.620h-1.236ZM192.784 286.768h0.620v0.620h-0.620ZM170.600 287.384h4.318v0.620h-4.318ZM175.530 287.384h0.620v0.620h-0.620ZM177.378 287.384h0.620v0.620h-0.620ZM179.843 287.384h1.236v0.620h-1.236ZM181.692 287.384h0.620v0.620h-0.620ZM184.773 287.384h1.236v0.620h-1.236ZM187.854 287.384h0.620v0.620h-0.620ZM189.703 287.384h0.620v0.620h-0.620ZM192.784 287.384h0.620v0.620h-0.620Z" fill="#001B36"/>
+      <text x="182" y="292.6" text-anchor="middle" font-size="2.25" font-weight="700" fill="#AF1C2C">UiB Course</text>
+    </g>
+  </g>
+</svg>
