@@ -1,6 +1,6 @@
 # Exam Information
 
-This document provides important information about the exam for the BMED365 course (last updated: 2025-12-15)
+This document provides important information about the exam for the BMED365 course (last updated: 2026-12-02)
 
 ## Date and Time
 The digital home exam (expected workload ≈ 2 hr) will take place on Friday March 5th, 2027, 09:00-11:00.

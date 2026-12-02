@@ -36,7 +36,7 @@ The repo is developed on two machines (a MacBook Pro M4 Max and a Dell Precision
 
 ## Large files
 
-- GitHub rejects files over 100 MB. `Lab4-Comp-Imag/01-imaging-intro.ipynb` is at 99 MB; check its size before committing any change to it.
+- GitHub rejects files over 100 MB. Avoid committing saved `nilearn` `view_img_on_surf` HTML outputs (each embeds a ~75 MB 3D surface iframe) and check notebook sizes before committing.
 - Do not add new files over 50 MB. Datasets and model weights should be downloaded at runtime and listed in `.gitignore`.
 - The repo is already over 1 GB. Do not add bulk data.
 
