@@ -14,7 +14,9 @@ The digital home exam will take place in [Inspera](https://www.inspera.com). Ple
 
 - This may be followed by **free-text essay questions**. 
 
-- **All aids are allowed** but specify precisely which aids you have had access to and how you used these sources (look-up, search, prompt) in your submitted answers. The exam allows the use of AI to understand and explain medical AI.
+- **All aids (including search and AI) are permitted only as *Centaur/Cyborg* support for your own reasoning, not for end-to-end AI delegation (*Conjurer* mode). Every submission must include an honest, transparent provenance declaration detailing any search or AI tools used—including exact prompts and supplied context (text, images/screenshots, or uploaded files)—and stating explicitly if no AI was used.**
+
+- The Inspera exam concludes with a dedicated, mandatory **Aid & AI Disclosure** question where you either log your tools, exact prompts, and supplied context (text, images/screenshots, or uploaded files) or explicitly confirm *"I did not use AI during this exam."*
 
 - The **topics covered** in the MCQ and essay questions are among the following (_no coding is expected_): 
 
@@ -83,7 +85,7 @@ Please refer to the course syllabus for more detailed information about the curr
 
 and remember ....
 
-> All aids are permitted during this home exam. However, please specify precisely which aids you have utilized, and how you used these sources (look-up, search, prompt) in your submitted answers. The exam allows the use of AI to understand and explain medical AI. Be sure to get time to answer the essay questions (if included), as points here will help you to pass the exam. 
+> **All aids (including search and AI) are permitted only as *Centaur/Cyborg* support for your own reasoning, not for end-to-end AI delegation (*Conjurer* mode).** Every submission must include an honest, transparent provenance declaration in the dedicated, mandatory **Aid & AI Disclosure** question at the end of the Inspera exam—detailing any search or AI tools used (including exact prompts and supplied context: text, images/screenshots, or uploaded files), or explicitly confirming *"I did not use AI during this exam."* Be sure to leave time to answer both the essay questions (if included) and the mandatory disclosure item.
 
 
 **Good luck with your preparation!**

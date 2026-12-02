@@ -232,7 +232,7 @@ Figure~\ref{fig:course_arch} summarizes how BMED365's two blocks, six hands-on l
     projbox/.style={rectangle, draw=uibgold, fill=uibgold!14, rounded corners=4pt,
         text width=4.0cm, align=center, minimum height=1.15cm, font=\small, line width=0.8pt},
     exambox/.style={rectangle, draw=uibred, fill=uibred!10, rounded corners=4pt,
-        text width=7.2cm, align=center, minimum height=0.95cm, font=\small\bfseries, line width=1pt},
+        text width=12.4cm, align=center, minimum height=1.1cm, font=\small\bfseries, line width=1pt},
     threadbox/.style={rectangle, draw=uibgreen, fill=uibgreen!10, dashed, rounded corners=4pt,
         text width=13.5cm, align=center, minimum height=0.85cm, font=\small, line width=0.9pt},
     arr/.style={-{Stealth[length=2.4mm]}, thick, uibblue!85},
@@ -266,7 +266,7 @@ Figure~\ref{fig:course_arch} summarizes how BMED365's two blocks, six hands-on l
 
 % Exam: Row 5
 \node[exambox, below=0.65cm of kiwi] (exam)
-    {Inspera Digital Home Exam (Fri 5 Mar 2027, 09:00--11:00)\\{\footnotesize\normalfont 8 MCQs + Essays $\cdot$ No coding $\cdot$ All aids allowed with transparent AI disclosure}};
+    {Inspera Digital Home Exam (Fri 5 Mar 2027, 09:00--11:00)\\{\footnotesize\normalfont 8 MCQs + Essays $\cdot$ No coding}\\{\footnotesize\normalfont All aids allowed (no \emph{Conjurer} delegation) with mandatory tool/AI disclosure}};
 
 % Non-overlapping background frames for Block 1 & Block 2
 \begin{scope}[on background layer]
@@ -626,7 +626,7 @@ Table~\ref{tab:assessments} summarizes how all six labs directly support BMED365
 \midrule
 \textbf{Team Project}\newline(\nb{Team-project/README.md}{README}) & Coaching: Tue 19 Jan\newline Slides: Tue 26 Jan (Aud~4)\newline PDF: Thu 28 Jan (16:00) & Interdisciplinary grant-proposal sketch on \emph{Precision Medicine and Quantitative Imaging in Glioblastoma} (no coding required). Draws on Lab~0 (validation/TRIPOD), Lab~1 (optional PSN stratification), Lab~2/4 (mpMRI/U-Net/MedSAM), and Lab~3 (\texttt{05} XAI, \texttt{06} EU AI Act/FAIR, \texttt{08} WHO~2021 neurosymbolic glioma case). \\[4pt]
 \textbf{Individual Project}\newline(\nb{Individual-project/README.md}{README}) & Weeks 4--6\newline Poster PDF: Tue 9 Feb (23:59)\newline Speed posters: Wed 10 Feb & Self-selected digital poster ($70\times 120\,\text{cm}$) + 10-min oral speed-poster presentation (6--7~min talk + 3--4~min \textbf{mandatory AI reflection} on applicability and technical/ethical/regulatory limits). Can draw from your own thesis, literature critique, or course benchmarks (e.g., Kiwi 7\,T Imaging or Digital Twin). \\[4pt]
-\textbf{Home Exam}\newline(Inspera; \nb{Exam/README.md}{README}) & Fri 5 Mar 2027\newline 09:00--11:00\newline (2 hours, Pass/Fail) & Multiple-choice questions (5 options, 2 most correct) + free-text essays; \textbf{no coding expected}. All aids (including AI) are permitted with explicit, transparent disclosure of how tools were used. Core themes mirror $y\approx f(\mathbf{X};\theta)$, ML/DL/overfitting, PSN, MRI \& computational imaging, mechanistic modeling, GenAI/LLMs, XAI, open science, and EU AI Act ethics. \\
+\textbf{Home Exam}\newline(Inspera; \nb{Exam/README.md}{README}) & Fri 5 Mar 2027\newline 09:00--11:00\newline (2 hours, Pass/Fail) & Multiple-choice questions (5 options, 2 most correct) + free-text essays + a dedicated, mandatory \textbf{Aid \& AI Disclosure} question at the end of the exam; \textbf{no coding expected}. \textbf{All aids (including search and AI) are permitted only as \emph{Centaur/Cyborg} support for your own reasoning, not for end-to-end AI delegation (\emph{Conjurer} mode). Every submission must include an honest, transparent provenance declaration detailing any search or AI tools used---including exact prompts and supplied context (text, images/screenshots, or uploaded files)---and stating explicitly if no AI was used.} Core themes mirror $y\approx f(\mathbf{X};\theta)$, ML/DL/overfitting, PSN, MRI \& computational imaging, mechanistic modeling, GenAI/LLMs, XAI, open science, and EU AI Act ethics. \\
 \bottomrule
 \end{tabularx}
 \end{table}
