@@ -13,7 +13,7 @@ Two editable A4 portrait (`210 × 297 mm`) presentation posters introducing BMED
 
 - **SVG version (editorial Bento-grid design):** [bmed365-2027-poster-svg.pdf](./bmed365-2027-poster-svg.pdf) ([editable SVG source](./bmed365-2027-poster-svg.svg)) — Layered pure-vector SVG (`210 × 297 mm` millimeter `viewBox`) editable in Inkscape, Illustrator, Affinity Designer, or a text editor
 - **LaTeX / TikZ version (Swiss-academic design):** [bmed365-2027-poster-tikz.pdf](./bmed365-2027-poster-tikz.pdf) ([editable LaTeX/TikZ source](./bmed365-2027-poster-tikz.tex)) — Pure `pdflatex` + TikZ poster with top-level `\newcommand` semester metadata macros, native TeX math, `fontawesome5` icons, and `qrcode` blocks
-- **Prompt & AI provenance:** [bmed365-2027-poster-prompt-and-provenance.md](./bmed365-2027-poster-prompt-and-provenance.md) — Exact prompt, AI platform/model, and local build toolchain used to create both posters
+- **Prompt & AI provenance:** [bmed365-2027-poster-prompt-and-provenance.pdf](./bmed365-2027-poster-prompt-and-provenance.pdf) ([Markdown source](./bmed365-2027-poster-prompt-and-provenance.md)) — Exact prompt, AI platform/model, and local build toolchain used to create both posters
 
 ## Topic Presentations (Beamer)
 
