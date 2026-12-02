@@ -49,6 +49,8 @@ _Side note_: The probability of getting at least 10 points on MCQ questions **by
 
 _For each of 8 MCQ questions with 5 answer options each, 2 of the 5 options are correct. For each question, you will get 3 points for exactly 1 correct answer, 5 points for the maximum of 2 correct answers, and 0 points otherwise. What is the probability of getting 10 points or more by chance across the 8 MCQ questions?_
 
+→ **Worked solution & interactive notebook:** [`mcq-chance-probability.ipynb`](./mcq-chance-probability.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Exam/mcq-chance-probability.ipynb)
+
 Please refer to the course syllabus for more detailed information about the curriculum.
 
 
