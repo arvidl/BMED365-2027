@@ -176,6 +176,12 @@ We use the online, collaborative LaTeX editor [Overleaf](https://www.overleaf.co
   - Source files: [[main.tex](./latex-template/Seili_2020_example/main.tex)], [[Fig1](./latex-template/Seili_2020_example/Fig1_The_process_of_autoEncoder.png)], [[Fig2](./latex-template/Seili_2020_example/Fig2_Overview_of_the_process.png)]
   - Compiled PDF: [[Seili_2020_project_template.pdf](./latex-template/Seili_2020_example/Seili_2020_project_template.pdf)]
 
+### Key BMED365-2027 Course Links for This Project
+
+- **[BMED365-2027 Hands-On Course Companion (PDF)](../Course-description-topics/bmed365-2027-hands-on-companion.pdf)** — Sections 3 (PSN & multimodal fusion), 4 (3D BraTS mpMRI segmentation), and 6 (XAI, TRIPOD+AI, FAIR, and EU AI Act governance) directly mirror this proposal's structure.
+- **[Lab 3 Notebook 08: Neurosymbolic AI & WHO 2021 CNS Tumors](../Lab3-GenAI-LLM/notebooks/08-neurosymbolic-ai.ipynb)** — Demonstrates how WHO 2021 glioma diagnostic rules (*IDH*, *MGMT*, 1p/19q) can be combined with neural imaging models as an auditable knowledge graph.
+- **[Lab 3: XAI & AI Ethics](../Lab3-GenAI-LLM/README.md)** (`05-xai-explainable-ai.ipynb`, `06-ai-ethics-medicine.ipynb`) and **[Lab 4: mpMRI Glioma Segmentation](../Lab4-Comp-Imag/mpMRI-glioma/README.md)** (MONAI / fastMONAI 3D U-Net workflow).
+
 ---
 
 ## Information Sources
@@ -435,9 +441,9 @@ Your data management plan should address how your project would ensure data and 
 
 ---
 
-### AI Tools for Writing
+### AI Tools, Provenance & Anti-Conjurer Policy
 
-These tools may help with literature search, writing, and understanding complex concepts:
+These tools may help with literature search, concept explanation, and language polish:
 
 | Tool | Use Case | Link |
 |------|----------|------|
@@ -448,7 +454,17 @@ These tools may help with literature search, writing, and understanding complex 
 | **Connected Papers** | Visualization of citation networks | [connectedpapers.com](https://www.connectedpapers.com) |
 | **Semantic Scholar** | Academic search with AI features | [semanticscholar.org](https://www.semanticscholar.org) |
 
-> **Note:** Always verify AI-generated content against primary sources. Use these tools to help your work, not to replace critical thinking.
+> **AI Use Policy (aligned with BMED365 Course Companion & Home Exam):** Search and AI tools are permitted **only as *Centaur/Cyborg* support** for your team's own reasoning, literature synthesis, and writing clarity — **not for end-to-end AI delegation (*Conjurer* mode)** of the grant proposal. Every citation, clinical claim, and methodological detail must be verified by the team against primary DOIs/sources.
+
+#### Mandatory AI Provenance Declaration (Include in Report PDF)
+
+Include a brief **AI Provenance & Tool Disclosure** paragraph at the end of your submitted PDF (does not count against the page limit) stating:
+1. **Which search or AI tools** the team used (model/platform names),
+2. **How they were used** (e.g., brainstorming, literature screening, LaTeX formatting, language editing — including representative prompts or supplied context/files where substantive),
+3. **How the team verified** outputs and citations against primary sources, **or** an explicit statement confirming that **no AI tools were used**.
+
+*Example template (adapt to your team's actual workflow):*
+> **AI Provenance Declaration:** *During preparation of this proposal, our team used [Tool/Model(s)] in Centaur/Cyborg mode for [e.g., literature screening, LaTeX table formatting, and English language editing; representative prompts/context: ...]. All scientific design choices, clinical reasoning, and text were authored and reviewed by the team, and every reference was verified directly against its primary DOI.* (Or: *No AI tools were used in preparing this report.*)
 
 ---
 
@@ -473,7 +489,8 @@ Before you start, make sure everyone on the team has completed these tasks:
 
 ### Before Submission
 - [ ] All team members have reviewed the complete document
-- [ ] References are complete and properly formatted
+- [ ] References are complete, properly formatted, and verified against primary sources/DOIs
+- [ ] Mandatory **AI Provenance Declaration** is included (tools and how used, or explicit confirmation that no AI was used)
 - [ ] Figures are clear and properly captioned
 - [ ] Document compiles without errors
 - [ ] Page limits are respected (3 to 5 pages research plan + 1.5 to 2.5 pages DMP/ethics)
@@ -531,7 +548,7 @@ A: Consider dividing by expertise: medical students might lead on clinical backg
 
 ---
 
-_Last updated: January 2026_
+_Last updated: 2 December 2026_
 
 ---
 
@@ -540,6 +557,7 @@ _Last updated: January 2026_
 
 | Date | Changes |
 |------|---------|
+| December 2026 | Added Centaur/Cyborg vs. Conjurer AI provenance policy and mandatory declaration template aligned with the 2027 Home Exam; added cross-links to the BMED365-2027 Hands-On Course Companion PDF, Lab 3 WHO 2021 neurosymbolic glioma notebook (`08-neurosymbolic-ai.ipynb`), and Lab 4 BraTS mpMRI resources |
 | January 2026 | Added graph theory and patient similarity networks (PSN) as optional methodological approach; added new PSN section with foundational articles and course resources; updated software tools with NetworkX and SNFtool; added FAQ entry for PSN-based approaches |
 | January 2026 | Added team organization for 28 students in 5 teams; updated references to include 2025 publications; adjusted learning objectives and assessment criteria for mixed student audience; expanded guidance for students with different backgrounds; removed M-dashes |
 | December 2024 | Initial version |

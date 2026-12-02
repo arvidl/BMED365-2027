@@ -1,7 +1,7 @@
 
 # Individual Project (BMED365): Digital Poster and Speed-Poster Presentation
 
-*Last updated: 15 November 2026*
+*Last updated: 2 December 2026*
 
 ## Summary
 
@@ -357,7 +357,7 @@ The Individual Project prepares you for the **final digital home exam in Inspera
 - **Date:** Friday 5 March 2027, 09:00–11:00
 - **Duration:** 2 hours
 - **Format:** Multiple choice questions and essays
-- **AI Policy:** Explicit and transparent use of AI is encouraged
+- **AI Policy:** All aids (including search and AI) are permitted only as *Centaur/Cyborg* support for your own reasoning (no end-to-end *Conjurer* delegation), with a dedicated, mandatory **Aid & AI Disclosure** at the end of the Inspera exam (see [Exam/README.md](../Exam/README.md))
 - **Grading:** Pass/Fail
 
 The skills developed in your Individual Project, particularly the critical evaluation of AI applications practiced in the discussion component, are directly relevant to the exam. The exam will assess your ability to analyze AI's role in biomedical contexts, weighing technical capabilities against ethical and regulatory constraints.
@@ -376,11 +376,17 @@ You are encouraged to use AI tools appropriately during project development. Con
 | **[Gemini Notebook (NotebookLM)](https://notebook.google.com)** | Document analysis and synthesis |
 | **Cursor AI** | Code assistance (if your project involves programming) |
 
-**Important:** When using AI tools, maintain academic integrity by:
-- Using AI as a collaborator, not a replacement for your thinking
-- Critically evaluating AI-generated content
-- Disclosing AI use when relevant
-- Ensuring the final work represents your understanding
+**Important — Centaur/Cyborg vs. Conjurer Policy:** Search and AI tools are permitted **only as *Centaur/Cyborg* support** for your own reasoning, synthesis, coding, and visual clarity — **not for end-to-end AI delegation (*Conjurer* mode)** of your poster or presentation. Maintain academic integrity by:
+- Using AI as a collaborator, not a replacement for your own scientific judgment
+- Verifying every factual claim, quantitative result, and citation against primary sources/DOIs
+- Being prepared to explain and critically defend every element of your poster during the 3–4 minute oral AI reflection
+- Including a brief **AI Provenance Declaration** on your submitted poster PDF (for example, as a compact footer line)
+
+#### Concise AI Provenance Declaration Template (for Poster PDF Footer)
+
+> **AI Provenance:** *Prepared with [Tool/Model(s)] in Centaur/Cyborg mode for [e.g., literature lookup, LaTeX/figure formatting, and language polish; key prompts/context logged]. All scientific content and citations were independently verified by the author.* (Or: *No AI tools were used in preparing this poster.*)
+
+For full context on *Productive Friction*, *Centaur/Cyborg/Conjurer* collaboration modes, and assessment expectations, see the **[BMED365-2027 Hands-On Course Companion (PDF)](../Course-description-topics/bmed365-2027-hands-on-companion.pdf)** (Sections 2.2 and 6.2).
 
 ---
 

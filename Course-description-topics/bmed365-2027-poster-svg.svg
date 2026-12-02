@@ -209,7 +209,7 @@
     <!-- Card 2 -->
     <rect x="59.25" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
     <path d="M59.25 82.20 V82.20 Q59.25 80.00 61.45 80.00 H101.25 Q103.45 80.00 103.45 82.20 V82.20 Z" fill="#00768A"/>
-    <text x="81.35" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#00768A">89 Notebooks</text>
+    <text x="81.35" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#00768A">90 Notebooks</text>
     <text x="81.35" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">+ 14 Slide Decks &amp; Companion</text>
 
     <!-- Card 3 -->
@@ -239,7 +239,7 @@
       <tspan font-weight="700" fill="#00768A">Target audience:</tspan> Master’s &amp; PhD students in Biomedicine, Molecular Biology, Bioinformatics, Medical Physics, MedTech &amp; Medicine.
     </text>
     <text x="17.8" y="115.5" font-size="2.75" fill="#233648">
-      <tspan font-weight="700" fill="#187248">New to Python or AI?</tspan> You do <tspan font-style="italic">not</tspan> need to complete all 89 notebooks! Follow the curated <tspan font-weight="700">Core</tspan> path in Google Colab, join the
+      <tspan font-weight="700" fill="#187248">New to Python or AI?</tspan> You do <tspan font-style="italic">not</tspan> need to complete all 90 notebooks! Follow the curated <tspan font-weight="700">Core</tspan> path in Google Colab, join the
     </text>
     <text x="17.8" y="119.3" font-size="2.75" fill="#233648">
       Week 1 Quick Start + Tue 12 Jan live debugging clinic, and learn critical AI co-coding with <tspan font-weight="700">Productive Friction</tspan>.
@@ -419,8 +419,8 @@
     <text x="12" y="281.3" font-size="2.55" font-family="Menlo, monospace" fill="#9FD6E8">
       github.com/arvidl/BMED365-2027   ·   uib.no/en/studies/courses/bmed365
     </text>
-    <text x="12" y="286.6" font-size="2.35" fill="#A9C4DA">
-      *Home Exam (Inspera, 09:00–11:00): MCQ + essay, no coding expected, all aids allowed with reflection.
+    <text x="12" y="286.6" font-size="2.22" fill="#A9C4DA">
+      *Home Exam (Inspera, 09:00–11:00): MCQ + essay, no coding; aids allowed (no Conjurer) + mandatory AI disclosure.
     </text>
     <text x="12" y="291.0" font-size="2.3" fill="#89A9C4">
       All course notebooks, slides &amp; companion guide are openly available under CC BY-SA 4.0 · Spring 2027 Edition

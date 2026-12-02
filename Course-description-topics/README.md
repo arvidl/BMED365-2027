@@ -4,7 +4,7 @@ This folder contains detailed course descriptions and topic-specific Beamer pres
 
 ## Main Documents
 
-- [bmed365-2027-hands-on-companion.pdf](./bmed365-2027-hands-on-companion.pdf) ([LaTeX source](./bmed365-2027-hands-on-companion.tex)) — Original open-access (`CC BY-SA 4.0`) narrative Hands-On Course Companion bridging all 89 notebooks, the 7T Kiwi MRI red thread, projects, and exam (inspired by and complementary to Lundervold 2027, Ch. 22 in *Medical Applications of Artificial Intelligence*, 2nd ed., CRC Press, DOI: [10.1201/9781003727644-22](https://doi.org/10.1201/9781003727644-22), and [arvidl/medAI-hands-on](https://github.com/arvidl/medAI-hands-on))
+- [bmed365-2027-hands-on-companion.pdf](./bmed365-2027-hands-on-companion.pdf) ([LaTeX source](./bmed365-2027-hands-on-companion.tex)) — Original open-access (`CC BY-SA 4.0`) narrative Hands-On Course Companion bridging all 90 notebooks, the 7T Kiwi MRI red thread, projects, and exam (inspired by and complementary to Lundervold 2027, Ch. 22 in *Medical Applications of Artificial Intelligence*, 2nd ed., CRC Press, DOI: [10.1201/9781003727644-22](https://doi.org/10.1201/9781003727644-22), and [arvidl/medAI-hands-on](https://github.com/arvidl/medAI-hands-on))
 - [course-description-and-topics.pdf](./course-description-and-topics.pdf) ([LaTeX source](./course-description-and-topics.tex)) — Comprehensive course description, learning outcomes, 154-code topic list (`A01–Z15`), and schedule
 
 ## Course Posters (A4 Portrait)
