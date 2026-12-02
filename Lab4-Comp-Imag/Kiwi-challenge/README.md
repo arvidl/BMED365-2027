@@ -16,7 +16,7 @@ In **BMED365**, the Kiwi Challenge serves as a **recurring benchmark problem** (
 - **Methodological playground:** You can attack the exact same 3D dataset with rule-based filters, classical machine learning, graph/spatial priors, deep learning, vision foundation models, neurosymbolic rules, and AI coding agents.
 
 Slides & visual teasers:
-- **[Lecture 1 Teaser Slides (Beamer PDF, 10 min)](https://github.com/arvidl/BMED365-2027/blob/main/Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf)** *(source: [`./Beamer/main.tex`](./Beamer/main.tex))*
+- **Lecture 1 Teaser Slides (10 min):** [Google Slides](https://docs.google.com/presentation/d/e/2PACX-1vTeaT8uVZ4xyLhVOuMZW-zEXDX0lIhRhtgpeIvyxdFH0pghw5lHVHAaSCHnWTGugeH1h1Wd7MZtXwdn/pub?start=false&loop=false&delayms=3000) · [Beamer PDF](https://github.com/arvidl/BMED365-2027/blob/main/Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf) *(source: [`./Beamer/main.tex`](./Beamer/main.tex))*
 - **[Original Problem Formulation (Google Slides)](https://docs.google.com/presentation/d/1B_E-Pcwfvj3hgG2o02vsxmez_Bm6x72uI5tzIu0dymU/edit?usp=sharing)**
 
 <p align="center">
