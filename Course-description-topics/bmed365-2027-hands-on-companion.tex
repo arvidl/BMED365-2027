@@ -250,7 +250,7 @@ Figure~\ref{fig:course_arch} summarizes how BMED365's two blocks, six hands-on l
 \node[b1box, text width=5.6cm, below=0.75cm of $(qs.south)!0.5!(l1.south)$] (l3)
     {\textbf{Lab 3: GenAI, LLMs \& Trustworthy AI (W3)}\\{\scriptsize Transformers, Prompt/Context, RAG, XAI, Ethics, Neurosymbolic}};
 \node[projbox, text width=5.4cm, right=1.1cm of l3] (team)
-    {\textbf{Team Project (Weeks 3--4)}\\{\scriptsize Glioblastoma Precision Medicine Plan (Slides 26 Jan $\cdot$ PDF 28 Jan)}};
+    {\textbf{Team Project (Weeks 3--4)}\\{\scriptsize In-Person Oral (26 Jan, Aud 4) $\cdot$ PDF (28 Jan)}};
 
 % Block 2: Row 3 (strictly below Block 1 with generous clearance)
 \node[b2box, below=1.35cm of l3, xshift=-0.95cm] (l4)
@@ -258,7 +258,7 @@ Figure~\ref{fig:course_arch} summarizes how BMED365's two blocks, six hands-on l
 \node[b2box, right=0.65cm of l4] (l5)
     {\textbf{Lab 5: Comp.\ Modeling (W7)}\\{\scriptsize ODE/PDE Physiology, Kiwi Digital Twin, MLX}};
 \node[projbox, text width=4.2cm, right=0.65cm of l5] (indiv)
-    {\textbf{Individual Project (W4--W6)}\\{\scriptsize Digital Poster (9 Feb) \& Speed Poster (10 Feb)}};
+    {\textbf{Individual Project (W4--W6)}\\{\scriptsize Poster (9 Feb) \& In-Person Oral Q\&A (10 Feb)}};
 
 % Red Thread banner: Row 4
 \node[threadbox, below=1.0cm of l5] (kiwi)
@@ -266,7 +266,7 @@ Figure~\ref{fig:course_arch} summarizes how BMED365's two blocks, six hands-on l
 
 % Exam: Row 5
 \node[exambox, below=0.65cm of kiwi] (exam)
-    {Inspera Digital Home Exam (Fri 5 Mar 2027, 09:00--11:00)\\{\footnotesize\normalfont 8 MCQs + Essays $\cdot$ No coding}\\{\footnotesize\normalfont All aids allowed (no \emph{Conjurer} delegation) with mandatory tool/AI disclosure}};
+    {Inspera Digital Home Exam (Fri 5 Mar 2027, 09:00--11:00; Pass/Fail)\\{\footnotesize\normalfont Prerequisite: approved in-person oral projects $\cdot$ 8 MCQs + Essays (no coding)}\\{\footnotesize\normalfont All aids (\emph{Centaur/Cyborg} only; no \emph{Conjurer}) + mandatory Aid \& AI Disclosure}};
 
 % Non-overlapping background frames for Block 1 & Block 2
 \begin{scope}[on background layer]
@@ -613,20 +613,20 @@ Across every lab and project in BMED365-2027, scientific trustworthiness rests o
 
 \subsection{Connecting the Curriculum to Your Assessments}
 
-Table~\ref{tab:assessments} summarizes how all six labs directly support BMED365-2027's three graded/mandatory milestones.
+Table~\ref{tab:assessments} summarizes BMED365-2027's three Pass/Fail milestones. In line with UiB policy and NOU~2026:14, the two compulsory on-campus oral project presentations serve as \textbf{supervised, individually registered controlling elements} required before sitting the Inspera home exam.
 
 \begin{table}[htbp]
 \centering
-\caption{How BMED365-2027 labs connect to the Team Project, Individual Project, and Inspera Home Exam.}
+\caption{How BMED365-2027 labs connect to the compulsory on-campus oral projects (controlling elements) and the Inspera Home Exam.}
 \label{tab:assessments}
 \footnotesize
 \begin{tabularx}{\textwidth}{@{} >{\raggedright\arraybackslash}p{2.9cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 \textbf{Assessment} & \textbf{2027 Key Dates} & \textbf{Primary Course Connections \& Expectations} \\
 \midrule
-\textbf{Team Project}\newline(\nb{Team-project/README.md}{README}) & Coaching: Tue 19 Jan\newline Slides: Tue 26 Jan (Aud~4)\newline PDF: Thu 28 Jan (16:00) & Interdisciplinary grant-proposal sketch on \emph{Precision Medicine and Quantitative Imaging in Glioblastoma} (no coding required). Draws on Lab~0 (validation/TRIPOD), Lab~1 (optional PSN stratification), Lab~2/4 (mpMRI/U-Net/MedSAM), and Lab~3 (\texttt{05} XAI, \texttt{06} EU AI Act/FAIR, \texttt{08} WHO~2021 neurosymbolic glioma case). \\[4pt]
-\textbf{Individual Project}\newline(\nb{Individual-project/README.md}{README}) & Weeks 4--6\newline Poster PDF: Tue 9 Feb (23:59)\newline Speed posters: Wed 10 Feb & Self-selected digital poster ($70\times 120\,\text{cm}$) + 10-min oral speed-poster presentation (6--7~min talk + 3--4~min \textbf{mandatory AI reflection} on applicability and technical/ethical/regulatory limits). Can draw from your own thesis, literature critique, or course benchmarks (e.g., Kiwi 7\,T Imaging or Digital Twin). \\[4pt]
-\textbf{Home Exam}\newline(Inspera; \nb{Exam/README.md}{README}) & Fri 5 Mar 2027\newline 09:00--11:00\newline (2 hours, Pass/Fail) & Multiple-choice questions (5 options, 2 most correct) + free-text essays + a dedicated, mandatory \textbf{Aid \& AI Disclosure} question at the end of the exam; \textbf{no coding expected}. \textbf{All aids (including search and AI) are permitted only as \emph{Centaur/Cyborg} support for your own reasoning, not for end-to-end AI delegation (\emph{Conjurer} mode). Every submission must include an honest, transparent provenance declaration detailing any search or AI tools used---including exact prompts and supplied context (text, images/screenshots, or uploaded files)---and stating explicitly if no AI was used.} Core themes mirror $y\approx f(\mathbf{X};\theta)$, ML/DL/overfitting, PSN, MRI \& computational imaging, mechanistic modeling, GenAI/LLMs, XAI, open science, and EU AI Act ethics. \\
+\textbf{Team Project}\newline(\nb{Team-project/README.md}{README})\newline{\scriptsize\itshape Compulsory on-campus controlling element} & Coaching: Tue 19 Jan\newline In-person talk: Tue 26 Jan (Aud~4)\newline PDF: Thu 28 Jan (16:00) & Interdisciplinary grant-proposal sketch on \emph{Precision Medicine and Quantitative Imaging in Glioblastoma} (no coding; mandatory AI Provenance Declaration) + \textbf{mandatory in-person group oral presentation \& Q\&A} (all team members participate; individually registered). Draws on Labs~0--4 (\texttt{TRIPOD+AI}, PSN, mpMRI/U-Net/MedSAM, XAI, EU AI Act/FAIR, WHO~2021 glioma case). \\[4pt]
+\textbf{Individual Project}\newline(\nb{Individual-project/README.md}{README})\newline{\scriptsize\itshape Compulsory on-campus controlling element} & Weeks 4--6\newline Poster PDF: Tue 9 Feb (23:59)\newline In-person oral: Wed 10 Feb (9a110bp) & Self-selected digital poster ($70\times 120\,\text{cm}$; AI Provenance footer) + \textbf{mandatory in-person individual oral speed-poster presentation} (6--7~min talk + 3--4~min \textbf{live unscripted Q\&A} verifying personal authorship, core BMED365 concepts, and critical AI reflection on technical/ethical/regulatory limits; individually registered). \\[4pt]
+\textbf{Home Exam}\newline(Inspera; \nb{Exam/README.md}{README}) & Fri 5 Mar 2027\newline 09:00--11:00\newline (2 hours, Pass/Fail) & \textbf{Prerequisite:} registered approval of both compulsory on-campus oral projects above. Multiple-choice questions (5 options, 2 most correct) + free-text essays + a dedicated, mandatory \textbf{Aid \& AI Disclosure} question at the end of the exam; \textbf{no coding expected}. \textbf{All aids (including search and AI) are permitted only as \emph{Centaur/Cyborg} support for your own reasoning, not for end-to-end AI delegation (\emph{Conjurer} mode). Every submission must include an honest, transparent provenance declaration detailing any search or AI tools used---including exact prompts and supplied context (text, images/screenshots, or uploaded files)---and stating explicitly if no AI was used.} Core themes mirror $y\approx f(\mathbf{X};\theta)$, ML/DL/overfitting, PSN, MRI \& computational imaging, mechanistic modeling, GenAI/LLMs, XAI, open science, and EU AI Act ethics. \\
 \bottomrule
 \end{tabularx}
 \end{table}

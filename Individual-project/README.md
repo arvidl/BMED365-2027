@@ -1,20 +1,22 @@
 
 # Individual Project (BMED365): Digital Poster and Speed-Poster Presentation
 
-*Last updated: 2 December 2026*
+*Last updated: 3 December 2026*
 
 ## Summary
 
-The Individual Project is a **mandatory component** of BMED365 that provides students with an opportunity to independently explore a topic within computational imaging, modeling, and AI in biomedicine. During Weeks 4–6 (2027), you will develop a digital poster and deliver a speed-poster presentation, demonstrating your ability to communicate scientific concepts effectively to a multidisciplinary audience.
+The Individual Project is a **mandatory on-campus component and supervised controlling element** of BMED365 that provides students with an opportunity to independently explore a topic within computational imaging, modeling, and AI in biomedicine. During Weeks 4–6 (2027), you will develop a digital poster and deliver an **in-person individual oral speed-poster presentation with live unscripted Q&A**, demonstrating personal authorship, mastery of core BMED365 concepts, and critical reflection on medical AI.
 
 **Key Dates:**
 - **Project period:** Weeks 4–6 (Monday 25 January – Saturday 13 February 2027)
 - **Poster submission deadline:** Tuesday 9 February 2027, 23:59 via Mitt UiB
-- **Speed-poster presentation session:** Wednesday 10 February 2027, 08:15–12:00, 9a110bp
+- **Speed-poster presentation session (mandatory physical attendance):** Wednesday 10 February 2027, 08:15–12:00, 9a110bp
 
-**Two Distinct Deliverables:**
-1. **Digital Poster** — A static visual artifact submitted for review
-2. **Speed-Poster Presentation** — An oral presentation that elaborates on your poster, including mandatory AI reflection in the discussion
+**Two Distinct Deliverables (both required and individually registered before the final exam):**
+1. **Digital Poster** — A static visual artifact submitted for review (including a concise AI Provenance footer)
+2. **In-Person Speed-Poster Oral Presentation & Live Q&A** — An individual on-campus oral presentation that elaborates on your poster without reading from it, followed by live unscripted Q&A verifying personal authorship, core course concepts, and mandatory critical AI reflection
+
+> **Compulsory Controlling Element (aligned with UiB & NOU 2026:14):** Physical on-campus attendance and active individual oral performance during the 10 February speed-poster session are **individually verified and registered (`Approved / Not approved`) by the course coordinator** and must be passed before you can sit the final digital home exam in Inspera (Fri 5 Mar 2027).
 
 ---
 
@@ -182,9 +184,9 @@ For students who prefer LaTeX, we provide a template using the `tikzposter` docu
 
 ---
 
-## 4. Deliverable 2: Speed-Poster Presentation
+## 4. Deliverable 2: Speed-Poster Presentation *(Mandatory On-Campus Oral Defense & Q&A)*
 
-The speed-poster presentation is a **dynamic oral presentation** where you elaborate on your poster, engage with your audience, and critically reflect on the role of AI in your topic. The poster itself will **not** be displayed during your presentatio - you will use separate slides.
+The speed-poster presentation is a **dynamic, in-person individual oral presentation** where you elaborate on your poster, respond to live unscripted questions from the course coordinator and peers, and critically reflect on the role of AI in your topic. The poster itself will **not** be displayed during your presentation — you will use separate slides.
 
 ### 4.1 Format
 
@@ -225,9 +227,9 @@ Suggested structure for the 6–7 minute presentation portion:
 | 5:00–6:00 | **Conclusions** | Summary, implications, open questions |
 | 6:00–7:00 | **Transition to Discussion** | Briefly frame the AI reflection themes |
 
-### 4.4 Mandatory AI Reflection (Discussion Component)
+### 4.4 Mandatory AI Reflection & Live Oral Q&A (Controlling Element)
 
-The 3–4 minute discussion period must include explicit reflection on AI's role in your topic. This is a **critical component** of the assessment. Be prepared to address:
+The 3–4 minute live discussion period serves both as a **critical AI reflection** and as an **individually supervised oral controlling checkpoint**. During the unscripted Q&A, the course coordinator and peers will ask follow-up questions verifying (i) your **personal authorship and conceptual mastery** of the methods, results, and references on your poster, (ii) connections to **core BMED365 concepts** (e.g., validation, leakage/bias, interpretability, modeling assumptions), and (iii) explicit reflection on AI's role in your topic. Be prepared to address:
 
 **A. AI Applicability**
 > *"AI will be/is used for this task/topic."*
@@ -310,13 +312,13 @@ This is a **mandatory pass/fail assignment**. You must complete both deliverable
 | **Time Management** | Stays within 10-minute limit; balanced pacing |
 | **AI Reflection** | Thoughtful analysis of AI applicability and limitations; consideration of technical, ethical, and regulatory factors; responsive to questions |
 
-### 5.3 What Constitutes a Pass
+### 5.3 What Constitutes a Pass *(Individually Verified & Registered)*
 
-To pass, you must:
-1. Submit a poster meeting the format requirements by the deadline
-2. Deliver a presentation during the scheduled session
-3. Demonstrate engagement with BMED365 themes
-4. Participate meaningfully in the AI reflection discussion
+To pass and receive individual registration by the course coordinator (required before sitting the final Inspera home exam), you must:
+1. Submit a poster meeting the format requirements (including the concise AI Provenance footer) by the deadline
+2. Attend in person on campus and deliver an individual oral presentation during the scheduled session (Wed 10 Feb, 9a110bp)
+3. Demonstrate personal authorship, conceptual understanding, and engagement with core BMED365 themes during live unscripted Q&A
+4. Participate meaningfully in the mandatory AI reflection discussion
 
 ---
 
@@ -352,15 +354,15 @@ To pass, you must:
 
 ## 7. Connection to Final Exam
 
-The Individual Project prepares you for the **final digital home exam in Inspera**:
+Individual approval and registration of **both compulsory on-campus oral project activities** (Block 1 Team Project presentation & report, plus this Block 2 Individual Poster & speed-poster oral defense/Q&A) is a **mandatory prerequisite** for sitting the **final digital home exam in Inspera**:
 
 - **Date:** Friday 5 March 2027, 09:00–11:00
 - **Duration:** 2 hours
-- **Format:** Multiple choice questions and essays
+- **Format:** Multiple choice questions, free-text essays, and a dedicated mandatory Aid & AI Disclosure question (no coding expected)
 - **AI Policy:** All aids (including search and AI) are permitted only as *Centaur/Cyborg* support for your own reasoning (no end-to-end *Conjurer* delegation), with a dedicated, mandatory **Aid & AI Disclosure** at the end of the Inspera exam (see [Exam/README.md](../Exam/README.md))
 - **Grading:** Pass/Fail
 
-The skills developed in your Individual Project, particularly the critical evaluation of AI applications practiced in the discussion component, are directly relevant to the exam. The exam will assess your ability to analyze AI's role in biomedical contexts, weighing technical capabilities against ethical and regulatory constraints.
+Because the supervised on-campus oral checkpoints verify each student's independent conceptual mastery and authorship (aligned with UiB and NOU 2026:14), the final exam can authentically assess responsible, transparent *Centaur/Cyborg* AI reasoning in biomedical contexts—weighing technical capabilities against ethical and regulatory constraints.
 
 ---
 

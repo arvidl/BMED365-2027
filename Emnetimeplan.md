@@ -14,12 +14,14 @@ Kilde: [TP Timeplan](https://tp.educloud.no/uib/timeplan/timeplan.php?id=BMED365
 | ti. 19.01.2027 | 13:15 - 16:00 | BMED365: Meet-up for team project brainstorming and coaching | 9a110bp | A. Lundervold |
 | ma. 25.01.2027 | 07:15 - 08:00 | BMED365: PERSONAL PROJECT - on your own during the week | | A. Lundervold |
 | ma. 25.01.2027 | 10:15 - 12:00 | BMED365: Motivation, demonstration - imaging | 9a110bp | A. Lundervold |
-| ti. 26.01.2027 | 08:15 - 10:00 | BMED365: TEAM PROJECT - group-wise presentations | Aud 4 | A. Lundervold |
+| ti. 26.01.2027 | 08:15 - 10:00 | BMED365: TEAM PROJECT - group-wise presentations *(obligatorisk fysisk oppmøte)* | Aud 4 | A. Lundervold |
 | ma. 01.02.2027 | 07:15 - 08:00 | BMED365: PERSONAL PROJECT - on your own during the week | | A. Lundervold |
 | ma. 08.02.2027 | 07:15 - 08:00 | BMED365: PERSONAL PROJECT - on your own during the week | | A. Lundervold |
 | ma. 08.02.2027 | 08:15 - 10:00 | BMED365: Lab4 (Computational imaging) | 9a110bp | A. Lundervold |
-| on. 10.02.2027 | 08:15 - 12:00 | BMED365: PERSONAL PROJECT - individual speed poster presentations | 9a110bp | A. Lundervold |
+| on. 10.02.2027 | 08:15 - 12:00 | BMED365: PERSONAL PROJECT - individual speed poster presentations *(obligatorisk fysisk oppmøte og muntlig utspørring)* | 9a110bp | A. Lundervold |
 | ma. 15.02.2027 | 08:15 - 10:00 | BMED365: Motivation, demonstration - modelling | 9a110bp | A. Lundervold |
 | fr. 19.02.2027 | 08:15 - 10:00 | BMED365: Lab 5 (Computational modeling) | 9a110bp | A. Lundervold |
 | fr. 26.02.2027 | 08:15 - 10:00 | BMED365: Summing up + reflections | 9a110bp | A. Lundervold |
-| fr. 05.03.2027 | 09:00 - 11:00 | **Hjemmeeksamen (INSPERA)** | | |
+| fr. 05.03.2027 | 09:00 - 11:00 | **Hjemmeeksamen (INSPERA)** *(forutsetter godkjente obligatoriske muntlige presentasjoner)* | | |
+
+> **Obligatoriske kontrollerende aktiviteter:** Både gruppepresentasjonen i blokk 1 (ti. 26.01, Aud 4) og den individuelle muntlige «speed poster»-presentasjonen med direkte utspørring og kritisk KI-refleksjon i blokk 2 (on. 10.02, 9a110bp) krever fysisk oppmøte på campus, fungerer som kontrollerende elementer, registreres individuelt av emneansvarlig og må være godkjent før studentene kan avlegge avsluttende digital hjemmeeksamen i Inspera (05.03.2027).

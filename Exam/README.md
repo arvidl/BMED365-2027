@@ -1,9 +1,17 @@
 # Exam Information
 
-This document provides important information about the exam for the BMED365 course (last updated: 2026-12-02)
+This document provides important information about the exam for the BMED365 course (last updated: 2026-12-03).
 
 ## Date and Time
-The digital home exam (expected workload ≈ 2 hr) will take place on Friday March 5th, 2027, 09:00-11:00.
+The digital home exam (expected workload ≈ 2 hr) will take place on **Friday March 5th, 2027, 09:00–11:00**.
+
+## Prerequisite: Compulsory On-Campus Oral Activities (Controlling Elements)
+To sit the final digital home exam in Inspera, students must have **individually approved and registered** both compulsory on-campus course activities (Pass/Fail, verified by the course coordinator):
+
+1. **Block 1 — Team Project ([Team-project/README.md](../Team-project/README.md)):** Mandatory physical on-campus attendance and active oral participation by all team members in the **group presentation and live Q&A** (Tue 26 Jan 2027, 08:15–10:00, Aud 4), plus submission of the team research plan PDF with its mandatory **AI Provenance Declaration** (Thu 28 Jan 2027, 16:00).
+2. **Block 2 — Individual Project ([Individual-project/README.md](../Individual-project/README.md)):** Submission of the digital poster PDF with its **AI Provenance footer** (Tue 9 Feb 2027, 23:59), followed by mandatory physical on-campus **individual oral "speed poster" presentation (6–7 min) and live unscripted Q&A / oral defense (3–4 min)** (Wed 10 Feb 2027, 08:15–12:00, 9a110bp) verifying personal authorship, core BMED365 concepts, and critical AI reflection.
+
+> **Assessment architecture (aligned with UiB & NOU 2026:14):** Physical attendance and live oral performance in these two compulsory campus activities serve as BMED365's **supervised, individually registered controlling elements**. Together with the 2-hour digital home exam (which permits *Centaur/Cyborg* AI use with mandatory provenance logging), they verify both independent conceptual mastery and responsible, transparent use of medical AI.
 
 ## Location and Preparation
 The digital home exam will take place in [Inspera](https://www.inspera.com). Please make sure you are able to login to [UiB/Inspera](https://vurdering.uib.no) at least 15 minutes before the scheduled start time (more details at https://www.uib.no/en/student/125772/preparing-exams). Note: In addition to preparing yourself academically, you must also remember to check that your computer and login are ready to use at the examination. This is your responsibility as a student.
