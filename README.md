@@ -44,11 +44,14 @@ Through exercises and demonstrations, participants will work with practical appl
 #### [Skills and Tools](./Course-description-topics/Beamer/F-Skills/main.pdf)
 Students will gain experience with Python programming, [Jupyter notebooks](https://docs.jupyter.org), modern AI tools such as [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com), and [Claude](https://claude.ai), **prompt** and **[context engineering](https://www.promptingguide.ai/guides/context-engineering-guide)**, as well as cloud-based data processing and [AI-assisted coding](https://github.com/resources/articles/ai/ai-coding-tools). Emphasis is placed on open science and reproducible research practices to prepare students for both academic and practical situations.
 
-#### Team Project
-The course includes a [team project](./Team-project) titled *"Precision Medicine and Quantitative Imaging in Glioblastoma"*. Students collaborate in interdisciplinary teams to develop a research plan (grant proposal sketch) that combines imaging technology, biomarkers, and machine learning. The report is to be written in English.
+#### Team Project (Compulsory, Block 1)
+The course includes a compulsory [team project](./Team-project) titled *"Precision Medicine and Quantitative Imaging in Glioblastoma"*. Students collaborate in interdisciplinary teams to develop a research plan (grant proposal sketch, written in English with a mandatory AI Provenance Declaration) that combines imaging technology, biomarkers, and machine learning, and present it in a **mandatory in-person group oral presentation with Q&A** (all team members participate, Tue 26 Jan, Aud 4).
 
-#### Individual Project (Block 2)
-In Block 2, students work on an [individual project](./Individual-project) defined by the student within the scope of the course. The project culminates in a digital speed poster presentation.
+#### Individual Project (Compulsory, Block 2)
+In Block 2, students complete a compulsory [individual project](./Individual-project) defined by the student within the scope of the course. It comprises a digital poster PDF (with an AI Provenance footer) and an **in-person individual oral "speed poster" presentation with live unscripted Q&A and mandatory critical AI reflection** (Wed 10 Feb, 9a110bp).
+
+#### Assessment & Exam (Pass/Fail)
+Both compulsory on-campus oral project activities (Team Project presentation & report; Individual Project poster & individual oral speed-poster defense/Q&A) require physical attendance, serve as **supervised, individually registered controlling elements**, and must be approved by the course coordinator before sitting the final **2-hour digital home exam in Inspera** (Fri 5 Mar 2027, 09:00–11:00; MCQs + free-text essays, no coding; all aids including AI permitted only in *Centaur/Cyborg* mode—no *Conjurer* delegation—with a dedicated, mandatory **Aid & AI Disclosure** question; see [Exam/README.md](./Exam/README.md)).
 
 #### Why Take This Course?
 BMED365 is an opportunity to acquire valuable skills and insights in the use of AI in medicine and healthcare, and with a special focus on computational imaging and modeling.
@@ -100,17 +103,17 @@ All course material is openly available at [this](https://github.com/arvidl/BMED
 | 3    | Tue 19.01.2027 | 13:15–16:00    | Meet-up for [Team Project](./Team-project) – brainstorming and coaching           | AL       | 9a110bp  |    1          |
 | 4    | Mon 25 - Sat 30 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                |          |          |    2          |
 | 4    | Mon 25.01.2027 | 10:15–12:00    | Motivation, demonstration<br> - image processing [[slides](https://docs.google.com/presentation/d/e/2PACX-1vS1HPWw25dK-pVyicXSDSCiZsMfQn7aeZh6V-6DyUhBBRufqp6iR16sylAxA2QamyFQLsyanIboJjkN/pub?start=false&loop=false&delayms=3000)]                          | AL       | 9a110bp  |    2          |
-| 4    | Tue 26.01.2027 | 08:15–10:00    | [TEAM PROJECT](./Team-project) – group presentations                       | AL       | Aud 4    |    1          |
+| 4    | Tue 26.01.2027 | 08:15–10:00    | [TEAM PROJECT](./Team-project) – **mandatory in-person group oral presentations & Q&A**                       | AL       | Aud 4    |    1          |
 | 4    | Thu 28.01.2027 | 16:00          | **Deadline:** [Team Project](./Team-project) report submission (PDF on MittUiB) |          | MittUiB  |    1          |
 | 5    | Mon 01 - Sat 06 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                | AL       |          |    2          |
 | 6    | Mon 08 - Sat 13 |                | [INDIVIDUAL PROJECT](./Individual-project) (on your own during the week)                | AL       |          |    2          |
 | 6    | Mon 08.02.2027 | 08:15–10:00    | [Lab 4](./Lab4-Comp-Imag) (Computational Imaging) [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/Y-ComputationalImaging/main.pdf)] [[google  slides](https://docs.google.com/presentation/d/e/2PACX-1vQX01gO0c6tJ_TRz2OQjlFkwQXc0OsNSxnKRGUw58sLZp6uGy17txIy5aUbDSiBy3tABEmqfibNtNwV/pub?start=false&loop=false&delayms=3000)] [[Kiwi challenge](./Lab4-Comp-Imag/Kiwi-challenge)]                                | AL       | 9a110bp  |    2          |
 | 6    | Tue 09.02.2027 | 23:59          | **Deadline:** [Individual Project](./Individual-project) digital poster submission (PDF on MittUiB) |          | MittUiB  |    2          |
-| 6    | Wed 10.02.2027 | 08:15–12:00    | [INDIVIDUAL PROJECT](./Individual-project) - speed poster presentations      | AL       | 9a110bp  |    2          |
+| 6    | Wed 10.02.2027 | 08:15–12:00    | [INDIVIDUAL PROJECT](./Individual-project) – **mandatory in-person individual speed-poster oral presentations & Q&A**      | AL       | 9a110bp  |    2          |
 | 7    | Mon 15.02.2027 | 08:15–10:00    | Motivation, demonstration <br> - modeling  [[slides](https://docs.google.com/presentation/d/e/2PACX-1vQ379CEck_b_rA7prSAi3S7vsRTpgCFymsTSUyO8ZwyCgjniQzSbBiyuM6OmABiIWkl5Aa4-FaQmkP2/pub?start=false&loop=false&delayms=3000)]                        | AL       | 9a110bp  |    2          |
 | 7    | Fri 19.02.2027 | 08:15–10:00    | [Lab 5](./Lab5-Comp-Mod) (Computational Modeling)   [[beamer slides](https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/Beamer/Z-ComputationalModeling/main.pdf)]   <br> [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vTN-ccwXAH4e4zPwH_XW7mBC2bjy08wtwo9zvn6wQnxBUjy5Cbls1YyunhjgprbvNvU8cGR8YDRqyxz/pub?start=false&loop=false&delayms=3000)] [[Kiwi Digital Twin](./Lab5-Comp-Mod/Kiwi-challenge)]                            | AL       | 9a110bp  |    2          |
 | 8    | Fri 26.02.2027 | 08:15–10:00    | Summary & reflections <br> [[google slides](https://docs.google.com/presentation/d/e/2PACX-1vQKVKTWPB477w6mXiVs5boEdcQOc1C9HSHgLJIVzdI4bF1ZWWXMCZGYBn0R54lmkJdK1fNJdM39mZ0Q/pub?start=false&loop=false&delayms=3000)] [["AI vs HI"](https://docs.google.com/presentation/d/e/2PACX-1vSdq9Hw0iF9ZJ3CaxvtYGPawTUs_3tJd02VyrsnTCjEY7OuvwRyVM9b33n4IqrVYBFPtYsWK-5uD5Ml/pub?start=false&loop=false&delayms=3000)]                                    | AL       | 9a110bp  |    2          |
-| 9    | Fri 05.03.2027 | 09:00–11:00    | **HOME EXAM (Inspera)**                                       |          |          |   Exam        |
+| 9    | Fri 05.03.2027 | 09:00–11:00    | **[HOME EXAM (Inspera)](./Exam/README.md)** *(requires approved mandatory oral projects)* |          |          |   Exam        |
 
 ---
 
@@ -323,4 +326,4 @@ _"In Vivo Imaging and Physiological Modelling"_
 |2021 |https://github.com/computational-medicine/BMED360-2021 |
 |2020 |https://github.com/computational-medicine/BMED360-2020 |
 
-Updated: 2026-12-02
+Updated: 2026-12-03

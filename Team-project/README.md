@@ -21,13 +21,15 @@ The project is designed to accommodate this diversity of backgrounds while encou
 
 
 
-## Team Project Presentation
+## Team Project Presentation *(Compulsory On-Campus Controlling Element)*
 
-**Tuesday 26.01.2027, 08:15-10**  (20 min per team, all team members participate)
+**Tuesday 26.01.2027, 08:15–10:00, Aud 4** (20 min per team, **physical on-campus attendance and active oral participation + live Q&A by all team members**)
+
+> **Compulsory requirement & registration:** Physical attendance and active individual oral contribution during the group presentation and Q&A—together with submission of the team report PDF (including the mandatory AI Provenance Declaration)—are **individually verified and registered (`Approved / Not approved`) by the course coordinator** as one of BMED365's two supervised on-campus controlling elements required before sitting the final Inspera home exam (Fri 5 Mar 2027).
 
 ## Team Project Report Submission
 
-**Deadline: Thursday 28.01.2027, 16:00**  - One member submits the team report (as a PDF file) to Mitt-UiB on behalf of the team
+**Deadline: Thursday 28.01.2027, 16:00** – One member submits the team report (as a PDF file, including the mandatory AI Provenance Declaration) to Mitt-UiB on behalf of the team.
 
 ---
 
@@ -548,7 +550,7 @@ A: Consider dividing by expertise: medical students might lead on clinical backg
 
 ---
 
-_Last updated: 2 December 2026_
+_Last updated: 3 December 2026_
 
 ---
 
@@ -557,7 +559,8 @@ _Last updated: 2 December 2026_
 
 | Date | Changes |
 |------|---------|
-| December 2026 | Added Centaur/Cyborg vs. Conjurer AI provenance policy and mandatory declaration template aligned with the 2027 Home Exam; added cross-links to the BMED365-2027 Hands-On Course Companion PDF, Lab 3 WHO 2021 neurosymbolic glioma notebook (`08-neurosymbolic-ai.ipynb`), and Lab 4 BraTS mpMRI resources |
+| 3 December 2026 | Formalized physical on-campus attendance, active individual oral participation, and live Q&A (Tue 26 Jan, Aud 4) as a compulsory, individually registered controlling element required before the final Inspera home exam (aligned with UiB & NOU 2026:14) |
+| 2 December 2026 | Added Centaur/Cyborg vs. Conjurer AI provenance policy and mandatory declaration template aligned with the 2027 Home Exam; added cross-links to the BMED365-2027 Hands-On Course Companion PDF, Lab 3 WHO 2021 neurosymbolic glioma notebook (`08-neurosymbolic-ai.ipynb`), and Lab 4 BraTS mpMRI resources |
 | January 2026 | Added graph theory and patient similarity networks (PSN) as optional methodological approach; added new PSN section with foundational articles and course resources; updated software tools with NetworkX and SNFtool; added FAQ entry for PSN-based approaches |
 | January 2026 | Added team organization for 28 students in 5 teams; updated references to include 2025 publications; adjusted learning objectives and assessment criteria for mixed student audience; expanded guidance for students with different backgrounds; removed M-dashes |
 | December 2024 | Initial version |

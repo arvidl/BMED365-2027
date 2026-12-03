@@ -195,7 +195,7 @@ Artificial intelligence (AI) and machine learning are increasingly transforming 
 
 \subsection{The Course's Place in the Curriculum}
 
-BMED365 is an elective course worth 10 ECTS credits offered to students with interest in AI in a biomedical and health-related context. The course consists of two blocks: Block 1 (January) covers foundational AI and computational medicine, and Block 2 (February) includes additional labs on computational imaging and modeling. For an overarching narrative guide connecting all 89 notebooks, the Kiwi 7\,T MRI red thread, and the assessments, see the open-access \href{https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/bmed365-2027-hands-on-companion.pdf}{\emph{BMED365-2027 Hands-On Course Companion}} (inspired by \citealp{lundervold2027handson}, with companion code at \url{https://github.com/arvidl/medAI-hands-on}).
+BMED365 is an elective course worth 10 ECTS credits offered to students with interest in AI in a biomedical and health-related context. The course consists of two blocks: Block 1 (January) covers foundational AI and computational medicine, and Block 2 (February) includes additional labs on computational imaging and modeling. For an overarching narrative guide connecting all 90 notebooks, the Kiwi 7\,T MRI red thread, and the assessments, see the open-access \href{https://github.com/arvidl/BMED365-2027/blob/main/Course-description-topics/bmed365-2027-hands-on-companion.pdf}{\emph{BMED365-2027 Hands-On Course Companion}} (inspired by \citealp{lundervold2027handson}, with companion code at \url{https://github.com/arvidl/medAI-hands-on}).
 
 \subsection{Learning Outcomes}
 
@@ -440,12 +440,10 @@ Notebook 08 in Lab 3 contains a comprehensive neurosymbolic AI case study for gl
 Students can use this as inspiration for the team project.
 \end{infobox}
 
-\textbf{Report Structure:}
+\textbf{Report Structure \& Oral Presentation (Compulsory):}
 \begin{itemize}[nosep]
-    \item Research plan: 3--5 pages (background, objectives, methods, evaluation)
-    \item Data management plan and ethics: 1.5--2.5 pages
-    \item Written in English
-    \item LaTeX template available on Overleaf
+    \item Research plan: 3--5 pages + Data management plan and ethics: 1.5--2.5 pages (English; Overleaf LaTeX template; includes mandatory AI Provenance Declaration)
+    \item Compulsory in-person group oral presentation \& Q\&A on campus (Tue 26 Jan, Aud~4; all team members participate; individually registered)
 \end{itemize}
 
 \subsection{Lab 4: Computational Imaging}
@@ -524,10 +522,10 @@ Lab 5 explores mechanistic computational modeling in biomedicine -- progressing 
 
 The individual project is completed between Block 1 and Block 2. Students work independently on a topic of their choice within the course scope.
 
-\textbf{Deliverables:}
+\textbf{Deliverables (Compulsory On-Campus Controlling Element):}
 \begin{enumerate}[nosep]
-    \item \textbf{Digital poster:} Submitted through Mitt UiB
-    \item \textbf{Speed presentation:} 7-minute presentation + 3-minute discussion
+    \item \textbf{Digital poster:} Submitted through Mitt UiB (Tue 9 Feb; includes concise AI Provenance footer)
+    \item \textbf{In-person oral speed presentation \& Q\&A:} 6--7~min individual talk + 3--4~min live unscripted Q\&A on campus (Wed 10 Feb, 9a110bp) verifying personal authorship, core BMED365 concepts, and mandatory critical AI reflection (individually registered before the exam)
 \end{enumerate}
 
 \textbf{Topic Selection:}
@@ -1005,13 +1003,14 @@ Medical AI GPT & ChatGPT Plus & Customized for BMED365 \\
 % =====================================================================
 \section{Assessment and Exam}
 
-\subsection{Assessment Forms}
+\subsection{Assessment Forms and Compulsory Controlling Elements}
 
-The course is assessed with pass/fail based on:
+The course is graded Pass/Fail based on two compulsory on-campus oral project activities (supervised, individually registered controlling elements aligned with UiB policy and NOU~2026:14), followed by a 2-hour digital home exam:
 
-\begin{enumerate}
-    \item \textbf{Team project (group-based):} Research plan as described in section 2.7
-    \item \textbf{Digital home exam (individual):} 2-hour exam on Inspera
+\begin{enumerate}[nosep]
+    \item \textbf{Team project (Block 1, compulsory):} Research plan PDF with AI Provenance Declaration (Section~2.7) and mandatory in-person group oral presentation \& Q\&A (all team members participate; Tue 26 Jan, Aud~4).
+    \item \textbf{Individual project (Block 2, compulsory):} Digital poster PDF with AI Provenance footer (Section~2.10) and mandatory in-person individual oral speed-poster presentation (6--7~min) + live unscripted Q\&A (3--4~min) verifying authorship, core concepts, and critical AI reflection (Wed 10 Feb, 9a110bp).
+    \item \textbf{Digital home exam (individual, Pass/Fail):} 2-hour Inspera exam (Fri 5 Mar 2027, 09:00--11:00). Individual registration and approval of both compulsory on-campus activities above are required before sitting the exam.
 \end{enumerate}
 
 \subsection{Exam Format}
@@ -1026,7 +1025,7 @@ The course is assessed with pass/fail based on:
 \subsection{Exam Topics}
 
 The following topics may be covered in the exam:
-
+{\setlength{\multicolsep}{3pt}
 \begin{multicols}{2}
 \begin{itemize}[nosep]
     \item Multimodal data
@@ -1044,16 +1043,19 @@ The following topics may be covered in the exam:
     \item Neurosymbolic AI
     \item Agentic AI
 \end{itemize}
-\end{multicols}
+\end{multicols}}
 
 % =====================================================================
 % 6. SCHEDULE (ABBREVIATED)
 % =====================================================================
+\vspace{-4pt}
 \section{Preliminary Schedule}
 
-\begin{table}[htbp]
+\begin{table}[h!]
+\vspace{-6pt}
 \centering
-\small
+\footnotesize
+\renewcommand{\arraystretch}{0.90}
 \caption{Schedule BMED365 -- January-March 2027}
 \label{tab:schedule}
 \begin{tabular}{@{}cllll@{}}
@@ -1068,11 +1070,11 @@ The following topics may be covered in the exam:
 3 & Tue 19.01 & 08:15--12:00 & Lab 3 (GenAI+LLM) & 9a110bp \\
 3 & Tue 19.01 & 13:15--16:00 & Team project guidance & 9a110bp \\
 4 & Mon 25.01 & 10:15--12:00 & Imaging motivation & 9a110bp \\
-4 & Tue 26.01 & 08:15--10:00 & Team presentations & Aud 4 \\
+4 & Tue 26.01 & 08:15--10:00 & \textbf{Team oral presentations (mandatory)} & Aud 4 \\
 4 & Thu 28.01 & 16:00 & \textbf{Team report PDF deadline} & MittUiB \\
 6 & Mon 08.02 & 08:15--10:00 & Lab 4 (Comp.\ imaging) & 9a110bp \\
 6 & Tue 09.02 & 23:59 & \textbf{Individual poster PDF deadline} & MittUiB \\
-6 & Wed 10.02 & 08:15--12:00 & Speed poster presentations & 9a110bp \\
+6 & Wed 10.02 & 08:15--12:00 & \textbf{Speed-poster oral \& Q\&A (mandatory)} & 9a110bp \\
 7 & Mon 15.02 & 08:15--10:00 & Modelling motivation & 9a110bp \\
 7 & Fri 19.02 & 08:15--10:00 & Lab 5 (Comp.\ modeling) & 9a110bp \\
 8 & Fri 26.02 & 08:15--10:00 & Summing up, reflections & 9a110bp \\
@@ -1084,16 +1086,16 @@ The following topics may be covered in the exam:
 % =====================================================================
 % 7. CONTACT INFORMATION
 % =====================================================================
+\vspace{-8pt}
 \section{Contact Information}
 
+{\small
 \begin{description}[nosep]
-    \item[Course Responsible:] Arvid Lundervold, Department of Biomedicine, UiB\\
-    \url{https://www.uib.no/en/persons/Arvid.Lundervold}
-    \item[Administrative inquiries:] Study section at Department of Biomedicine\\
-    E-mail: studie.biomed@uib.no
+    \item[Course Responsible:] \href{https://www.uib.no/en/persons/Arvid.Lundervold}{Arvid Lundervold}, Department of Biomedicine, UiB
+    \item[Administrative inquiries:] Study section, Department of Biomedicine (\texttt{studie.biomed@uib.no})
     \item[Course Material:] \url{https://github.com/arvidl/BMED365-2027}
     \item[MittUiB:] \url{https://mitt.uib.no/courses/62278} (enrolled only)
-\end{description}
+\end{description}}
 
 % =====================================================================
 % REFERENCES
