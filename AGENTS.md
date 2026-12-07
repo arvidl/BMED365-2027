@@ -7,6 +7,6 @@ The rules are kept in one file so they do not drift apart. Do not copy them here
 The most important ones, in short:
 
 - The repo is public. Never commit secrets, exam material, unreleased solutions or non-shareable data.
-- Work on `dev`, never directly on `main`. Commit and push only when the user asks.
+- Work on `main` (use a short-lived branch only for multi-step WIP). Commit and push only when the user asks.
 - Do not commit notebooks that were only run as a test. If Cursor rewrites a notebook's kernelspec `name` away from `python3`, restore it before committing.
 - Use `uv` (`uv sync`, `uv run`, `uv add`). Never `pip install` into `.venv`.

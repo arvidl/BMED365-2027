@@ -12,8 +12,8 @@ The repo is developed on two machines (a MacBook Pro M4 Max and a Dell Precision
 
 ## Branches and syncing
 
-- Work on `dev`. `main` is what students and the "Open in Colab" badges see.
-- Merge `dev` into `main` only when the user asks, e.g. to test in Colab or release material.
+- Work directly on `main` for routine edits and verified updates (`main` is what students and the "Open in Colab" badges see).
+- Use a short-lived branch (e.g. `wip/<topic>`) only for multi-step work-in-progress that should not be live for students yet, and merge it into `main` when ready.
 - Run `git pull` before starting work. The other machine or another agent may have pushed.
 - Commit and push only when the user asks. Show the diff summary before pushing.
 - Include the appropriate `Co-authored-by:` trailer on commits authored with an AI agent (only for the agent that actually participated in that commit):
