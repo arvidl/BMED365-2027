@@ -1,0 +1,110 @@
+# Medical Record Summaries – Prompt Examples (English Translation)
+> **Note:** English translation of the optional Norwegian template [`journalsammendrag.txt`](journalsammendrag.txt). All cases are **synthetic** — never paste real patient data into unapproved AI services. Always instruct the model not to fabricate missing data and verify every clinical detail manually.
+
+## 1. Acute / Emergency Record Summary
+Summarize the following acute-care timeline into 3–5 concise bullet points without altering times or dosages:
+
+02:45 – Arrived by ambulance, chest pain and dyspnea
+02:50 – Triage red; ECG recorded, shows inferior ST-elevation
+03:00 – Morphine 5 mg IV, metoprolol (Seloken) 5 mg IV, aspirin (ASA) 300 mg PO
+03:15 – To PCI catheterization lab; stent placed in RCA (right coronary artery)
+05:30 – Returned to ICU, hemodynamically stable
+08:00 – Transferred to coronary care unit (step-down monitoring)
+
+Include:
+- Reason for admission
+- Key findings
+- Interventions / medications given
+- Current status
+
+## 2. Longitudinal 12-Month Summary
+Create a concise 12-month trajectory summary:
+
+March 2023: Diagnosed with COPD, GOLD stage 2
+June 2023: Hospitalized for exacerbation; antibiotics + prednisolone
+September 2023: Started LABA/LAMA combination inhaler
+November 2023: Second exacerbation, brief hospitalization
+January 2024: Smoking cessation achieved; referred to pulmonary rehabilitation
+March 2024: Follow-up – improved lung function and quality of life
+
+Focus on:
+- Disease course
+- Treatment response
+- Positive behavioral / clinical changes
+- Next steps / follow-up plan
+
+## 3. Multidisciplinary Team (MDT) Summary
+Synthesize notes from four clinical professions into one coherent picture:
+
+PHYSICIAN: "Heart failure with EF 35%, guideline-directed medical therapy optimized."
+NURSE: "Dyspneic on light exertion; ankle edema recurs in the evenings."
+PHYSIOTHERAPIST: "6-minute walk test: 220 m, required 2 rest pauses."
+DIETITIAN: "Adhering to sodium restriction; body weight stable."
+
+Include:
+- Medical status
+- Functional capacity
+- Current treatment plan
+- Coordinated multidisciplinary goals
+
+## 4. Care-Transition / Transfer Summary
+The patient is being transferred from acute hospital care to municipal rehabilitation.
+
+Relevant information:
+- Hip fracture operated 5 days ago
+- Walks 20 m with a wheeled walker (rollator)
+- Lives alone on the 2nd floor (3rd floor US) without an elevator
+- Cognitive impairment, MMSE 22/30
+- Medication list: 8 regular drugs
+
+Draft a handoff summary for the receiving facility covering:
+- Current functional status
+- Assistance needs
+- Rehabilitation goals
+- Key safety / discharge considerations
+- Medication reconciliation reminder
+
+## 5. Annual Review Summary
+Type 2 diabetes, annual check-up — data from the past 12 months:
+
+- HbA1c: 55 → 51 → 53 → 52 mmol/mol (7.2% → 6.8% → 7.0% → 6.9%)
+- Weight: 92 → 89 → 88 → 89 kg
+- BP: Average 135/82 mmHg
+- Retinal screening (fundoscopy): Normal
+- Foot exam: Normal monofilament sensation
+- Urine albumin-to-creatinine ratio: Mildly elevated
+
+Draft a structured summary:
+1. Target attainment
+2. Positive trends
+3. Areas requiring closer attention
+4. Topics for the adjusted care plan
+
+## 6. Mental Health Follow-Up Summary
+Summarize 6 months of treatment for major depression:
+
+- Baseline: PHQ-9 score 18 (moderately severe)
+- Treatment: Sertraline + 8 sessions of cognitive behavioral therapy (CBT)
+- Current: PHQ-9 score 7 (mild)
+- Functioning: Returned to 50% work capacity, increased social activity
+
+Highlight:
+- Symptom trajectory
+- Treatment response
+- Functional recovery
+- Relapse / risk monitoring considerations
+- Follow-up plan
+
+## 7. Complex Multimorbidity Overview
+75-year-old patient with:
+- Heart failure
+- Type 2 diabetes mellitus
+- Chronic kidney disease (CKD) stage 3
+- Mild cognitive impairment
+- 12 regular medications in total
+
+Produce a prioritized discussion guide (for clinician review) that:
+- Identifies the highest-priority clinical problems
+- Flags disease–disease and treatment–disease interactions (e.g., renal clearance)
+- Suggests principles for medication review / deprescribing where appropriate
+- Balances quality of life, treatment burden, and disease-specific targets

@@ -1,0 +1,467 @@
+% =====================================================================
+% BMED365-2027: Lab 3 — Generative AI, LLMs & Trustworthy AI
+% Practical Lab Walkthrough (unifies G, X, A, T & S topic decks)
+% =====================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{uibred}{RGB}{170,35,45}
+\definecolor{uibblue}{RGB}{32,96,158}
+\definecolor{uibteal}{RGB}{24,132,126}
+\definecolor{uibamber}{RGB}{204,121,0}
+
+\title[Lab 3: GenAI, LLMs \& Trustworthy AI]{Lab 3: Generative AI, LLMs \& Trustworthy AI}
+\subtitle{From \texorpdfstring{$y \approx f(\mathbf{X}; \theta)$}{y ≈ f(X; theta)} to Transformers, Context Engineering, EU AI Act \& WHO CNS5 Knowledge Graphs}
+\author[A. Lundervold (BMED365)]{Arvid Lundervold}
+\institute[UiB \& MMIV]{Department of Biomedicine \& MMIV, University of Bergen\\BMED365 --- Spring 2027}
+\date[19 Jan 2027]{Week 3 --- Tuesday 19 January 2027 \,(08:15--12:00, 9a110bp)}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% Frame 1: Title
+% ---------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 2: Overview & Five Companion Topic Decks
+% ---------------------------------------------------------------------
+\begin{frame}{Overview \& Companion Topic Decks (55 / 154 Syllabus Codes)}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.51\textwidth}
+        \tableofcontents
+
+        \column{0.45\textwidth}
+        \begin{block}{\small Role of This Walkthrough Deck}
+            \footnotesize
+            Unifies the \textbf{9 Lab~3 notebooks} (\texttt{01--09}) and clinical \texttt{prompts/} across \textbf{5 topic decks (35.7\% of the course)}:
+            \vspace{0.12cm}
+            \begin{itemize}
+                \scriptsize
+                \item \textbf{\texttt{G-GenerativeAI}} (\texttt{G01--G20}, 20 codes)
+                \item \textbf{\texttt{X-XAI}} (\texttt{X01--X08}, 8 codes)
+                \item \textbf{\texttt{A-Ethics}} (\texttt{A01--A09}, 9 codes)
+                \item \textbf{\texttt{T-Trustworthy}} (\texttt{T01--T07}, 7 codes)
+                \item \textbf{\texttt{S-Neurosymbolic}} (\texttt{S01--S11}, 11 codes)
+                \item Visual lecture deck: \textbf{Google Slides S08}
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Unifying Equation \& Transformer Mechanics}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 3: Discriminative vs. Generative AI (Notebook 01)
+% ---------------------------------------------------------------------
+\begin{frame}{From Discriminative ML to Autoregressive LLMs (\texttt{01}, \texttt{G01--G04})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.46\textwidth}
+        \begin{block}{Labs 0 \& 2: Discriminative Models}
+            \footnotesize
+            \[
+                y \approx f(\mathbf{X}; \theta) \quad\Longleftrightarrow\quad P(y \mid \mathbf{X}; \theta)
+            \]
+            \begin{itemize}
+                \item Maps a patient row, ECG, or MRI slice $\mathbf{X}$ to a class label or risk score $y$.
+                \item Examples: Random Forest, MLP, CNN, \texttt{ResNet18}, \texttt{U-Net}.
+            \end{itemize}
+        \end{block}
+
+        \column{0.50\textwidth}
+        \begin{block}{Lab 3: Generative / Autoregressive LLMs}
+            \footnotesize
+            \[
+                P(x_t \mid x_{<t}; \theta) = \operatorname{softmax}\!\left(\frac{f(x_{<t}; \theta)}{T}\right)
+            \]
+            \begin{itemize}
+                \item Predicts the \textbf{next token} $x_t$ conditioned on all preceding context tokens $x_{<t}$.
+                \item Emergent skills arise from scale, sparse \textbf{MoE}, post-training RL, and rich context $\mathbf{X}$.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.28cm}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, rounded corners=3pt, draw=uibblue!80, fill=uibblue!8, minimum height=0.72cm, font=\scriptsize\bfseries, align=center, inner xsep=7pt},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, uibblue!80}
+    ]
+        \node[box] (a) {1. Pre-training\\{\tiny Next-token prediction}};
+        \node[box, right=0.45cm of a] (b) {2. SFT\\{\tiny Instruction following}};
+        \node[box, right=0.45cm of b] (c) {3. Alignment / RL\\{\tiny RLHF / DPO / GRPO}};
+        \node[box, draw=uibteal!85, fill=uibteal!10, right=0.45cm of c] (d) {4. Inference Time\\{\tiny Context + RAG + Tools}};
+        \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+    \end{tikzpicture}
+
+    \vspace{0.18cm}
+    {\scriptsize \textit{Terminology check:} Open-weights models (\texttt{Llama}, \texttt{Qwen}, \texttt{DeepSeek-R1}) release weights (check license!) --- not the full training corpus. Always inspect summaries for both \textbf{hallucinations} and \textbf{omission errors} (e.g.\ dropped antibiotics!).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 4: Transformer Architecture & Self-Attention (Notebook 02)
+% ---------------------------------------------------------------------
+\begin{frame}{Inside the Transformer: Self-Attention (\texttt{02}, \texttt{G05--G08})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.54\textwidth}
+        \textbf{Scaled Dot-Product Attention (Vaswani et al., 2017):}
+        \footnotesize
+        \[
+            \operatorname{Attention}(Q, K, V) = \operatorname{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V
+        \]
+        \begin{itemize}
+            \item \textbf{Why divide by $\sqrt{d_k}$?} If $q_i, k_i \sim \mathcal{N}(0,1)$, $\operatorname{Var}(q\cdot k) = d_k$. Scaling stops large dot products from saturating $\operatorname{softmax}$ and causing \textbf{vanishing gradients}!
+            \item \textbf{Softmax rows sum to $1.0$} (never $>1$!).
+            \item \textbf{Multi-head:} $h$ parallel subspaces with $d_{\text{head}} = d_{\text{model}} / h$ (e.g.\ GPT-2 XL: $1600 / 25 = 64$).
+            \item \textbf{Positional encoding:} Self-attention is permutation-equivariant $\to$ add sinusoidal or \textbf{RoPE} positions!
+        \end{itemize}
+
+        \column{0.42\textwidth}
+        \begin{block}{\small Encoder vs.\ Causal Decoder}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Encoder ($M = 0$, bidirectional):} BERT, ClinicalBERT, \textbf{Lab~2 \texttt{C4a} ViT} (image patches $=$ tokens).
+                \item \textbf{Decoder ($M_{ij} = -\infty$ for $j > i$, causal mask):} GPT, Claude, Gemini, Qwen --- tokens cannot peek into the future!
+            \end{itemize}
+        \end{block}
+        \vspace{0.08cm}
+        {\scriptsize \textbf{Bridge to Lab~1:} $QK^\top$ generalizes \textbf{cosine similarity} --- self-attention is a soft, directed, weighted graph over tokens!}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 5: Tokens, Sampling & Context Windows (Notebook 03)
+% ---------------------------------------------------------------------
+\begin{frame}{Tokens, Sampling, Context Windows \& RAG (\texttt{03}, \texttt{G09--G12})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{Subword Tokenization (BPE):}
+        \footnotesize
+        \begin{itemize}
+            \item Compare legacy \texttt{cl100k\_base} ($\sim 100$k vocab) vs.\ modern \textbf{\texttt{o200k\_base}} ($\sim 200$k): fewer splits on medical jargon \& Norwegian (\textit{Hjerteinfarkt}, \textit{Glioblastom}).
+            \item \textit{Leading-space nuance:} \texttt{" hypertension"} ($1$~tok) vs.\ \texttt{"hypertension"} ($3$~tok in \texttt{cl100k})!
+        \end{itemize}
+        \vspace{0.10cm}
+        \textbf{Decoding Controls:}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Temperature $T$:} $T=0$ greedy (near-deterministic); higher $T$ flattens distribution.
+            \item \textbf{Top-$k$ \& Top-$p$ (nucleus):} Truncate low-probability tail before sampling.
+        \end{itemize}
+
+        \column{0.48\textwidth}
+        \begin{block}{\small Context Windows (2026--2027) \& Cost}
+            \footnotesize
+            \begin{itemize}
+                \item Legacy baselines: 4K--8K (\texttt{GPT-3.5/4}, 2023).
+                \item Modern cloud: \textbf{128K--2M} (\texttt{GPT-5.4} 1M, \texttt{Claude 4.5+} 200K--1M, \texttt{Gemini 2.5/3} 1M--2M); local \texttt{Qwen}: 32K--128K.
+                \item System prompt $+$ input $+$ output $+$ reasoning tokens \emph{share} one window!
+                \item Attention scales as $\mathcal{O}(n^2)$ (KV cache / FlashAttention) and suffers \textbf{``Lost in the Middle''} (Liu et al., 2024).
+                \item \textbf{RAG (\texttt{03} demo):} Split long notes into overlapping token chunks, retrieve top-$k$, cite sources!
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Context Engineering \& Productive Friction}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 6: Prompt -> Context Engineering & Centaur/Cyborg (Notebook 04)
+% ---------------------------------------------------------------------
+\begin{frame}{Context Engineering \& AI Collaboration Modes (\texttt{04}, \texttt{G13--G17})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.52\textwidth}
+        \textbf{Shaping $\mathbf{X}$ with fixed model weights $\theta$:}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Techniques:} Clear role/audience, zero-shot vs.\ few-shot, structured outputs / JSON Schema, explicit \texttt{NOT PROVIDED} guards (preventing fabricated drug doses!).
+            \item \textbf{Reasoning-model CoT caveat:} Modern thinking models reason internally (\texttt{reasoning\_effort}); verbalized CoT can still be \textbf{unfaithful} (Turpin et al., 2023).
+            \item \textbf{Security:} Wrap untrusted clinical/web text in delimiters to mitigate \textbf{prompt injection}.
+            \item \textbf{Ready templates:} \texttt{prompts/} provides English \emph{and} optional labeled Norwegian clinical sets $+$ \texttt{grant\_writing.txt} \& \texttt{project\_pitch.txt}!
+        \end{itemize}
+
+        \column{0.44\textwidth}
+        \begin{block}{\small BMED365 Collaboration Policy}
+            \scriptsize
+            \begin{tabular}{@{}lc@{}}
+                \toprule
+                \textbf{Mode} & \textbf{Allowed?} \\
+                \midrule
+                \textbf{Centaur} (clean human/AI split) & \textbf{Yes} \\
+                \textbf{Cyborg} (iterative co-reasoning) & \textbf{Yes} \\
+                \textbf{Conjurer} (blind delegation) & \textbf{No} \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.14cm}
+
+            Log tools, exact prompts \& supplied context in:
+            \begin{itemize}
+                \scriptsize
+                \item Team Project report (28 Jan)
+                \item Individual Project poster (9 Feb)
+                \item Inspera Home Exam (5 Mar)
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{XAI, Ethics, Regulation \& Trustworthiness}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 7: Explainable AI (Notebook 05)
+% ---------------------------------------------------------------------
+\begin{frame}{Explainable AI in Biomedicine (\texttt{05}, \texttt{X01--X08})}
+    \scriptsize
+    \begin{table}
+        \centering
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{@{}llll>{\raggedright\arraybackslash}p{4.3cm}@{}}
+            \toprule
+            \textbf{Method} & \textbf{Type / Scope} & \textbf{Data} & \textbf{Course Demo} & \textbf{Key Limitation (\texttt{X07})} \\
+            \midrule
+            Risk score (e.g.\ \texttt{CHA\textsubscript{2}DS\textsubscript{2}-VA}) & Ante-hoc / Global & Tabular & \texttt{Lab3 05} & Lower capacity on raw high-dim inputs \\
+            \textbf{SHAP} (\texttt{X04}) & Post-hoc / Global+Local & Tabular & \texttt{Lab3 05} \& \texttt{Lab2 F2} & Check class axis (\texttt{0=Malignant} in \texttt{sklearn}!) \& 3D slice \\
+            \textbf{LIME} (\texttt{X05}) & Post-hoc / Local & Text / Tabular & \texttt{Lab3 05} & Perturbation instability \& kernel sensitivity \\
+            \textbf{Grad-CAM} (\texttt{X06}) & Post-hoc / Local spatial & Images (CNN) & \texttt{Lab2 C3, E3} & Shows \emph{where}, not \emph{why}; shortcut bias \\
+            \textbf{Attention} (\texttt{X08}) & Model internal / Local & Sequences & \texttt{Lab3 02, 05} & Not guaranteed causal explanation \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{table}
+
+    \vspace{0.18cm}
+    \footnotesize
+    \begin{itemize}
+        \item \textbf{Hands-on in \texttt{05}:} Real \texttt{shap.TreeExplainer} on \texttt{load\_breast\_cancer} ($n=569$, verified additivity $\phi_0 + \sum_j \phi_j = \hat{p}_0$ for Class~\texttt{0 = Malignant}!).
+        \item \textbf{Attention debate:} Pair \textbf{Jain \& Wallace (2019)} (\textit{``not explanation''}) with \textbf{Wiegreffe \& Pinter (2019)} (\textit{``not not explanation''}).
+        \item \textbf{Legal nuance:} GDPR Art.~22 covers \emph{solely automated} decisions; EU AI Act \textbf{Art.~13} mandates deployer transparency and \textbf{Art.~86} covers explanations for Annex~III high-risk systems.
+    \end{itemize}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 8: AI Ethics, Bias, GDPR & EU AI Act (Notebook 06)
+% ---------------------------------------------------------------------
+\begin{frame}{AI Ethics, Bias, GDPR \& EU AI Act Timeline (\texttt{06}, \texttt{A01--A09})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.46\textwidth}
+        \textbf{Documented Clinical Bias:}
+        \scriptsize
+        \begin{itemize}
+            \item \textbf{Obermeyer et al.\ (\textit{Science}, 2019):} Healthcare cost proxy affects $\sim 200$\,M US patients/yr; fixing raised Black eligibility $17.7\% \to 46.5\%$.
+            \item \textbf{Sjoding et al.\ (\textit{NEJM}, 2020):} Pulse oximetry $\sim 3\times$ higher occult hypoxemia ($11.7\%$ vs.\ $3.6\%$).
+            \item \textbf{Pain bias:} Hoffman et al.\ (2016) / Pierson et al.\ (\textit{Nat Med}, 2021).
+            \item \textbf{Fairness demo (\texttt{06}):} Impossibility of equal TPR, FPR \& PPV when base rates differ!
+        \end{itemize}
+        \vspace{0.08cm}
+        \textbf{GDPR \& Norwegian Law:}
+        \scriptsize
+        \begin{itemize}
+            \item Public hospitals: \textbf{Art.\ 6(1)(e)/(c)} $+$ \textbf{Art.\ 9(2)(h)} (\emph{NOT} ``legitimate interest''!). Research: \textbf{Art.\ 9(2)(j)} / consent $+$ REK.
+            \item \textit{Helsepersonelloven} (\S\,4, \S\,21), GDPR Art.~22 \& 35 (DPIA), \textbf{Directive 2024/2853} (AI product liability).
+        \end{itemize}
+
+        \column{0.50\textwidth}
+        \begin{block}{\small EU AI Act (\texttt{2024/1689}) + Digital Omnibus (\texttt{2026/1744})}
+            \scriptsize
+            \begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.9cm}@{}}
+                \toprule
+                \textbf{Date} & \textbf{Milestone} \\
+                \midrule
+                2 Feb 2025 & \textbf{In force:} Art.~5 prohibitions (incl.\ Art.~5(1)(f)*) + Art.~4 AI literacy \\
+                2 Aug 2025 & \textbf{In force:} GPAI rules (Ch.~V) \\
+                2 Aug 2026 & \textbf{In force:} Transparency (Art.~50) \\
+                \textbf{2 Dec 2027} & \textbf{Annex~III} high-risk AI \textit{(was Aug 2026)} \\
+                \textbf{2 Aug 2028} & \textbf{Annex~I MDR/IVDR} medical devices Class~IIa/IIb/III \textit{(was Aug 2027)} \\
+                \bottomrule
+            \end{tabular}
+            \vspace{0.08cm}
+
+            {\tiny *Art.~5(1)(f) bans workplace/education emotion AI \emph{except} for medical/safety reasons (cf.\ Lab~2 \texttt{E2}). Fines (Art.~99): up to \texteuro 35M / 7\%. Norway/EEA: domestic \textit{KI-loven} revised post-Omnibus.}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 9: Trustworthy AI (Notebook 07)
+% ---------------------------------------------------------------------
+\begin{frame}{Trustworthy AI: Calibration, Uncertainty \& Standards (\texttt{07}, \texttt{T01--T07})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.49\textwidth}
+        \textbf{EU HLEG: Lawful, Ethical \& Robust (2019):}
+        \scriptsize
+        \begin{enumerate}
+            \item Human \textbf{agency} and oversight
+            \item \textbf{Technical} robustness and safety
+            \item Privacy and \textbf{data governance}
+            \item Transparency
+            \item Diversity, non-discrimination and \textbf{fairness}
+            \item Societal and \textbf{environmental well-being}
+            \item Accountability
+        \end{enumerate}
+        \vspace{0.10cm}
+        \textbf{Quantitative Checks Added in \texttt{07}:}
+        \scriptsize
+        \begin{itemize}
+            \item \textbf{Drift:} Two-sample \textbf{KS test} $+$ \textbf{PSI} (distinguish covariate $P(X)$, label $P(Y)$, concept $P(Y|X)$ shift).
+            \item \textbf{Calibration:} Reliability diagram, \textbf{ECE} \& \textbf{Brier score} (temperature scaling).
+            \item \textbf{Bounded CIs:} Logit-space / Beta 95\% CIs + structured severity triage (never \texttt{"risk" in text}!).
+        \end{itemize}
+
+        \column{0.47\textwidth}
+        \begin{block}{\small Clinical Reporting \& Regulatory Frameworks}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{TRIPOD+AI} (Collins et al., \textit{BMJ} 2024): 27-item prediction-model checklist.
+                \item \textbf{CONSORT-AI / SPIRIT-AI} (2020) \& \textbf{DECIDE-AI} (2022): Clinical trials \& early human-factors evaluation.
+                \item \textbf{FDA PCCP} (Final Guidance, \textbf{Dec 2024}): Predetermined Change Control Plan for safe post-market model updates.
+                \item \textbf{WHO (2024)} LMM Guidance (\texttt{9789240084759}).
+            \end{itemize}
+        \end{block}
+        \vspace{0.06cm}
+        {\scriptsize \textit{Human factors:} Guard against \textbf{automation bias} in HITL workflows; cite IDx-DR (Abr\`amoff et al., 2018) as autonomous screening example.}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Neurosymbolic Glioma AI \& Safe APIs}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 10: Neurosymbolic AI & WHO CNS5 Glioma (Notebook 08)
+% ---------------------------------------------------------------------
+\begin{frame}{Neurosymbolic AI \& WHO CNS5 Glioma (\texttt{08}, \texttt{S01--S11})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.55\textwidth}
+        \textbf{Team Project Spotlight (Louis et al., \textit{Neuro-Oncol} 2021):}
+        \scriptsize
+        \begin{itemize}
+            \item \textbf{Astrocytoma, \textit{IDH}-mutant} (CNS WHO grades 2, 3, or \textbf{4}): \textbf{\textit{CDKN2A/B} homozygous deletion} upgrades directly to grade~4 (no longer called ``glioblastoma''!).
+            \item \textbf{Oligodendroglioma, \textit{IDH}-mut \& 1p/19q-codeleted} (grades 2--3): whole-arm codeletion; \textbf{$>90\%$ harbor \textit{TERT} promoter mut} (favorable here!).
+            \item \textbf{Glioblastoma, \textit{IDH}-wildtype} (grade~4): necrosis/MVP \emph{or} $\ge 1$ of \texttt{TERT}, \texttt{EGFR} amp, \texttt{+7/-10}. Without these $\to$ \textbf{NEC workup} (not automatic GBM!).
+            \item \textbf{DMG, H3 K27-altered} (midline; updated from H3 K27M-mut).
+            \item \textbf{\textit{MGMT} methylation:} \emph{Predictive} for TMZ response, not diagnostic.
+        \end{itemize}
+        \vspace{0.06cm}
+        {\tiny 2025 therapy context: \textbf{vorasidenib} (Grade~2 \textit{IDH}-mut astro/oligo; FDA 2024 / EMA 2025) \& \textbf{dordaviprone} (ONC201; H3 K27M DMG).}
+
+        \column{0.41\textwidth}
+        \begin{block}{\small Neural $+$ Symbolic $+$ Agentic}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Neural:} MRI segmentation / radiomics (\texttt{Lab 4} 3D U-Net).
+                \item \textbf{Symbolic:} Executable \texttt{networkx.DiGraph} ontology (\texttt{Lab 1} graphs!) auditing neural outputs for inconsistencies.
+                \item \textbf{Agentic AI:} Tool schemas, \textbf{MCP}, FHIR/DICOMweb, read-only permissions \& prompt-injection guardrails.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 11: Safe APIs, Privacy & Free Alternatives (Notebook 09)
+% ---------------------------------------------------------------------
+\begin{frame}{Programmatic LLM APIs, Security \& Free Paths (\texttt{09}, \texttt{G18--G20})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.50\textwidth}
+        \textbf{Engineering \& Security Essentials:}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{NEVER hardcode API keys!} Use \textbf{Colab Secrets} (\texttt{userdata.get}), \texttt{.env} (gitignored), or \texttt{getpass} $+$ set dashboard spending caps.
+            \item \textbf{Model lifecycle:} \texttt{gpt-3.5-turbo} \& \texttt{gpt-4-turbo} shut down \textbf{Oct 2026}; configure model IDs via env vars (e.g.\ \texttt{OPENAI\_MODEL=gpt-5.4}).
+            \item \textbf{Token usage:} Returned directly in \texttt{response.usage} (both OpenAI \& Anthropic!).
+            \item \textbf{Claude 4.5 ref.\ pricing (/1M):} Opus \textbf{\$5/\$25}, Sonnet \textbf{\$3/\$15}, Haiku \textbf{\$1/\$5} \textit{(verify live at \texttt{platform.claude.com})}.
+            \item \textbf{Retries:} Exponential backoff $+$ \textbf{random jitter} on 429/5xx/529/timeouts (raise exceptions cleanly!).
+        \end{itemize}
+
+        \column{0.46\textwidth}
+        \begin{block}{\small Privacy \& No-Credit-Card Alternatives}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{GDPR warning:} \emph{Pseudonymized} data is \textbf{still personal data} (Art.~4(5)) --- requires DPA / BAA / ZDR / EU residency!
+                \item \textbf{\href{https://chat.uib.no}{\texttt{chat.uib.no}}:} Free, DPA-covered institutional AI chat for UiB students \& staff.
+                \item \textbf{Local open-weights:} \texttt{Ollama} OpenAI-compatible API (\texttt{localhost:11434/v1}) $\to$ see \textbf{\texttt{Lab5-Comp-Mod/00-test-llm.ipynb}} \& \texttt{MLX-Bio-Qwen}!
+                \item \textbf{Offline mode:} \texttt{09} runs end-to-end with \texttt{RUN\_LIVE\_API = False} (zero cost).
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Session Schedule, Roadmap \& Team Project}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 12: Tue 19 Jan Schedule, Roadmap & Course Bridges
+% ---------------------------------------------------------------------
+\begin{frame}{Tuesday 19 Jan Timetable (3h 45m), Roadmap \& Team Project}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.50\textwidth}
+        \scriptsize
+        \begin{table}
+            \centering
+            \resizebox{\textwidth}{!}{%
+            \begin{tabular}{@{}cl>{\raggedright\arraybackslash}p{3.9cm}@{}}
+                \toprule
+                \textbf{Time} & \textbf{Min} & \textbf{Activity} \\
+                \midrule
+                08:15--08:45 & 30 & Intro to GenAI (\texttt{01}) \\
+                08:45--09:00 & 15 & Video: 3Blue1Brown LLMs \\
+                09:00--09:30 & 30 & Demo: first LLM prompts (\texttt{chat.uib.no}) \\
+                09:30--10:00 & 30 & Transformers video + \texttt{02} \\
+                10:00--10:15 & 15 & \textit{Break} \\
+                10:15--11:00 & 45 & \texttt{03}: BPE, temperature, RAG chunking \\
+                11:00--11:45 & 45 & \texttt{04}: Context eng.\ + \texttt{prompts/} \\
+                11:45--12:00 & 15 & \texttt{06} Ethics, \texttt{08} Glioma preview \\
+                \midrule
+                \textbf{13:15--16:00} & --- & \textbf{Team Project coaching clinic!} \\
+                \bottomrule
+            \end{tabular}%
+            }
+        \end{table}
+
+        \column{0.46\textwidth}
+        \textbf{9-Notebook Triage (all CPU-fast, $<5$\,s):}
+        \scriptsize
+        \begin{itemize}
+            \item \textbf{Core (4):} \texttt{01} Intro, \texttt{02} Transformers, \texttt{03} Fundamentals, \texttt{04} Prompt/Context Eng.
+            \item \textbf{Recommended (2):} \texttt{05} XAI (real SHAP), \texttt{06} Ethics \& EU AI Act.
+            \item \textbf{Optional / Deep Dive (3):} \texttt{07} Trustworthy AI, \textbf{\texttt{08} Neurosymbolic Glioma ($\bigstar$ Team Project!)}, \texttt{09} APIs.
+        \end{itemize}
+        \vspace{0.10cm}
+            \begin{block}{\scriptsize Bridges Across BMED365}
+            \scriptsize\raggedright
+            \textbf{Team Project} (oral 26 Jan, report 28 Jan) $\to$ \textbf{Lab~4} (3D BraTS \texttt{fastMONAI}, Kiwi promptable vision) $\to$ \textbf{Lab~5} (local Qwen/Ollama, ODEs) $\to$ \textbf{Inspera Exam} (5 Mar, Centaur/Cyborg + AI Disclosure).
+        \end{block}
+    \end{columns}
+\end{frame}
+
+\end{document}

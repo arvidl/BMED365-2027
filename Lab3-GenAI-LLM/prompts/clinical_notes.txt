@@ -1,0 +1,73 @@
+# Clinical Notes – Prompt Examples (English Translation)
+> **Note:** English translation of the optional Norwegian template [`kliniske_notater.txt`](kliniske_notater.txt). All patient cases are **synthetic** — never enter real patient data into external AI tools without an approved data processing agreement (DPA). For GDPR-compliant course use at UiB, prefer `https://chat.uib.no` or local open-weights models.
+
+## 1. SOAP Note Generation
+Generate a SOAP note based on the following consultation. Do **not** invent findings, diagnoses, or dosages not stated in the input; list missing information separately.
+
+Patient: 45-year-old female
+Reason for visit: Headache and dizziness
+Symptoms: Intermittent headache for the past 2 weeks, dizziness upon standing quickly
+Examination: BP 135/85 mmHg, pulse 72 bpm, no focal neurological deficits
+Past medical history: Family history of migraine
+Medications: Paracetamol (acetaminophen) as needed
+
+Format:
+S (Subjective):
+O (Objective):
+A (Assessment):
+P (Plan):
+
+## 2. Summarizing a Longitudinal Medical Record
+You are a medical documentation assistant. Summarize the following clinical notes into a concise summary of no more than 150 words without omitting active treatments or follow-up plans:
+
+[Long medical record text – synthetic example:]
+2024-03-15: Patient attends for Type 2 diabetes follow-up. HbA1c 62 mmol/mol (7.8%), up from 55 mmol/mol (7.2%) previously.
+Stopped daily walks due to knee pain. Weight increased 3 kg over the past 3 months. Continue metformin 1000 mg twice daily.
+Referred to physiotherapy for knee. Dietary counseling offered.
+
+2024-03-22: Phone call – asks about new tablets for diabetes. Advised to wait until next scheduled follow-up.
+Satisfied with physiotherapy.
+
+2024-03-29: Urgent visit – urinary tract infection. Dysuria and frequency. Urine dipstick: leukocytes +++, nitrite +.
+Pivmecillinam (Selexid) 200 mg three times daily for 5 days. Follow-up urine test in 1 week.
+
+## 3. Discharge Summary Template
+Draft a structured discharge summary for the following hospitalization (mark any missing values as `[VERIFY / NOT PROVIDED]`):
+
+Reason for admission: Acute chest pain
+Primary diagnosis: NSTEMI (non-ST-elevation myocardial infarction)
+Secondary diagnoses: Type 2 diabetes mellitus, hypertension
+Treatment: PCI (percutaneous coronary intervention) of LAD, medical optimization
+Follow-up plan: Cardiology outpatient clinic in 3 months
+
+Include sections for:
+- Reason for admission
+- History of present illness
+- Findings and investigations
+- Treatment during hospitalization
+- Discharge medications
+- Follow-up plan
+
+## 4. Quality Assurance of Clinical Notes
+Review the following clinical note and:
+1. Flag any internal inconsistencies or ambiguities
+2. Highlight medication doses that require verification against guidelines (e.g., Felleskatalogen / BNF)
+3. Suggest important missing clinical information (e.g., ejection fraction, renal function/electrolytes, BNP)
+
+Note:
+"67yo pt w/ heart failure for follow-up. NYHA class III. Takes enalapril 20 mg once daily,
+metoprolol 50 mg twice daily, furosemide 40 mg once daily. BP 145/90 mmHg, pulse 88 bpm, weight 85 kg (up 2 kg since last visit).
+Bilateral ankle edema. Increase furosemide to 80 mg twice daily. Follow-up in 2 weeks."
+
+## 5. Patient-Friendly Translation
+Translate the following medical note into clear, empathetic plain language for a patient:
+
+"The patient presents with intermittent claudication and bilateral lower-extremity paresthesias.
+ABI 0.70 right, 0.75 left indicates moderate peripheral artery disease.
+Recommend conservative management with antiplatelet therapy and statins, plus supervised exercise therapy."
+
+Explain:
+- What the diagnosis means
+- Why the symptoms occur
+- What the treatment involves
+- What the patient can do themselves (including red-flag symptoms prompting urgent care)

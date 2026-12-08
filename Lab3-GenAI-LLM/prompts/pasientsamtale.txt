@@ -1,4 +1,5 @@
-# Pasientsamtale - Prompt Eksempler
+# Pasientsamtale - Prompt Eksempler (Optional Norwegian Clinical Examples)
+> **Language note:** Optional **Norwegian** clinical communication prompt examples. For the English translation, see [`patient_conversation.txt`](patient_conversation.txt). All patient cases are synthetic — never paste real patient data into unapproved LLMs.
 
 ## 1. Strukturert anamneseopptak
 Du er en erfaren lege som tar opp sykehistorie. Still relevante oppfølgingsspørsmål basert på:

@@ -1,8 +1,30 @@
 # Lab 3: Generative AI and Large Language Models (LLM)
 
-This lab provides a comprehensive introduction to generative AI and large language models (LLM) with a focus on biomedical applications. We cover everything from foundational concepts and the transformer architecture to ethical considerations, trustworthy AI, and emerging approaches like neurosymbolic AI.
+This lab provides a comprehensive, hands-on introduction to **generative AI, large language models (LLMs), explainability, ethics, trustworthy AI, and neurosymbolic reasoning** in biomedicine across **9 CPU-fast Jupyter notebooks**.
 
-> **Connection to Team Project:** This lab provides essential background for your Team Project on *Precision Medicine and Quantitative Imaging in Glioblastoma*. Notebook 08 ([Neurosymbolic AI](https://github.com/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/08-neurosymbolic-ai.ipynb)) includes a dedicated case study on brain tumor classification that directly relates to your project work. See also the prompt templates [grant_writing.txt](https://github.com/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/prompts/grant_writing.txt) and [project_pitch.txt](https://github.com/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/prompts/project_pitch.txt) for preparing your grant application and project presentation.
+Extending BMED365's unifying equation $y \approx f(\mathbf{X}; \theta)$ from discriminative classification $P(y \mid \mathbf{X}; \theta)$ (Labs 0 & 2) into **autoregressive generation**:
+
+$$P(x_t \mid x_{<t}; \theta) = \operatorname{softmax}\!\left(\frac{f(x_{<t}; \theta)}{T}\right)$$
+
+> **Connection to Team Project:** This lab prepares you directly for the afternoon coaching clinic (`13:15–16:00`) and your **Team Project on *Precision Medicine and Quantitative Imaging in Glioblastoma*** (oral presentations: Tue 26 Jan; report due: Thu 28 Jan). Notebook 08 ([Neurosymbolic AI](notebooks/08-neurosymbolic-ai.ipynb)) encodes WHO CNS5 (2021) glioma classification as an executable `NetworkX` knowledge graph. See also [grant_writing.txt](prompts/grant_writing.txt) and [project_pitch.txt](prompts/project_pitch.txt).
+
+> **AI Collaboration Policy (*Productive Friction*):** Use AI tools in ***Centaur*** or ***Cyborg*** mode (never unverified *Conjurer* delegation), and keep an **AI Provenance log** (tools, exact prompts, supplied context) for the Team Project, Individual Project, and Inspera Home Exam. For GDPR-safe institutional access at UiB, use **[chat.uib.no](https://chat.uib.no)**.
+
+---
+
+## Slides
+
+Lab 3 spans **55 of 154 course syllabus codes (35.7%)** across **five topic slide decks**, unified by a concise 12-frame walkthrough deck:
+
+| File / Link | Scope / Codes | Description |
+|:------------|:-------------:|:------------|
+| [Beamer/main.pdf](Beamer/main.pdf) | Walkthrough | **Lab 3 walkthrough** ([source](Beamer/main.tex)): 12-frame guide to `01–09`, Tue 19 Jan timetable, 2026/2027 EU AI Act Digital Omnibus, WHO CNS5 glioma, & Team Project launch |
+| [G-GenerativeAI/main.pdf](../Course-description-topics/Beamer/G-GenerativeAI/main.pdf) | `G01–G20` (20) | Generative AI, Transformers, prompting, RAG & APIs |
+| [X-XAI/main.pdf](../Course-description-topics/Beamer/X-XAI/main.pdf) | `X01–X08` (8) | Explainable AI (SHAP, LIME, Grad-CAM, attention) |
+| [A-Ethics/main.pdf](../Course-description-topics/Beamer/A-Ethics/main.pdf) | `A01–A09` (9) | AI ethics, bias, GDPR & regulation |
+| [T-Trustworthy/main.pdf](../Course-description-topics/Beamer/T-Trustworthy/main.pdf) | `T01–T07` (7) | Trustworthy AI, calibration, uncertainty & validation |
+| [S-Neurosymbolic/main.pdf](../Course-description-topics/Beamer/S-Neurosymbolic/main.pdf) | `S01–S11` (11) | Neurosymbolic AI, knowledge graphs & glioma case study |
+| [Google Slides (S08, 2027)](https://docs.google.com/presentation/d/e/2PACX-1vS5wcRaGUq8VJUOkKBBuOzSnglKO2lN1axv0_LsTMriSvLjRnX65VMh423AibTcLocxGxxS7Le2bdcG/pub?start=false&loop=false&delayms=3000) | Live lecture | Visual presentation slides |
 
 ---
 
@@ -126,17 +148,17 @@ These notebooks provide important context for responsible use of AI in healthcar
 
 | # | Notebook | Description | Time | 1-Click Colab |
 |---|----------|-------------|------|---------------|
-| 05 | [Explainable AI (XAI)](notebooks/05-xai-explainable-ai.ipynb) | SHAP, LIME, and clinical interpretability | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/05-xai-explainable-ai.ipynb) |
-| 06 | [AI Ethics in Medicine](notebooks/06-ai-ethics-medicine.ipynb) | Bias, privacy, and regulation | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/06-ai-ethics-medicine.ipynb) |
+| 05 | [Explainable AI (XAI)](notebooks/05-xai-explainable-ai.ipynb) | Real `TreeExplainer` SHAP, LIME, attention & clinical interpretability | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/05-xai-explainable-ai.ipynb) |
+| 06 | [AI Ethics in Medicine](notebooks/06-ai-ethics-medicine.ipynb) | Bias, fairness metrics, GDPR & EU AI Act (`2024/1689` + `2026/1744` Omnibus) | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/06-ai-ethics-medicine.ipynb) |
 
-### In-Depth (Optional) - Approx. 2-3 hours
+### In-Depth (Optional) - Approx. 3 hours
 For those who want to go deeper into special topics:
 
 | # | Notebook | Description | Time | 1-Click Colab |
 |---|----------|-------------|------|---------------|
-| 07 | [Trustworthy AI](notebooks/07-trustworthy-ai.ipynb) | Reliability, robustness, human-in-the-loop | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/07-trustworthy-ai.ipynb) |
-| 08 | [Neurosymbolic AI](notebooks/08-neurosymbolic-ai.ipynb) | Hybrid AI, knowledge graphs, **glioma case study** | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/08-neurosymbolic-ai.ipynb) |
-| 09 | [ChatGPT/Claude API](notebooks/09-chatgpt-claude-api.ipynb) | Programmatic use of LLM APIs | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/09-chatgpt-claude-api.ipynb) |
+| 07 | [Trustworthy AI](notebooks/07-trustworthy-ai.ipynb) | EU HLEG, ECE/Brier calibration, KS drift test, TRIPOD+AI & HITL | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/07-trustworthy-ai.ipynb) |
+| 08 | [Neurosymbolic AI](notebooks/08-neurosymbolic-ai.ipynb) | Hybrid AI, `NetworkX` knowledge graph, **WHO CNS5 glioma case study** & Agentic AI | ~60–90 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/08-neurosymbolic-ai.ipynb) |
+| 09 | [ChatGPT/Claude API](notebooks/09-chatgpt-claude-api.ipynb) | Safe LLM APIs, Colab Secrets, retries with jitter, Ollama & offline simulation | ~60 min | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab3-GenAI-LLM/notebooks/09-chatgpt-claude-api.ipynb) |
 
 ### Technical Supplement
 | # | Notebook | Description | 1-Click Colab |
@@ -153,8 +175,8 @@ Choose a path based on your background and goals:
 
 | Your Background | Recommended Path | Focus | Time |
 |----------------|------------------|-------|------|
-| **Medical student** (limited coding) | 01 → 04 → 06 → 08 | Concepts, prompting, ethics, glioma | ~4h |
-| **BMED student** (technical) | 01 → 02 → 03 → 05 → 08 → 09 | Full technical depth + APIs | ~6h |
+| **Biomedicine / clinical** (limited coding) | 01 → 04 → 06 → 08 | Concepts, prompting, ethics, glioma | ~4h |
+| **Biomedicine / computational** (technical) | 01 → 02 → 03 → 05 → 08 → 09 | Full technical depth + APIs | ~6h |
 | **Quick overview** | 01 → 04 → 06 | Essential concepts only | ~2.5h |
 | **Team Project focus** | 04 → 05 → 08 | Prompting, XAI, glioma case | ~3h |
 | **Ethics & regulation focus** | 01 → 06 → 07 | Responsible AI deployment | ~3h |
@@ -215,7 +237,7 @@ Use this checklist to track your progress through the lab:
 ### Reflection & Application
 - [ ] Completed 300-500 word reflection essay
 - [ ] Connected concepts to Team Project
-- [ ] Explored Medical AI Assistant GPT
+- [ ] Logged any AI prompts used (*Centaur/Cyborg* AI Provenance)
 
 ---
 
@@ -277,20 +299,34 @@ All notebooks in this lab follow best practices for scientific reproducibility:
 
 ## Prerequisites
 
-- Completed Lab 0 (Python basics)
-- Familiarity with basic machine learning concepts (Lab 1-2)
-- Google account for Colab (recommended)
-- For notebook 09: API keys from OpenAI and/or Anthropic (optional)
+- Completed [Lab 0](../Lab0-ML/README.md) (ML basics) and [Quick Start](../Lab-QuickStart/README.md) (AI-assisted Python)
+- Familiarity with graphs/PSNs ([Lab 1](../Lab1-NetworkSci-PSN/README.md)) and deep learning ([Lab 2](../Lab2-DL/README.md))
+- Google account for **Google Colab** (all 9 notebooks run fast on free CPU), or local `uv sync` (`bmed365-2027` kernel in **Google Antigravity**, JupyterLab, VS Code, or Cursor)
+- UiB login for **[chat.uib.no](https://chat.uib.no)** (free, GDPR-safe institutional AI chat)
+- For notebook `09`: runs **100% offline in simulation mode** (`RUN_LIVE_API = False`); OpenAI/Anthropic API keys are strictly optional
+
+---
+
+## How Lab 3 Connects to the Rest of BMED365
+
+- **← [Lab 0 (ML)](../Lab0-ML/README.md) & [Quick Start](../Lab-QuickStart/README.md):** Extends supervised row-wise prediction $y \approx f(\mathbf{X}; \theta)$ and operationalizes *Productive Friction* (*Centaur/Cyborg vs. Conjurer*).
+- **← [Lab 1 (Network Science & PSN)](../Lab1-NetworkSci-PSN/README.md):** Cosine similarity generalizes to Transformer self-attention (`02`); `NetworkX` graphs return as the WHO CNS5 knowledge graph (`08`).
+- **← [Lab 2 (Deep Learning)](../Lab2-DL/README.md):** Builds on `C4a` (`SimpleViT`) and `F1–F2` (`TabPFN`, TCGA glioma *IDH1*); `05` connects to `C3`/`E3` Grad-CAM (`X06`); `06` connects to `E1–E3` emotion recognition (`Art. 5(1)(f)`).
+- **→ [Block 1 Team Project (Glioblastoma)](../Team-project/README.md):** `08` (WHO CNS5 ontology), `grant_writing.txt`, `project_pitch.txt`, and the mandatory **AI Provenance Declaration**.
+- **→ [Lab 4 (Computational Imaging)](../Lab4-Comp-Imag/README.md):** Connects 1D language Transformers to promptable vision foundation models, 3D BraTS `fastMONAI` segmentation, and agentic workflows in the Kiwi 7T Challenge.
+- **→ [Lab 5 (Computational Modeling)](../Lab5-Comp-Mod/README.md):** Run local privacy-preserving LLMs in [`00-test-llm.ipynb`](../Lab5-Comp-Mod/00-test-llm.ipynb) and [`MLX-Bio-Qwen`](../Lab5-Comp-Mod/MLX-Bio-Qwen/README.md).
+- **→ [Home Exam](../Exam/README.md):** Covers Generative AI, LLMs, AI ethics/regulation, trustworthy AI, and the mandatory Inspera **Aid & AI Disclosure** item.
 
 ---
 
 ## Folder Structure
 
-```
+```text
 Lab3-GenAI-LLM/
 ├── README.md                 # This file
-├── QUICK_REFERENCE.md        # One-page summary (print this!)
-├── notebooks/                # All notebooks (01-09)
+├── QUICK_REFERENCE.md        # One-page printable summary
+├── Beamer/                   # 12-frame Lab 3 walkthrough deck (main.tex / main.pdf)
+├── notebooks/                # All 9 notebooks (01–09, CPU-fast)
 │   ├── 01-introduction-genai.ipynb
 │   ├── 02-transformer-architecture.ipynb
 │   ├── 03-llm-fundamentals.ipynb
@@ -298,20 +334,23 @@ Lab3-GenAI-LLM/
 │   ├── 05-xai-explainable-ai.ipynb
 │   ├── 06-ai-ethics-medicine.ipynb
 │   ├── 07-trustworthy-ai.ipynb
-│   ├── 08-neurosymbolic-ai.ipynb      # Glioma case study
+│   ├── 08-neurosymbolic-ai.ipynb      # WHO CNS5 glioma case study
 │   └── 09-chatgpt-claude-api.ipynb
-├── prompts/                  # Example prompts for healthcare tasks
-│   ├── kliniske_notater.txt          # Clinical notes (Norwegian)
-│   ├── pasientsamtale.txt            # Patient conversation (Norwegian)
-│   ├── journalsammendrag.txt         # Journal summary (Norwegian)
-│   ├── differential_diagnosis.txt    # DDx templates
-│   ├── patient_education.txt         # Patient-friendly explanations
-│   ├── literature_synthesis.txt      # Research & Team Project
-│   ├── ethics_case_analysis.txt      # Ethics discussion cases
-│   ├── radiology_report.txt          # Imaging report templates
-│   ├── grant_writing.txt             # Grant application templates ⭐
-│   └── project_pitch.txt             # Pitch & panel Q&A prep ⭐
-└── assets/                  # Figures and references
+├── prompts/                  # Clinical & research prompt templates (synthetic cases only!)
+│   ├── clinical_notes.txt             # English translation of kliniske_notater.txt
+│   ├── patient_conversation.txt       # English translation of pasientsamtale.txt
+│   ├── journal_summary.txt            # English translation of journalsammendrag.txt
+│   ├── differential_diagnosis.txt     # DDx templates
+│   ├── patient_education.txt          # Patient-friendly explanations (incl. NO section)
+│   ├── literature_synthesis.txt       # Research & Team Project
+│   ├── ethics_case_analysis.txt       # Ethics discussion cases
+│   ├── radiology_report.txt           # Imaging report templates
+│   ├── grant_writing.txt              # Grant application templates ⭐
+│   ├── project_pitch.txt              # Pitch & panel Q&A prep ⭐
+│   ├── kliniske_notater.txt           # [Optional – Norwegian] Clinical notes
+│   ├── pasientsamtale.txt             # [Optional – Norwegian] Patient communication
+│   └── journalsammendrag.txt          # [Optional – Norwegian] Record summaries
+└── assets/                   # Figures (bicycle.svg, glioma_analysis_comparison.png)
 ```
 
 ---
@@ -319,22 +358,20 @@ Lab3-GenAI-LLM/
 ## Resources and Tools
 
 ### AI Assistants
-- [Gemini Notebook (NotebookLM)](https://notebook.google.com/) - Google's AI for document analysis
-- [Claude](https://claude.ai/) - Anthropic's AI assistant
-- [ChatGPT](https://chat.openai.com/) - OpenAI's AI assistant
-    - [Prompting Guide](https://cookbook.openai.com/examples/gpt-5/gpt-5-2_prompting_guide) - GPT-5.2 Prompting Guide
+- **[UiB Chat (`chat.uib.no`)](https://chat.uib.no/)** – UiB's free, GDPR-compliant institutional AI assistant *(recommended for course work)*
+- **[Google Gemini](https://gemini.google.com/)** & **[NotebookLM](https://notebooklm.google.com/)** – Google's AI assistant & document analysis notebook
+- **[Claude](https://claude.ai/)** – Anthropic's AI assistant ([Prompt Engineering Docs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview))
+- **[ChatGPT](https://chatgpt.com/)** – OpenAI's AI assistant ([GPT-5.2 Prompting Guide](https://cookbook.openai.com/examples/gpt-5/gpt-5-2_prompting_guide))
 
 ### Development Tools
-- [Google Colab](https://colab.research.google.com/) - Run notebooks in the browser
-- [Cursor AI](https://cursor.sh/) - AI-powered code editor
-   - [Tips & Tricks](https://github.com/murataslan1/cursor-ai-tips) - "The ultimate guide to mastering Cursor AI IDE"
-   - [browser-visual-editor](https://cursor.com/blog/browser-visual-editor) - A visual editor for Cursor [Browser](https://cursor.com/docs/agent/browser)
+- **[Google Colab](https://colab.research.google.com/)** – 1-click browser notebooks (free tier CPU is sufficient for Lab 3)
+- **Google Antigravity**, **VS Code**, **JupyterLab**, or **[Cursor](https://cursor.com/)** – local execution with `uv sync` (`bmed365-2027` kernel; never `pip install` into `.venv`)
 
 ### Further Reading
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) - Original transformer paper (2017)
+- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) – Vaswani et al. (2017)
 - [OpenAI Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
-- [EU AI Act](https://artificialintelligenceact.eu/) - European AI regulation
-- [WHO Guidance on Large Language Models](https://www.who.int/publications/i/item/9789240084759) - Ethics and governance
+- [EU AI Act Explorer](https://artificialintelligenceact.eu/) – Reg. (EU) 2024/1689 + Digital Omnibus Reg. (EU) 2026/1744
+- [WHO Guidance on Large Multi-Modal Models (2024)](https://www.who.int/publications/i/item/9789240084759) – Ethics and governance
 
 ---
 
@@ -367,7 +404,7 @@ After reviewing the material, write a short reflection (300-500 words) addressin
 
 ### Overview
 
-This 4-hour lecture provides a comprehensive introduction to Generative AI and Large Language Models with focus on biomedical applications. The schedule balances theory (50%) with hands-on practice (50%), incorporating high-quality videos, live demos, and short breaks to maintain engagement.
+This 3h 45min session provides a comprehensive introduction to Generative AI and Large Language Models with focus on biomedical applications, followed by the afternoon **Team Project coaching clinic (13:15–16:00)**. The morning combines theory/videos (~55%) with hands-on demos and exercises (~31%), plus a 15-min break and ethics/glioma closing.
 
 > **Looking Ahead:** This lecture prepares you for the **Team Project on Glioblastoma** (presentation: Jan 26, report due: Jan 28). Pay special attention to how AI concepts apply to medical imaging and precision medicine. Notebook 08 includes a dedicated glioma case study.
 
@@ -385,9 +422,8 @@ This 4-hour lecture provides a comprehensive introduction to Generative AI and L
   - Medical applications overview
 - **Format:** Lecture with interactive discussion
 
-**08:45-09:00** (15 min) | **Video: 3Blue1Brown - "But what is a GPT?"**
-- Introduction to core concepts visually by 3Blue1Brown [[Large Language Models explained briefly](https://youtu.be/LPZh9BOjkQs)]
-- **Link:** https://www.3blue1brown.com/lessons/gpt
+**08:45-09:00** (15 min) | **Video: 3Blue1Brown – "Large Language Models explained briefly" + discussion**
+- Short 8-min clip ([YouTube](https://youtu.be/LPZh9BOjkQs)) + 7-min Q&A *(for the full ~27-min deep dive at home, see [3Blue1Brown – But what is a GPT?](https://www.3blue1brown.com/lessons/gpt))*
 - Sets foundation for transformer architecture
 
 **09:00-09:30** (30 min) | **Hands-on Demo: First Interaction with LLMs**
@@ -400,8 +436,8 @@ This 4-hour lecture provides a comprehensive introduction to Generative AI and L
 
 #### Block 2: Transformer Architecture (09:30-10:15) - 45 min
 
-**09:30-10:00** (30 min) | **Video + Lecture: Understanding Transformers**
-- Show 3Blue1Brown - "Attention in Transformers, visually explained" (15 min)
+**09:30-10:00** (30 min) | **Video Excerpt + Lecture: Understanding Transformers**
+- Show 15-min excerpt of 3Blue1Brown – *"Attention in Transformers, visually explained"* *(full video ~26 min at home)*
   - **Link:** https://www.3blue1brown.com/lessons/attention
 - Brief lecture expanding on key concepts (15 min):
   - Self-attention mechanism (Query, Key, Value)
@@ -442,10 +478,10 @@ This 4-hour lecture provides a comprehensive introduction to Generative AI and L
   - Safety considerations in medical prompts
 
 **11:25-11:45** (20 min) | **Hands-on: Medical Prompt Engineering**
-- Work with real clinical scenarios from `prompts/` folder:
-  - Clinical notes summarization (`kliniske_notater.txt`)
-  - Patient conversation analysis (`pasientsamtale.txt`)
-  - Journal abstract summary (`journalsammendrag.txt`)
+- Work with synthetic clinical scenarios from `prompts/` (English + optional Norwegian originals):
+  - Clinical notes (`clinical_notes.txt` · *NO:* `kliniske_notater.txt`)
+  - Patient communication (`patient_conversation.txt` · *NO:* `pasientsamtale.txt`)
+  - Record summaries (`journal_summary.txt` · *NO:* `journalsammendrag.txt`)
 - Students practice zero-shot, few-shot, and CoT techniques
 - **Format:** Small groups (2-3 students), share results
 
@@ -485,7 +521,7 @@ This 4-hour lecture provides a comprehensive introduction to Generative AI and L
 ### Materials Checklist
 
 **For Instructor:**
-- [ ] Slides covering all core topics (can extract from notebooks)
+- [ ] Walkthrough deck ([Beamer/main.pdf](Beamer/main.pdf)), topic decks (`G`, `X`, `A`, `T`, `S`), and Google Slides (`S08`) ready
 - [ ] Links to 3Blue1Brown videos ready
 - [ ] Access to ChatGPT/Claude for live demos
 - [ ] Tokenizer demo ready (https://platform.openai.com/tokenizer)
@@ -501,26 +537,26 @@ This 4-hour lecture provides a comprehensive introduction to Generative AI and L
 
 ### Videos to Include
 
-1. **3Blue1Brown - "But what is a GPT?"** (~15 min)
-   - https://www.3blue1brown.com/lessons/gpt
-   - Covers: LLM basics, next-word prediction, training process, RLHF
-   
-2. **3Blue1Brown - "Attention in Transformers, visually explained"** (~15 min)
+1. **3Blue1Brown – "Large Language Models explained briefly"** (~8 min; full *"But what is a GPT?"* ~27 min)
+   - https://youtu.be/LPZh9BOjkQs · https://www.3blue1brown.com/lessons/gpt
+   - Covers: LLM basics, next-token prediction, training process, RLHF
+
+2. **3Blue1Brown – "Attention in Transformers, visually explained"** (15-min excerpt in class; full video ~26 min)
    - https://www.3blue1brown.com/lessons/attention
    - Covers: Query/Key/Value, self-attention, multi-head attention
 
-**Total video time:** ~30 minutes (13% of lecture time)
+**In-class video time:** ~23–30 minutes (incl. brief discussion)
 
 ---
 
 ### Time Distribution
 
-**Breakdown:**
-- **Theory/Lecture:** ~100 min (44%)
-- **Videos:** ~30 min (13%)
-- **Hands-on/Demos:** ~65 min (29%)
-- **Breaks:** ~15 min (7%)
-- **Ethics & Closing:** ~15 min (7%)
+**Breakdown (225 min = 3h 45min):**
+- **Theory / Lecture (`30 + 15 + 25 + 25 min`):** 95 min (42%)
+- **Videos (+ short clip discussion, `15 + 15 min`):** 30 min (13%)
+- **Hands-on / Live Demos (`30 + 20 + 20 min`):** 70 min (31%)
+- **Break:** 15 min (7%)
+- **Ethics, Glioma Preview & Closing:** 15 min (7%)
 
 ---
 
@@ -554,7 +590,7 @@ Students should complete independently:
 - [ ] **Especially 08** for Team Project preparation (glioma case study)
 - [ ] Notebook 09 (API usage) - for those interested in programming
 - [ ] Reflection exercise (300-500 words)
-- [ ] Explore Medical AI Assistant GPT (link in Resources section above)
+- [ ] Review [QUICK_REFERENCE.md](QUICK_REFERENCE.md) & try [chat.uib.no](https://chat.uib.no) in *Centaur/Cyborg* mode
 
 ---
 
@@ -583,7 +619,7 @@ Notebook 08 includes a dedicated section: **"Case Study: Neurosymbolic AI for Br
 
 ---
 
-*Last updated: January 2026*
+*Last updated: 2026-12-08 (BMED365-2027 edition)*
 
 ---
 
@@ -592,6 +628,7 @@ Notebook 08 includes a dedicated section: **"Case Study: Neurosymbolic AI for Br
 
 | Date | Changes |
 |------|---------|
+| December 2026 (2027 ed.) | Added 12-frame `Beamer/main.{tex,pdf}` walkthrough & top-level Slides table (linking all 5 topic decks + `S08`); added English translations of the 3 optional Norwegian clinical prompt files; added `chat.uib.no`, Antigravity IDE, *Centaur/Cyborg* AI provenance, unifying equation & cross-lab bridges; updated EU AI Act (incl. Digital Omnibus `Reg. 2026/1744`), WHO CNS5 glioma (`CDKN2A/B`, `TERT`), API models/pricing & real CPU-fast code demos across `03, 05, 06, 07, 08` |
 | January 2026 | Major enhancement: Added detailed learning objectives from all notebooks; Self-check questions summary; Glossary preview; Reproducibility section; Team Project connection emphasized; Lecture schedule updated with glioma focus; Notebook 08 spotlighted for Team Project relevance |
 | January 2026 | Initial version with basic structure |
 

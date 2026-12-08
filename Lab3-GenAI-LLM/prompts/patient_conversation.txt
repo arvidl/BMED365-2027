@@ -1,0 +1,83 @@
+# Patient Communication – Prompt Examples (English Translation)
+> **Note:** English translation of the optional Norwegian template [`pasientsamtale.txt`](pasientsamtale.txt). All scenarios are **synthetic** — never enter real patient information into unapproved AI services. AI drafts must always be reviewed and adapted by a qualified professional.
+
+## 1. Structured History Taking
+You are an experienced clinician taking a medical history. Suggest relevant follow-up questions based on:
+
+Patient statement: "I have abdominal pain and feel nauseous."
+
+Generate 5–7 relevant follow-up questions organized by:
+- Symptom characteristics (SOCRATES: Site, Onset, Character, Radiation, Associated symptoms, Timing, Exacerbating/relieving factors, Severity)
+- Associated symptoms
+- Aggravating / relieving factors
+- Prior similar episodes
+- Red-flag symptoms to rule out
+
+## 2. Empathy and Communication
+Patient statement: "I am so tired of being sick all the time. None of the medications help."
+
+Provide three alternative responses illustrating:
+a) Empathy and emotional validation
+b) Open-ended questions for exploration
+c) A collaborative, concrete next step
+
+## 3. Explaining a Diagnosis
+Explain the following diagnosis to a patient with no medical background:
+
+Diagnosis: Atrial fibrillation
+Patient profile: 68-year-old female, worried about her heart
+
+Include:
+- What happens in the heart (use an accessible analogy)
+- Common reasons it occurs
+- Key risks if left untreated (e.g., stroke risk)
+- Main treatment options (rate/rhythm control, anticoagulation – general concepts, no dosing)
+- What the patient can expect day to day
+
+Tone: Reassuring, clear, and honest.
+
+## 4. Motivational Interviewing
+Scenario: The patient has Type 2 diabetes and a BMI of 32 kg/m², and has tried to lose weight many times before.
+
+Draft a respectful, non-judgmental sample dialogue that:
+- Explores the patient's motivation (1–10 scale)
+- Identifies practical barriers
+- Collaborates on small, realistic steps
+- Supports self-efficacy and autonomy
+
+## 5. Difficult Conversations (Delivering Serious News)
+Prepare a communication outline (cf. the SPIKES protocol) for the following scenario:
+
+Scenario: MRI demonstrates multiple metastases; estimated prognosis is 3–6 months.
+
+Structure the conversation:
+1. Setting up & warning shot ("I have the results from your scans, and I am afraid the news is more serious than we hoped...")
+2. Assess the patient's preference for detail
+3. Deliver the key information clearly and without jargon
+4. Pause for silence and space for emotional reaction
+5. Empathy, validation, and support
+6. Discuss immediate next steps and support once the patient is ready
+
+## 6. Communicating with Children and Adolescents
+Adapt the following explanation for a 10-year-old child:
+
+"You have asthma, which means your airways become narrower when they get irritated."
+
+Include:
+- Simple, age-appropriate language
+- A concrete analogy (e.g., breathing through a narrow straw)
+- An idea for a quick drawing or visual aid
+- Honest reassurance that asthma can be managed well
+- A way to involve the child in taking care of their breathing
+
+## 7. Cross-Cultural Communication & Working with Interpreters
+Scenario: The patient has limited proficiency in the local language. A family member offers to interpret.
+
+> **Clinical & legal note:** Best practice (and Norway's *Tolkeloven* / Interpreting Act) **strongly discourages using family members** (and prohibits using children) as medical interpreters due to confidentiality, accuracy, and emotional burden. Always arrange a qualified professional interpreter whenever feasible.
+
+Explain how to ensure safe, respectful communication regarding:
+- When and how to bring in a qualified interpreter (in-person, phone, or video)
+- Medication instructions (teach-back method)
+- Follow-up appointments
+- Red-flag alarm symptoms
+- Cultural considerations and non-verbal communication

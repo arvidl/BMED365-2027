@@ -1,8 +1,6 @@
-# Quick Reference Guide: Generative AI for Healthcare
+# Quick Reference Guide: Generative AI & LLMs in Biomedicine
 
-**BMED365 - Lab 3**
-
-A one-page summary of key concepts, techniques, and safety principles.
+**BMED365-2027 – Lab 3** · One-page printable summary of core concepts, prompting techniques, safety, regulation, and AI provenance.
 
 ---
 
@@ -10,196 +8,109 @@ A one-page summary of key concepts, techniques, and safety principles.
 
 | Term | Definition | Example |
 |------|------------|---------|
-| **LLM** | Large Language Model - AI trained on text | GPT-4, Claude, Gemini |
-| **Token** | Basic unit of text (~0.75 words) | "healthcare" = 1-2 tokens |
-| **Prompt** | Your instruction to the AI | "Summarize this note" |
-| **Context Window** | Max text AI can process | GPT-4: ~128K tokens |
-| **Temperature** | Creativity control (0=focused, 1=creative) | Use 0 for medical facts |
-| **Hallucination** | AI-generated false information | Made-up drug dosages |
-| **RAG** | Retrieval-Augmented Generation | AI + database lookup |
+| **LLM** | Large Language Model modeling $P(x_t \mid x_{<t}; \theta)$ | GPT-5, Claude, Gemini, Qwen |
+| **Token** | Subword unit of text (~0.75 English words; fewer for Norwegian/jargon) | `"hypertension"` = 3 tok (`cl100k`) vs `" hypertension"` = 1 tok |
+| **Prompt / Context** | Instructions + structured background $\mathbf{X}$ given to the model | System role + clinical vignette + schema |
+| **Context Window** | Max tokens (system + input + output + reasoning) per call | Modern cloud: 128K–2M; local: 32K–128K |
+| **Temperature ($T$)** | Scales logits before softmax: $\text{softmax}(z/T)$ ($0 \approx$ greedy) | Low (`0.0–0.2`) for facts; fixed on some reasoning models |
+| **Hallucination** | Plausible, fluent, factually wrong output (or fabricated citation) | Invented DOI, wrong pediatric drug dose |
+| **RAG** | Retrieval-Augmented Generation (retrieve verified chunks + generate) | LLM grounded in PubMed / WHO guidelines |
+| **Knowledge Graph** | Structured `(entity, relation, entity)` ontology | WHO CNS5 (2021) glioma classification |
 
 ---
 
-## Prompt Engineering Cheat Sheet
+## Prompt & Context Engineering Cheat Sheet
 
-### Basic Principles
+### Core Principles
+| Principle | Weak | Strong |
+|-----------|------|--------|
+| **Be specific** | "Tell me about glioma" | "Compare WHO CNS5 criteria for *IDH*-mutant astrocytoma grade 4 vs. *IDH*-wildtype glioblastoma" |
+| **Define role & audience** | — | "You are a neuro-oncology mentor explaining to a biomedicine MSc student..." |
+| **Specify output format** | — | "Return a 4-column Markdown table with citations; mark unknowns as `NOT PROVIDED`" |
+| **Provide clean context** | — | Supply exact excerpt/data instead of relying on parametric memory |
 
-| Principle | Bad Example | Good Example |
-|-----------|-------------|--------------|
-| **Be specific** | "Tell me about diabetes" | "List 5 first-line medications for Type 2 diabetes with typical starting doses" |
-| **Set a role** | - | "You are a clinical pharmacist helping a medical student understand..." |
-| **Specify format** | - | "Format your response as a numbered list" |
-| **Provide context** | - | "The patient is a 65-year-old with renal impairment" |
+### Techniques
+```text
+ZERO-SHOT:        "Explain how MGMT promoter methylation affects temozolomide response."
 
-### Prompting Techniques
+FEW-SHOT:         "Label the WHO CNS5 biomarker role (Diagnostic vs. Predictive):
+                   - 1p/19q whole-arm codeletion + IDH-mut → Diagnostic (oligodendroglioma)
+                   - CDKN2A/B homozygous deletion (IDH-mut) → Diagnostic (grade 4 astrocytoma)
+                   - MGMT promoter methylation → ?"
 
-```
-ZERO-SHOT:        "What is the mechanism of action of metformin?"
-
-FEW-SHOT:         "Classify these findings:
-                   Example 1: Fever, cough, infiltrate → Pneumonia
-                   Example 2: Chest pain, ST elevation → STEMI
-                   Now classify: Headache, stiff neck, photophobia → ?"
-
-CHAIN-OF-THOUGHT: "Let's think step by step:
-                   1. What are the key symptoms?
-                   2. What organ systems are involved?
-                   3. What diagnoses fit this pattern?"
+CHAIN-OF-THOUGHT: "Think step by step before concluding: (1) IDH status, (2) 1p/19q, (3) grading..."
+                  (Note: reasoning models reason internally via reasoning_effort; CoT can still be unfaithful!)
 ```
 
-### Temperature Guide
+---
 
-| Task | Temperature | Rationale |
-|------|-------------|-----------|
-| Drug information | 0.0 | Need accuracy |
-| Clinical documentation | 0.2-0.3 | Mostly factual |
-| Patient education | 0.3-0.5 | Some flexibility |
-| Brainstorming | 0.7-0.9 | Need creativity |
+## BMED365 AI Collaboration Modes (*Productive Friction*)
+
+| Mode | Description | Allowed in BMED365? |
+|------|-------------|:-------------------:|
+| **Centaur** | Clean human–AI division of labor; you control framing & verify every step | **Yes** (with provenance) |
+| **Cyborg** | Tight iterative co-reasoning & critique where you remain intellectual author | **Yes** (with provenance) |
+| **Conjurer** | End-to-end unverified delegation ("write my report / answer my exam") | **No** |
+
+> **Mandatory Disclosure:** Log AI tools, exact prompts, and supplied context in the **Team Project report**, **Individual Project poster footer**, and the final **Inspera Home Exam** *Aid & AI Disclosure* item (or state explicitly that no AI was used).
 
 ---
 
-## Safety Checklist
+## Safety & Privacy Checklist
 
-### Before Using AI with Patient Information
-
-- [ ] Is there a data processing agreement (DPA)?
-- [ ] Is the data anonymized or synthetic?
-- [ ] Is this tool approved by your institution?
-- [ ] Would I be comfortable if the patient knew?
-
-### Before Acting on AI Output
-
-- [ ] Have I verified factual claims?
-- [ ] Is this within my competence to assess?
-- [ ] Have I considered alternatives?
-- [ ] Would I make this decision without AI?
-
-### Red Flags - Stop and Verify
-
-- Drug dosages (especially pediatric)
-- Specific diagnostic criteria
-- Treatment protocols
-- Citation references
-- Statistics and percentages
+- **NEVER** enter real/identifiable patient data into consumer cloud LLMs without an approved **Data Processing Agreement (DPA)**. *Remember: pseudonymized data is **still personal data** under GDPR Art. 4(5)!*
+- For GDPR-compliant institutional access at UiB, use **[chat.uib.no](https://chat.uib.no)** — or run **local open-weights models** (e.g. Ollama / MLX Qwen in Lab 5's `00-test-llm.ipynb`).
+- **Always stop and verify:** drug dosages (especially pediatric — e.g. paracetamol max 60–75 mg/kg/day), diagnostic criteria, DOIs/citations (check PubMed / CrossRef), statistical numbers, and lab units (Norway uses IFCC **mmol/mol** for HbA1c).
 
 ---
 
-## Common Hallucination Types
+## EU AI Act Quick Reference (`Reg. 2024/1689` + Digital Omnibus `Reg. 2026/1744`)
 
-| Type | Example | How to Detect |
-|------|---------|---------------|
-| **Fabricated citations** | Non-existent journal articles | Search Google Scholar |
-| **Wrong dosages** | "Paracetamol 100mg/kg/day" | Check BNF/Felleskatalogen |
-| **Confident errors** | Stating rare condition as common | Cross-reference |
-| **Plausible nonsense** | Made-up medical terms | Verify terminology |
+| Milestone | Status (Jan 2027) | Scope |
+|-----------|:-----------------:|-------|
+| **2 Feb 2025** | In force | Prohibited AI practices (**Art. 5**, incl. Art. 5(1)(f) emotion-recognition ban in workplace/education, *medical/safety exception*) + **AI literacy (Art. 4)** |
+| **2 Aug 2025** | In force | General-Purpose AI (**GPAI**, Chapter V) provider rules |
+| **2 Aug 2026** | In force | Transparency obligations (**Art. 50**) |
+| **2 Dec 2027** | Upcoming *(rev. by 2026/1744)* | **Annex III** standalone high-risk AI (originally 2 Aug 2026) |
+| **2 Aug 2028** | Upcoming *(rev. by 2026/1744)* | **Art. 6(1) & Annex I** high-risk regulated products — incl. **MDR/IVDR Class IIa/IIb/III medical devices** (originally 2 Aug 2027) |
 
----
-
-## AI Ethics Quick Reference
-
-### Four Principles Applied to AI
-
-| Principle | Key Question | AI Consideration |
-|-----------|--------------|------------------|
-| **Autonomy** | Does the patient know AI is used? | Consent and transparency |
-| **Beneficence** | Does AI improve care? | Evidence of benefit |
-| **Non-maleficence** | Could AI cause harm? | Error modes, safety |
-| **Justice** | Is AI fair for all groups? | Bias testing |
-
-### EU AI Act - Medical AI is "High Risk"
-
-Requirements:
-- Human oversight mandatory
-- Quality and risk management
-- Transparency to users
-- Documentation and logging
-- Accuracy, robustness, cybersecurity
+*GDPR health data:* Public hospitals use **Art. 6(1)(e)/(c)** + **Art. 9(2)(h)** (never Art. 6(1)(f) *legitimate interest* for core care!); research uses **Art. 9(2)(j)** / consent + REK safeguards.
 
 ---
 
 ## XAI Methods at a Glance
 
-| Method | What it Does | Best For |
-|--------|--------------|----------|
-| **SHAP** | Shows feature contributions | Tabular data, global understanding |
-| **LIME** | Local explanations via simple models | Individual predictions |
-| **Attention** | Shows what model "looks at" | Text, understanding focus |
-| **GradCAM** | Visual heatmaps for images | Medical imaging |
+| Method | Scope | Typical Use | Key Caveat |
+|--------|-------|-------------|------------|
+| **SHAP** | Global & local | Tabular ML / TabPFN (`05`, Lab 2 `F2`) | Check class index (`0=Malignant` in `sklearn`!) & 3D slice |
+| **LIME** | Local surrogate | Individual text/tabular predictions (`05`) | Unstable across random perturbations / kernel widths |
+| **Grad-CAM** | Local spatial | CNN medical images (Lab 2 `C3`, `E3`) | Shows *where*, not *why*; watch shortcut artifacts |
+| **Attention** | Token weights | Transformers (`02`, `05`) | Not automatically causal explanation (Jain & Wallace 2019; Wiegreffe & Pinter 2019) |
 
 ---
 
-## Quick Model Comparison
+## Model Ecosystem Snapshot (2026–2027)
 
-| Model | Strengths | Considerations |
-|-------|-----------|----------------|
-| **GPT-4/4o** | Multimodal, versatile | OpenAI, cloud-based |
-| **Claude 3.5** | Long context, safety-focused | Anthropic, cloud-based |
-| **Gemini** | Google integration | Google, cloud-based |
-| **Llama 3** | Open source, local possible | Meta, can run locally |
-| **Specialized Medical LLMs** | Domain-trained | May need validation |
-
----
-
-## For the Team Project
-
-### Key Concepts for Glioblastoma Project
-
-| Topic | Notebook | Key Takeaway |
-|-------|----------|--------------|
-| Prompt engineering | 04 | Structure prompts for literature review |
-| XAI | 05 | Explain segmentation decisions |
-| AI Ethics | 06 | Consider bias in imaging datasets |
-| Trustworthy AI | 07 | Validation strategies for medical AI |
-| Neurosymbolic AI | 08 | WHO classification as knowledge graph |
-
-### Useful Prompts for Research
-
-```
-"Summarize the BraTS challenge and key winning methods"
-"What are the WHO 2021 criteria for glioblastoma diagnosis?"
-"Compare U-Net and Transformer approaches for tumor segmentation"
-"What ethical considerations apply to AI in neuro-oncology?"
-```
-
----
-
-## Emergency Reference
-
-### When AI Gives Medical Advice
-
-**NEVER** rely solely on AI for:
-- Emergency decisions
-- Drug prescribing
-- Diagnostic conclusions
-- Treatment plans
-
-**ALWAYS**:
-1. Verify against trusted sources
-2. Consult with qualified professionals
-3. Consider individual patient factors
-4. Document your reasoning
-
-### Trusted Verification Sources
-
-| Resource | Use For |
-|----------|---------|
-| UpToDate | Clinical guidelines |
-| BNF/Felleskatalogen | Drug information |
-| PubMed | Research evidence |
-| WHO Guidelines | Global standards |
-| Specialist societies | Specialty guidelines |
+| Family | Typical Context | Access / Deployment |
+|--------|-----------------|---------------------|
+| **OpenAI GPT-5 series** (`gpt-5.2` / `gpt-5.4`+) | 400K–1M | Commercial cloud API *(note: `gpt-3.5-turbo` & `gpt-4-turbo` shut down Oct 2026!)* |
+| **Anthropic Claude 4.5+ series** | 200K–1M | Commercial cloud API (Sonnet/Opus/Haiku) |
+| **Google Gemini 2.5 / 3 series** | 1M–2M | Cloud API (`google-genai`) & Google AI Studio |
+| **Open-weights** (`Qwen 2.5/3`, `Llama 3/4`, `DeepSeek-R1`, `Gemma 3`) | 32K–128K+ | Local via Ollama / MLX / vLLM *(privacy-preserving; check license)* |
+| **UiB institutional** (`chat.uib.no`) | Varies | Free, DPA-covered for UiB students & staff |
 
 ---
 
 ## Quick Links
 
-- **OpenAI Tokenizer**: https://platform.openai.com/tokenizer
-- **Medical AI Assistant GPT**: [Course-specific GPT link]
-- **EU AI Act**: https://artificialintelligenceact.eu/
-- **Datatilsynet (Norway)**: https://www.datatilsynet.no/
+- **UiB Institutional AI Chat (GDPR-safe):** https://chat.uib.no
+- **OpenAI Tokenizer:** https://platform.openai.com/tokenizer
+- **EU AI Act Explorer:** https://artificialintelligenceact.eu/
+- **Datatilsynet (Norway):** https://www.datatilsynet.no/
+- **Norwegian Medicines Agency (DMP):** https://www.dmp.no/
+- **Felleskatalogen (Norway drug reference):** https://www.felleskatalogen.no/
+- **BMED365 Team Project Templates:** [`prompts/grant_writing.txt`](prompts/grant_writing.txt) · [`prompts/project_pitch.txt`](prompts/project_pitch.txt)
 
 ---
 
-*Print this page and keep it handy during the course!*
-
-*Last updated: January 2026*
+*Last updated: 2026-12-08 (BMED365-2027 edition)*

@@ -1,4 +1,5 @@
-# Kliniske Notater - Prompt Eksempler
+# Kliniske Notater - Prompt Eksempler (Optional Norwegian Clinical Examples)
+> **Language note:** Optional **Norwegian** clinical prompt examples (e.g., for testing Norwegian tokenization and clinical style). For the English translation, see [`clinical_notes.txt`](clinical_notes.txt). All patient cases are synthetic — never paste real patient data into unapproved LLMs.
 
 ## 1. SOAP-notat generering
 Generer et SOAP-notat basert på følgende konsultasjon:
