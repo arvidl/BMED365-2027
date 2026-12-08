@@ -1,0 +1,454 @@
+% =====================================================================
+% BMED365-2027: Lab 2 — Deep Learning in Biomedicine
+% Practical Lab Walkthrough (complements D-DeepLearning, B-ImageAnalysis & X-XAI)
+% =====================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{uibred}{RGB}{170,35,45}
+\definecolor{uibblue}{RGB}{32,96,158}
+\definecolor{uibteal}{RGB}{24,132,126}
+\definecolor{uibamber}{RGB}{204,121,0}
+
+\title[Lab 2: Deep Learning]{Lab 2: Deep Learning in Biomedicine}
+\subtitle{From \texorpdfstring{$y \approx f(\mathbf{X}; \theta)$}{y ≈ f(X; theta)} to MLPs, CNNs, Grad-CAM, and Tabular Foundation Models}
+\author[A. Lundervold (BMED365)]{Arvid Lundervold}
+\institute[UiB \& MMIV]{Department of Biomedicine \& MMIV, University of Bergen\\BMED365 --- Spring 2027}
+\date[15 Jan 2027]{Week 2 --- Friday 15 January 2027 \,(08:15--13:00, 9a110bp)}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% Frame 1: Title
+% ---------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 2: Overview & Companion Decks
+% ---------------------------------------------------------------------
+\begin{frame}{Overview \& Companion Topic Decks}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.55\textwidth}
+        \tableofcontents
+
+        \column{0.41\textwidth}
+        \begin{block}{\small Role of This Walkthrough Deck}
+            \footnotesize
+            A concise practical survival guide to the \textbf{21 Lab~2 notebooks} (Parts \texttt{A--F}), silent biomedical DL traps, and course bridges.
+            \vspace{0.18cm}
+
+            For full theory \& exam topic definitions:
+            \begin{itemize}
+                \item \textbf{\texttt{D-DeepLearning}} (\texttt{D01--D13}, 13 codes)
+                \item \textbf{\texttt{B-ImageAnalysis}} (\texttt{B01--B06}, imaging)
+                \item \textbf{\texttt{X-XAI}} (\texttt{X01--X08}; \texttt{X04} SHAP, \texttt{X06} Grad-CAM)
+                \item Live visual slides (\textbf{Google Slides S07})
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Unifying Equation \& Neural Foundations}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 3: Extending y ≈ f(X; θ)
+% ---------------------------------------------------------------------
+\begin{frame}{Extending BMED365's Unifying Equation to Deep Learning}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.46\textwidth}
+        \begin{block}{Classical ML (Lab 0) vs.\ PSNs (Lab 1)}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Lab 0:} $y_i \approx f(\mathbf{x}_i; \theta)$ using \emph{handcrafted} tabular features (RF, logistic regression, SVM).
+                \item \textbf{Lab 1:} Relational graphs $G = (V, E, W)$ comparing pairwise patient similarity.
+                \item Manual feature extraction breaks down on raw \textbf{images}, \textbf{waveforms}, and \textbf{3D volumes}.
+            \end{itemize}
+        \end{block}
+
+        \column{0.50\textwidth}
+        \begin{block}{Deep Learning (Lab 2): Compositional $f$}
+            \footnotesize
+            \[
+                y \approx f(\mathbf{X}; \theta) = (f_L \circ f_{L-1} \circ \cdots \circ f_1)(\mathbf{X})
+            \]
+            \begin{itemize}
+                \item Parameters $\theta = \{\mathbf{W}_\ell, \mathbf{b}_\ell\}_{\ell=1}^L$ are learned \textbf{end-to-end} from labeled data via gradient descent.
+                \item Each layer transforms raw pixels or voltages into increasingly abstract representations.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.30cm}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, rounded corners=3pt, draw=uibblue!80, fill=uibblue!8, minimum height=0.72cm, font=\scriptsize\bfseries, align=center, inner xsep=7pt},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, uibblue!80}
+    ]
+        \node[box] (a) {Raw Input $\mathbf{X}$\\{\tiny Pixels / ECG / MRI}};
+        \node[box, right=0.45cm of a] (b) {Early Layers\\{\tiny Edges / Slopes}};
+        \node[box, right=0.45cm of b] (c) {Middle Layers\\{\tiny Motifs / QRS / Sulci}};
+        \node[box, right=0.45cm of c] (d) {Deep Layers\\{\tiny Organs / Lesions}};
+        \node[box, draw=uibred!80, fill=uibred!8, right=0.45cm of d] (e) {Output $\hat{y}$\\{\tiny Logits $\to$ Softmax}};
+        \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d); \draw[arr] (d) -- (e);
+    \end{tikzpicture}
+
+    \vspace{0.20cm}
+    {\scriptsize \textit{Visual-cortex parallel:} Retina $\to$ LGN $\to$ V1 (edges) $\to$ V2/V3 (contours) $\to$ LOC (objects); cf.\ Waldrop (\textit{PNAS}, 2019).}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 4: Biological vs. Artificial Neurons & Learning (B1, B2)
+% ---------------------------------------------------------------------
+\begin{frame}{From Biological Neurons to Backpropagation (\texttt{B1}, \texttt{B2})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{Biological vs.\ Artificial (\texttt{B1}, \texttt{D01--D03}):}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Hodgkin--Huxley (1952):} Biophysical ODEs ($g_{\text{Na}} m^3 h$, $g_{\text{K}} n^4$, overshoot $+36.3$\,mV, amplitude $\sim 101$\,mV; deepened in \textbf{Lab~5}).
+            \item \textit{Note:} Scalp EEG captures synchronized \textbf{postsynaptic potentials}, not single spikes.
+            \item \textbf{Artificial neuron:} $z = \mathbf{w}^\top \mathbf{x} + b$, $\;a = \sigma(z)$.
+            \item Without nonlinear activations (e.g.\ \textbf{ReLU} $\max(0,z)$), stacked linear layers collapse into a single matrix!
+        \end{itemize}
+
+        \column{0.48\textwidth}
+        \textbf{How Networks Learn (\texttt{B2}, \texttt{D04--D07}):}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Loss $\mathcal{L}(\theta)$:} MSE for regression; Cross-Entropy $-\sum_c y_c \ln \hat{y}_c$ for classification.
+            \item \textbf{Backpropagation:} Chain rule computes $\nabla_\theta \mathcal{L}$ in one reverse pass.
+            \item \textbf{Update:} $\theta \leftarrow \theta - \alpha \nabla_\theta \mathcal{L}$ (\textit{always call} \texttt{optimizer.zero\_grad()}!).
+        \end{itemize}
+        \vspace{0.10cm}
+        \begin{alertblock}{\scriptsize Step-Size Stability Lesson (\texttt{B2})}
+            \scriptsize
+            On $L = (y - (2w_1 + 3w_2 + b))^2$, $\lambda_{\max}(H) = 2(2^2+3^2+1^2)=28$.\\
+            Convergence requires $\alpha < 2/28 \approx \mathbf{0.0714}$.\\
+            At $\alpha = 0.10$, error \textbf{diverges}: $5 \to -9 \to 16.2 \to -29.2 \to \infty$!
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Convolutions \& Core Live Hands-On (\texttt{A5}, \texttt{A6})}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 5: Inside a CNN (A1, D08-D11)
+% ---------------------------------------------------------------------
+\begin{frame}{Inside a Convolutional Neural Network (\texttt{A1}, \texttt{D08--D11})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.54\textwidth}
+        \textbf{Why not flatten every image into an MLP?}
+        \footnotesize
+        \begin{itemize}
+            \item A $224 \times 224$ RGB image has $150{,}528$ inputs --- flattening discards 2D neighborhood geometry.
+            \item \textbf{Convolution filter (\texttt{D09}):} Small learnable kernel (e.g.\ $3\times 3$) slides across the image.
+            \item \textbf{Weight sharing:} Same kernel detects edges anywhere (\textbf{translation equivariance}, far fewer conv parameters).
+            \item \textbf{Pooling (\texttt{D10}):} Downsamples feature maps, widens receptive field, adds local invariance.
+            \item \textbf{Regularization (\texttt{D11}):} \textbf{BatchNorm} stabilizes layer distributions; \textbf{Dropout} curbs co-adaptation.
+        \end{itemize}
+
+        \column{0.42\textwidth}
+        \begin{block}{\small Parameter-Bottleneck Insight}
+            \footnotesize
+            In naive CNNs without \texttt{AdaptiveAvgPool2d}, \textbf{almost all weights sit in the first FC layer!}
+            \vspace{0.12cm}
+            \begin{itemize}
+                \scriptsize
+                \item \texttt{A6} \texttt{MNISTCNN} ($1.20$\,M total): \texttt{conv1+conv2} $= 18{,}816$ (\textbf{1.6\%}), \texttt{fc1} $= 1.18$\,M (\textbf{98.3\%}).
+                \item \texttt{C1} \texttt{SimpleCNN} ($51.5$\,M total): \texttt{fc1} $= 51.4$\,M (\textbf{99.8\%}) $\to$ 206\,MB \texttt{.pth}!
+                \item \texttt{ResNet18} ($11.2$\,M total): global average pooling beats both in efficiency.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 6: MNIST Live Comparison (A4 -> A5 -> A6)
+% ---------------------------------------------------------------------
+\begin{frame}{Live Hands-On Progression: RF $\to$ MLP $\to$ CNN (\texttt{A4}--\texttt{A6})}
+    \footnotesize
+    Same 20{,}000-image MNIST subset (16{,}000 train / 4{,}000 test; \texttt{A6} carves 10\% validation from train):
+    \vspace{0.10cm}
+    \begin{table}
+        \centering
+        \resizebox{0.96\textwidth}{!}{%
+        \begin{tabular}{@{}llrrccc@{}}
+            \toprule
+            \textbf{Notebook} & \textbf{Model} & \textbf{Parameters} & \textbf{Test Acc.} & \textbf{Spatial 2D?} & \textbf{Hardware} & \textbf{Live Class?} \\
+            \midrule
+            \texttt{A4} (Opt.) & Random Forest (100 trees) & --- & $95.1\%$ & No & CPU ($\sim 8$\,s) & Self-study \\
+            \textbf{\texttt{A5} (Core)} & \textbf{MLP \texttt{(256, 128)}} (\texttt{sklearn}) & \textbf{235{,}146} & $96.8\%$ & No & CPU ($\sim 8$--$30$\,s) & \textbf{Hands-on!} \\
+            \textbf{\texttt{A6} (Core)} & \textbf{2D CNN} (\texttt{Lightning}) & \textbf{1{,}199{,}882} & $98.4\%$ & \textbf{Yes} & \textbf{T4 GPU} ($\sim 18$\,s) & \textbf{Hands-on!} \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{table}
+
+    \vspace{0.15cm}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{block}{\scriptsize Clinical Metric Reminder}
+            \scriptsize
+            Sensitivity (recall) vs.\ specificity is traded via the \textbf{decision threshold} (and probability calibration), \emph{not} by picking a weaker classifier! Always inspect \textbf{raw softmax calibration} (Guo et al., 2017).
+        \end{block}
+
+        \column{0.48\textwidth}
+        \begin{block}{\scriptsize Augmentation Caution}
+            \scriptsize
+            Never flip labels blindly! Horizontal/vertical flips turn \texttt{6$\leftrightarrow$9} on MNIST --- and corrupt lateralized anatomy (e.g.\ dextrocardia on chest X-rays).
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Biomedical Modalities \& Four Silent Traps}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 7: Biomedical Applications Across Modalities
+% ---------------------------------------------------------------------
+\begin{frame}{Biomedical Modalities Across Lab 2 (\texttt{B3}, \texttt{B4}, \texttt{C}, \texttt{D1})}
+    \scriptsize
+    \begin{table}
+        \centering
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{@{}llllp{4.3cm}@{}}
+            \toprule
+            \textbf{Notebook} & \textbf{Modality} & \textbf{Dataset} & \textbf{Architecture} & \textbf{Key Pedagogical Focus} \\
+            \midrule
+            \texttt{B3} & Tabular & UCI Heart Disease ($n=297$) & 3-layer MLP + ML baseline & 3-way split, clean scaling, 30-repeat perm.\ importance, \texttt{thal} scintigraphy \\
+            \texttt{B4} & 1D Waveform & MIT-BIH ECG (44 records) & 1D CNN (MLII lead) & Continuous bandpass filtering, \textbf{beat-level vs.\ DS1/DS2 split} \\
+            \texttt{C1--C3} & 2D RGB Photo & \texttt{flower\_photos} ($n=3{,}670$) & 2D CNN (PyTorch loop) & Full train/val/test, Drive persistence, \textbf{true Grad-CAM} (\texttt{X06}) \\
+            \texttt{C4a} & 2D Biomed. & \texttt{Pneumonia/BloodMNIST} & \texttt{ResNet18} \& \texttt{SimpleViT} & Transfer learning (\texttt{D12}), Vision Transformers (\texttt{D13}) \\
+            \texttt{D1} & 2D Brain MRI & OASIS-1 VBM ($n=235$ \texttt{MR1}) & 2D CNN + ROC/AUC & Subject-level older-adult split, small-$N$ limits, quantitative GM caveats \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{table}
+
+    \vspace{0.18cm}
+    \footnotesize
+    \textbf{Bridge to Quantitative Imaging (\texttt{B01--B06}):} \texttt{D1} classifies a single middle axial VBM gray-matter slice (\texttt{mwrc1*}) per subject ($n=235$, dropping NaN CDR $<60$\,y to avoid age confounding). \textbf{Lab~4} scales this to full \textbf{3D multiparametric MRI} segmentation ($T_1$, $T_1$+Gd, $T_2$, FLAIR) with \texttt{MONAI}/\texttt{fastMONAI} and 3D \texttt{U-Net}.
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 8: Four Silent Pitfalls in Biomedical DL
+% ---------------------------------------------------------------------
+\begin{frame}{Four Silent Traps We Explicitly Catch in Lab 2}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{alertblock}{\footnotesize 1. Patient-Level Data Leakage}
+            \scriptsize
+            \begin{itemize}
+                \item \textbf{\texttt{B4} (ECG):} Leaky beat-level split: \textbf{99.4\%} (Macro~F1 \textbf{0.980}) vs.\ inter-patient \textbf{DS2}: \textbf{78.2\%} (Macro~F1 \textbf{0.421}; \texttt{L} recall $99.8\% \to 0.0\%$!). AAMI 3-class: $92.7\%$.
+                \item \textbf{\texttt{F1} (Parkinson's):} 195 clips / 32 speaker IDs --- TabPFN AUC drops \textbf{$0.986 \to 0.765$} ($\Delta = +0.222$) under \texttt{StratifiedGroupKFold}!
+                \item \textbf{\texttt{F2} (Bonn EEG):} 5 subjects/group \textbf{+} scalp (Set~A) vs.\ intracranial depth (Set~E) confounding ($\text{AUC}=1.000$).
+            \end{itemize}
+        \end{alertblock}
+
+        \vspace{0.12cm}
+        \begin{alertblock}{\footnotesize 2. Checkpointing \& Split Hygiene}
+            \scriptsize
+            \begin{itemize}
+                \item \texttt{model.state\_dict().copy()} is a \textbf{shallow copy} (tensors mutate in-place!) $\to$ always use \texttt{copy.deepcopy(...)}.
+                \item Never apply training augmentation to validation data (\texttt{C4a}). Never tune LR on the test set (\texttt{B3}).
+            \end{itemize}
+        \end{alertblock}
+
+        \column{0.48\textwidth}
+        \begin{alertblock}{\footnotesize 3. Class Imbalance \& Empty Metrics}
+            \scriptsize
+            \begin{itemize}
+                \item Overall accuracy hides minority failure: FER2013 (\texttt{E2}, 7 classes, 568 exact train$\leftrightarrow$test leaks removed): \textbf{53.9\%} acc, \texttt{disgust} recall \textbf{7.6\%} (vs.\ 4.5\% unweighted).
+                \item On \texttt{D1} ($n=47$ val, 1 patient $= 2.1$\,pp): majority baseline $57.4\%$; deep-copy fix lifts acc to \textbf{66.0\%}, sens.\ \textbf{55.0\%}, \textbf{AUROC 0.706}.
+            \end{itemize}
+        \end{alertblock}
+
+        \vspace{0.12cm}
+        \begin{alertblock}{\footnotesize 4. Label Orientation \& SHAP Indexing}
+            \scriptsize
+            \begin{itemize}
+                \item In \texttt{sklearn} Breast Cancer, \textbf{\texttt{0 = Malignant}, \texttt{1 = Benign}} --- inverting flips clinical SHAP signs!
+                \item Never \texttt{.flatten()} a 3D \texttt{(N, F, 2)} SHAP array: slice class axis \texttt{[:, :, c]} so feature names stay aligned (\texttt{F2} \texttt{IDH1} glioma).
+            \end{itemize}
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Explainability, Ethics \& Tabular Foundation Models}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 9: True Grad-CAM vs Saliency & Transfer Learning (C3, C4a)
+% ---------------------------------------------------------------------
+\begin{frame}{Explainable AI: True Grad-CAM (\texttt{C3}, \texttt{X06}) \& Transfer Learning (\texttt{C4a})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.52\textwidth}
+        \textbf{Grad-CAM (Selvaraju et al., 2017):}
+        \footnotesize
+        Hook the \emph{last convolutional layer} activations $A^k$ and class-score gradients $\partial y^c / \partial A^k$:
+        \[
+            \alpha_k^c = \frac{1}{Z} \sum_{i,j} \frac{\partial y^c}{\partial A_{ij}^k}, \qquad
+            L_{\text{Grad-CAM}}^c = \operatorname{ReLU}\!\left(\sum_k \alpha_k^c A^k\right)
+        \]
+        \begin{itemize}
+            \item Bilinearly upsample coarse heatmap ($56\times 56$ in \texttt{C3}; $6\times 6 \to 48\times 48$ in \texttt{E3}) to match input image!
+            \item Unlike noisy raw pixel gradients ($|\partial y^c / \partial \mathbf{X}|$), Grad-CAM localizes class-discriminative \emph{regions}.
+            \item \textit{Caution (\texttt{X07}):} Saliency shows \emph{where}, not \emph{why}; check for spurious shortcuts (text markers, rulers, borders).
+        \end{itemize}
+
+        \column{0.44\textwidth}
+        \begin{block}{\small Beyond Custom CNNs (\texttt{C4a})}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{Transfer learning (\texttt{D12}):} Pretrained \texttt{ResNet18} reuses ImageNet edge/texture features with a tiny new classifier head.
+                \item \textbf{\texttt{MedMNIST} v3:} 18 standardized 2D/3D biomedical benchmarks (\texttt{PneumoniaMNIST}, \texttt{BloodMNIST}).
+                \item \textbf{Vision Transformer (\texttt{D13}):} Splits image into patches $\to$ \textbf{self-attention} tokens (direct bridge to \textbf{Lab~3} LLMs!).
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 10: Part E (Ethics & EU AI Act) + Part F (TabPFN)
+% ---------------------------------------------------------------------
+\begin{frame}{Optional Deep Dives: Emotion AI Law (\texttt{Part E}) \& TabPFN (\texttt{Part F})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{block}{\small \texttt{E1--E3}: FER2013 Scientific \& Legal Critique}
+            \footnotesize
+            \begin{itemize}
+                \item \textbf{7 emotions} (35{,}887 JPGs, MD5-deduplicated; downloaded via Kaggle on demand, \emph{not} redistributed in repo).
+                \item \textbf{Scientific validity:} \textbf{Barrett et al.\ (2019)} --- static facial muscle configurations do \emph{not} reliably infer internal emotions.
+                \item \textbf{EU AI Act (Reg.\ 2024/1689):}
+                \begin{itemize}
+                    \scriptsize
+                    \item \textbf{Art.\ 5(1)(f)} (\textit{in force Feb 2025}): \textbf{prohibits} emotion recognition in \emph{workplaces \& education}, except for medical/safety reasons.
+                    \item \textbf{Annex~III, pt.\ 1(c):} high-risk when permitted.
+                    \item \textbf{Medical devices (MDR/IVDR):} high-risk via \textbf{Art.\ 6(1) \& Annex~I} (not Annex~III pt.\ 2!).
+                \end{itemize}
+            \end{itemize}
+        \end{block}
+
+        \column{0.48\textwidth}
+        \begin{block}{\small \texttt{F1--F2}: TabPFN (Hollmann et al., \textit{Nature} 2025)}
+            \footnotesize
+            \textbf{In-context learning} on small-$N$ clinical tables:
+            \[
+                \hat{y}_{\text{test}} = f_\theta\!\left(\mathbf{X}_{\text{train}}, \mathbf{y}_{\text{train}}, \mathbf{x}_{\text{test}}\right)
+            \]
+            \begin{itemize}
+                \item One forward pass of a pretrained Transformer over training rows --- \emph{no per-dataset gradient updates}!
+                \item Competitive with tuned XGBoost/CatBoost on DARWIN AD ($n=174$, AUC \textbf{0.902} after dropping \texttt{ID}) \& \textbf{TCGA Glioma} ($n=839$, AUC \textbf{0.928}; top SHAP: \texttt{IDH1}, \texttt{Age}, \texttt{TP53}, \texttt{PTEN}, \texttt{ATRX}, \texttt{IDH2}).
+                \item \textit{Colab-friendly:} Auto-falls back to \textbf{ungated \texttt{ModelVersion.V2}} if no Hugging Face token is set!
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Session Schedule, Roadmap \& Course Bridges}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 11: 21-Notebook Roadmap & Fri 15 Jan Schedule
+% ---------------------------------------------------------------------
+\begin{frame}{Friday 15 Jan Timetable (4h 45m) \& 21-Notebook Triage}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.52\textwidth}
+        \scriptsize
+        \begin{table}
+            \centering
+            \resizebox{\textwidth}{!}{%
+            \begin{tabular}{@{}clp{3.9cm}@{}}
+                \toprule
+                \textbf{Time} & \textbf{Min} & \textbf{Activity} \\
+                \midrule
+                08:15--08:30 & 15 & Welcome, Colab T4 GPU / \texttt{uv} check \\
+                08:30--09:15 & 45 & Lecture + videos (\texttt{D-DL} / \texttt{S07}) \\
+                09:15--09:25 & 10 & \textit{Break} \\
+                09:25--10:15 & 50 & Demo: \texttt{B1} (neurons) \& \texttt{B2} (backprop) \\
+                10:15--10:25 & 10 & \textit{Break} \\
+                \textbf{10:25--11:00} & \textbf{35} & \texttt{A1} + \textbf{Hands-on \texttt{A5} (MLP)} \\
+                11:00--11:30 & 30 & \textit{Lunch} \\
+                \textbf{11:30--12:15} & \textbf{45} & \textbf{Hands-on \texttt{A6} (CNN)} + \texttt{B3}/\texttt{B4} demos \\
+                12:15--12:25 & 10 & \textit{Break} \\
+                12:25--12:50 & 25 & Preview: \texttt{C3} (Grad-CAM) \& \texttt{D1} (MRI) \\
+                12:50--13:00 & 10 & Summary, Q\&A \& next steps \\
+                \bottomrule
+            \end{tabular}%
+            }
+        \end{table}
+        {\tiny Total: \textbf{2h 25m} lectures/demos $+$ \textbf{1h 20m} hands-on blocks $+$ \textbf{30m} breaks $+$ \textbf{30m} lunch $= \mathbf{4\text{h }45\text{m}}$.}
+
+        \column{0.44\textwidth}
+        \textbf{How to Triage the 21 Notebooks:}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{In-class hands-on (2):} \texttt{A5}, \texttt{A6}
+            \item \textbf{Core self-study (5):} \texttt{A1}, \texttt{B1--B4}
+            \item \textbf{Recommended (6):} \texttt{C1--C4}, \texttt{C4a}, \texttt{D1}
+            \item \textbf{Optional / Adv.\ (8):} \texttt{A2--A4}, \texttt{E1--E3}, \texttt{F1--F2}
+        \end{itemize}
+        \vspace{0.12cm}
+        \begin{block}{\scriptsize Running Tips (Colab \& Local)}
+            \scriptsize
+            \begin{itemize}
+                \item \textbf{Colab:} Set \textbf{Runtime $\to$ T4 GPU} for \texttt{A6, B4, C2, C4a, D1, E2, F1, F2}. Mount Google Drive for \texttt{C1--C3} (and \texttt{E1--E3}).
+                \item \textbf{Local:} Kernel \texttt{bmed365-2027} via \texttt{uv} in Antigravity, JupyterLab, VS Code, or Cursor.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 12: Takeaways & Bridges Across BMED365
+% ---------------------------------------------------------------------
+\begin{frame}{Key Takeaways \& Bridges Across BMED365}
+    \begin{itemize}
+        \item \textbf{Start simple:} Always benchmark against a classical baseline (\texttt{A4} RF, \texttt{B3} LogReg/RF) before adding millions of parameters.
+        \item \textbf{Architecture matches signal:} Tabular $\to$ trees / TabPFN; 1D waveforms $\to$ 1D CNN; 2D/3D imaging $\to$ CNN / U-Net / ViT.
+        \item \textbf{Validation decides truth:} Group splits by \emph{patient}, keep a clean held-out test set, deep-copy best weights, inspect sensitivity/specificity, and verify post-hoc XAI maps.
+    \end{itemize}
+
+    \vspace{0.20cm}
+    \begin{block}{\small Where Lab 2 Reappears Across the Rest of BMED365}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Lab 3 (Tue 19 Jan --- GenAI \& LLMs):} Self-attention (\texttt{C4a} ViT) \& in-context learning (\texttt{F1--F2} TabPFN) $\to$ Transformers; \texttt{C3}/\texttt{F2} $\to$ XAI (\texttt{05}); \texttt{E2} $\to$ Ethics \& EU AI Act (\texttt{06}).
+            \item \textbf{Block 1 Team Project (Glioblastoma):} \texttt{D1} brain MRI + \texttt{C4} \texttt{fastMONAI} + \texttt{F2} TCGA glioma (\textit{IDH1}, WHO CNS5 2021).
+            \item \textbf{Lab 4 (Block 2 --- Comp.\ Imaging):} 3D mpMRI brain-tumor \texttt{U-Net}, \textbf{Kiwi 7\,T MRI 3D Seed Challenge}, and IMC.
+            \item \textbf{Lab 5 \& Home Exam:} Hodgkin--Huxley ODEs (\texttt{01-action-potentials.ipynb}); exam covers DL, overfitting, MRI, $y \approx f(\mathbf{X}; \theta)$, and trustworthy AI.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\end{document}

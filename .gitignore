@@ -56,9 +56,12 @@ Lab2-DL/data/flowers/
 Lab2-DL/data/ecg/
 Lab2-DL/data/oasis_mri_sample/
 Lab2-DL/data/ansiktsuttrykk/
+Lab2-DL/data/emotions/FER2013/
 Lab2-DL/notebooks/mnist_images/
 Lab2-DL/notebooks/bonn_eeg_data/
 Lab2-DL/notebooks/catboost_info/
+Lab2-DL/notebooks/classification.png
+Lab2-DL/notebooks/ressurser/
 Lab2-DL/notebooks/*.joblib
 Lab2-DL/notebooks/*.npy
 Lab2-DL/notebooks/*.csv
@@ -75,6 +78,7 @@ Lab2-DL/notebooks/modeller/
 Lab2-DL/notebooks/checkpoints/
 Lab2-DL/notebooks/models/training_history_*.pkl
 Lab2-DL/notebooks/resources/*_model_history_*
+Lab2-DL/notebooks/resources/latest_*_history.*
 Lab2-DL/notebooks/thebat.npy
 
 # Lab5 DCE-MRI data (downloaded at runtime via gdown)
