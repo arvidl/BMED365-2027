@@ -121,7 +121,7 @@
             \footnotesize
             \begin{enumerate}
                 \item \textbf{Jagged Frontier:} Models write clean code yet fail silently on units, leakage, or 2D/3D MRI geometry.
-                \item \textbf{Centaur \& Cyborg $>$ Blind Conjurer:} Stay in the loop; avoid becoming a \textit{``reverse centaur''}.
+                \item \textbf{Centaur \& Cyborg $>$ Blind Conjurer:} Stay in the loop (and required by BMED365 AI Provenance \& Inspera exam rules); avoid becoming a \textit{``reverse centaur''}.
                 \item \textbf{Human Edge:} Deep \& wide knowledge, \textit{taste} (scientific judgment), and \textit{agency}.
                 \item \textbf{Reality Checks AI:} Executable code + physical units test claims immediately!
             \end{enumerate}
@@ -193,7 +193,7 @@
         A \texttt{.ipynb} notebook unites \textbf{Markdown/LaTeX text}, \textbf{executable Python cells}, and \textbf{diagnostic plots} in one reproducible document:
         \begin{itemize}
             \item \textbf{Option 1 --- \href{https://colab.research.google.com/}{Google Colab} (Cloud):} Zero install, runs in any browser, built-in Gemini (\texttt{$\star$}) \& free T4 GPU. \textit{Tip: File $\rightarrow$ Save a copy in Drive!}
-            \item \textbf{Option 2 --- Local \texttt{uv} (\texttt{bmed365-2027}):} Pinned Python 3.12 environment (\texttt{pyproject.toml} + \texttt{uv.lock}) in JupyterLab, VS Code, or Cursor.
+            \item \textbf{Option 2 --- Local \texttt{uv} (\texttt{bmed365-2027}):} Pinned Python 3.12 environment (\texttt{pyproject.toml} + \texttt{uv.lock}) in JupyterLab, VS Code, Cursor, or \textbf{Google Antigravity}.
         \end{itemize}
 
         \vspace{0.1cm}
@@ -221,7 +221,7 @@
         \begin{enumerate}
             \item \textbf{Variables with units:} \texttt{weight\_kg = 72.5}
             \item \textbf{Types:} \texttt{str}, \texttt{int}, \texttt{float}, \texttt{bool}
-            \item \textbf{0-indexed lists:} \texttt{bp[0]} is first, \texttt{bp[-1]} is last
+            \item \textbf{Lists \& dicts:} \texttt{bp[0]} (0-indexed), \texttt{p["age"]}
             \item \textbf{Decisions:} \texttt{if / elif / else}
             \item \textbf{Loops:} \texttt{for x in readings:}
             \item \textbf{Functions:} \texttt{def screen(temps\_c):}
@@ -256,11 +256,11 @@ def ai_fever_screen(temps_c):
             \end{itemize}
         \end{block}
 
-        \begin{block}{\href{https://pandas.pydata.org/}{Pandas} \& \href{https://scikit-learn.org/}{scikit-learn} (Lab 0 ML)}
+        \begin{block}{\href{https://pandas.pydata.org/}{Pandas} \& \href{https://scikit-learn.org/}{scikit-learn} (Lab 0 $\rightarrow$ Lab 2)}
             \footnotesize
             \begin{itemize}
-                \item Tabular patient/biomarker \texttt{DataFrame}s.
-                \item \texttt{train\_test\_split}, \texttt{DecisionTreeClassifier}, and \texttt{predict\_proba} for borderline uncertainty.
+                \item Tabular patient/biomarker \texttt{DataFrame}s and $y \approx f(\mathbf{X}; \theta)$.
+                \item \texttt{train\_test\_split}, \texttt{DecisionTreeClassifier}, \texttt{predict\_proba}, and bridge to Lab 2 neural networks.
             \end{itemize}
         \end{block}
 
@@ -300,7 +300,7 @@ def ai_fever_screen(temps_c):
         \begin{enumerate}
             \item \textbf{Images are 2D \texttt{NumPy} matrices:} Inspect 16-bit MRI intensities (\texttt{71}--\texttt{32,766}) on equatorial slice $z=64$.
             \item \textbf{Why naive thresholding \& LLM counting fail:} In $T_2$ MRI, the optically white central \textit{columella} turns \textbf{dark} --- merging with seeds! Vision chatbots hallucinate 2D counts and ignore 128-slice 3D geometry.
-            \item \textbf{Lab 4 $\leftrightarrow$ Lab 5 Digital Twin bridge:} Compute physical voxel volume ($0.0275\text{ mm}^3$, ``lesion load'') and test Lab 5's 1-line hormone receptor-saturation law:
+            \item \textbf{Lab 4 $\leftrightarrow$ Lab 5 Digital Twin bridge:} Compute physical voxel volume ($0.0275\text{ mm}^3$, ``lesion load'') and explore $y \approx f(\mathbf{X}; \theta)$ with Lab 5's interactive receptor-saturation curve:
             \[
                 V(N) = V_{\text{basal}} + V_{\max}\frac{N}{K_N + N}
             \]
@@ -321,13 +321,13 @@ def ai_fever_screen(temps_c):
             \toprule
             \textbf{Time} & \textbf{Module} & \textbf{Hands-On Activity \& Friction Check} \\
             \midrule
-            09:15--09:45 & \textbf{1. Welcome \& Setup} & Colab / local \texttt{uv}, \texttt{print()}, \textit{Predict First:} \texttt{120+80} vs.\ \texttt{"120"+"80"} \\
-            09:45--10:30 & \textbf{2. Python Basics} & Variables, BMI \& MAP formulas, \texttt{0}-indexed lists, \texttt{if/for/def} \\
+            09:15--09:45 & \textbf{1. Welcome \& Setup} \textit{(Core)} & Colab / local \texttt{uv}, \texttt{print()}, \textit{Predict First:} \texttt{120+80} vs.\ \texttt{"120"+"80"} \\
+            09:45--10:30 & \textbf{2. Python Basics} \textit{(Core)} & Variables, BMI \& MAP, lists/dicts, \texttt{if/for/def} \\
             10:30--10:45 & \textit{Break} & Coffee \& stretch \\
-            10:45--11:25 & \textbf{3. AI with Friction} & Centaur/Cyborg modes, tracebacks, \textbf{auditing 2 silent bugs} in \texttt{ai\_fever\_screen} \\
-            11:25--12:05 & \textbf{4. ML Taste (Lab 0)} & \texttt{Pandas}, scatter plot, \texttt{DecisionTreeClassifier}, holdout test \& \texttt{predict\_proba} \\
-            12:05--12:30 & \textbf{5. Networks (Lab 1)} & \texttt{NetworkX} Patient Similarity Network, centrality \& edge thresholding \\
-            12:30--12:50 & \textbf{6. Kiwi 7\,T Bridge} & 16-bit MRI slice array, threshold trap, $\text{mm}^3$ voxels \& $E_{\max}$ growth curve \\
+            10:45--11:25 & \textbf{3. AI with Friction} \textit{(Core)} & Centaur/Cyborg \& exam provenance, tracebacks, \textbf{auditing} \texttt{ai\_fever\_screen} \\
+            11:25--12:05 & \textbf{4. Lab 0 $\rightarrow$ Lab 2} \textit{(Bridge)} & \texttt{import}, \texttt{Pandas}, $y \approx f(\mathbf{X};\theta)$, holdout test \& \texttt{predict\_proba} \\
+            12:05--12:30 & \textbf{5. Lab 1 Networks} \textit{(Bridge)} & \texttt{NetworkX} Patient Similarity Network, centrality \& edge thresholding \\
+            12:30--12:50 & \textbf{6. Kiwi 7\,T Bridge} \textit{(Bridge)} & 16-bit MRI slice array, threshold trap, $\text{mm}^3$ voxels \& interactive $E_{\max}$ curve \\
             12:50--13:00 & \textbf{7. Summary} & 60-second unassisted retrieval quiz \& BMED365 roadmap \\
             \bottomrule
         \end{tabular}
@@ -351,7 +351,8 @@ def ai_fever_screen(temps_c):
             \begin{itemize}
                 \item \textbf{Fri 15 Jan:} Lab 2 --- Deep Learning
                 \item \textbf{Tue 19 Jan:} Lab 3 --- GenAI \& LLMs + Team Project coaching
-                \item \textbf{Feb (Block 2):} Lab 4 (Computational Imaging), Lab 5 (Computational Modeling), \& Individual Speed Poster!
+                \item \textbf{Feb (Block 2):} Lab 4 (Imaging), Lab 5 (Modeling) \& Individual Speed Poster
+                \item \textbf{Fri 5 Mar:} Inspera Home Exam (\textit{Centaur/Cyborg} + AI Disclosure)
             \end{itemize}
         \end{exampleblock}
 

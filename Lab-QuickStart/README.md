@@ -49,6 +49,8 @@ Throughout this Quick Start (and the rest of BMED365), we replace passive copy-p
 | **3. Audit Plausible AI Bugs** | Trust code because it runs without a `SyntaxError` | Hunt for silent clinical & scientific bugs (unit mismatches, `>` vs. `>=` cutoffs, 2D vs. 3D voxel geometry, data leakage) |
 | **4. Reality-Check Outputs** | Accept a fluent chatbot answer or `accuracy = 1.0` at face value | Check physical units, edge cases, visual overlays, and biological plausibility |
 
+> **Why These Habits Matter for BMED365 Assessments:** Both compulsory on-campus projects require an **AI Provenance Declaration / footer** plus **live unscripted oral Q&A** ([Team Project](../Team-project/README.md), Jan 26; [Individual Project](../Individual-project/README.md), Feb 10), and the **Inspera Home Exam** ([Exam/README.md](../Exam/README.md), Mar 5) permits AI **only in *Centaur/Cyborg* mode — never *Conjurer* delegation** — with a mandatory **Aid & AI Disclosure** question. Practicing productive friction today prepares you directly for every course assessment.
+
 ---
 
 ## Learning Objectives
@@ -58,10 +60,10 @@ After completing this Quick Start session, you should be able to:
 | Topic | Learning Objective |
 |:------|:-------------------|
 | **Notebooks & Platforms** | Run and save Jupyter Notebooks in **Google Colab** (or locally with `uv` and the `bmed365-2027` kernel) |
-| **Python Building Blocks** | Use variables, data types, lists, `if/else` conditions, `for` loops, functions, and 2D `NumPy` arrays |
-| **AI with Productive Friction** | Partner with Gemini / ChatGPT / Claude / `chat.uib.no` in *Centaur* and *Cyborg* modes to explain, debug, and **critically verify** code |
-| **Machine Learning & Networks (Labs 0–1)** | Train and evaluate a classification model (`scikit-learn`) and build/analyze a Patient Similarity Network (`NetworkX`) |
-| **Computational Imaging & Modeling (Labs 4–5)** | Inspect a real 7T MRI slice (`kiwi_064.png`) as a numerical matrix, compute 3D voxel volumes, see why naive thresholding/LLM counting fails, and explore a 1-line biophysical growth curve |
+| **Python Building Blocks** | Use variables, data types, lists, dictionaries, `if/else` conditions, `for` loops, functions, and 2D `NumPy` arrays |
+| **AI with Productive Friction** | Partner with Gemini / ChatGPT / Claude / `chat.uib.no` in *Centaur* and *Cyborg* modes to explain, debug, and **critically verify** code (aligned with BMED365 AI Provenance & exam rules) |
+| **Machine Learning & Networks (Labs 0–2)** | Connect the unifying equation $y \approx f(\mathbf{X}; \theta)$ to `scikit-learn` classification (`predict_proba`), preview Lab 2 neural networks, and analyze a Patient Similarity Network (`NetworkX`) |
+| **Computational Imaging & Modeling (Labs 4–5)** | Inspect a real 7T MRI slice (`kiwi_064.png`) as a numerical matrix, compute 3D voxel volumes, see why naive thresholding/LLM counting fails, and explore an interactive biophysical $E_{\max}$ organ-growth curve |
 
 ---
 
@@ -75,7 +77,7 @@ After completing this Quick Start session, you should be able to:
    - When opening the course notebook from GitHub, click **File → Save a copy in Drive** so your edits are saved.
 
 2. **Option B — Run locally on macOS (Apple Silicon) or Linux (`uv`)**
-   - If you already completed the local setup from Lecture 1 (see the [main course README](../README.md#option-1-run-locally-macos-apple-silicon-or-linux)), run `uv run jupyter lab` from `BMED365-2027` (or open the folder in VS Code / Cursor) and select the **`bmed365-2027`** kernel. Every cell in this notebook works identically in Colab and locally.
+   - If you already completed the local setup from Lecture 1 (see the [main course README](../README.md#option-1-run-locally-macos-apple-silicon-or-linux)), run `uv run jupyter lab` from `BMED365-2027` (or open the folder in VS Code, Cursor, or **Google Antigravity**) and select the **`bmed365-2027`** kernel. Every cell in this notebook works identically in Colab and locally.
 
 3. **AI Assistant Access (choose at least one)**
    - **Built into Colab:** Gemini (`✨` icon in Google Colab)
@@ -92,14 +94,16 @@ After completing this Quick Start session, you should be able to:
 
 | Time | Module | Focus & Friction Element | Course Link |
 |:-----|:-------|:-------------------------|:------------|
-| **09:15–09:45** | **1. Welcome, Setup & How We Learn with AI** | Jupyter/Colab vs. local `uv`, first lines of code, *Predict-Before-You-Run* | [Main README](../README.md) |
-| **09:45–10:30** | **2. Python Building Blocks for Biomedicine** | Variables, clinical formulas (BMI, MAP), types, lists, `if/else`, loops, & functions | [Skills F01–F14](../Course-description-topics/Beamer/F-Skills/main.pdf) |
+| **09:15–09:45** | **1. Welcome, Setup & How We Learn with AI** *(Core)* | Jupyter/Colab vs. local `uv`, first lines of code, *Predict-Before-You-Run* | [Main README](../README.md) |
+| **09:45–10:30** | **2. Python Building Blocks for Biomedicine** *(Core)* | Variables, clinical formulas (BMI, MAP), types, lists, dicts, `if/else`, loops, & functions | [Skills F01–F14](../Course-description-topics/Beamer/F-Skills/main.pdf) |
 | **10:30–10:45** | **Break** | ☕ | |
-| **10:45–11:25** | **3. AI as Thinking Partner (With Friction!)** | *Centaur/Cyborg* prompting, Socratic tutor prompt, debugging tracebacks, & **auditing a confident AI bug** | [Lab 3 (GenAI & LLMs)](../Lab3-GenAI-LLM/README.md) |
-| **11:25–12:05** | **4. Machine Learning Taste (Lab 0 Bridge)** | Tabular data (`pandas`), scatter plots, `DecisionTreeClassifier`, & testing generalization | [Lab 0 (ML)](../Lab0-ML/README.md) · [Lab 2 (DL)](../Lab2-DL/README.md) |
-| **12:05–12:30** | **5. Patient Similarity Networks (Lab 1 Bridge)** | Nodes, weighted edges, degree centrality, & perturbing a clinical graph (`NetworkX`) | [Lab 1 (PSN)](../Lab1-NetworkSci-PSN/README.md) |
-| **12:30–12:50** | **6. Pixels, Voxels & Models: The Kiwi 7T MRI Bridge** | Images as 2D `NumPy` arrays, naive threshold trap, 3D voxel `mm³` math, & $E_{\max}$ organ growth slider | [Lab 4 Kiwi](../Lab4-Comp-Imag/Kiwi-challenge/README.md) · [Lab 5 Kiwi](../Lab5-Comp-Mod/Kiwi-challenge/README.md) |
-| **12:50–13:00** | **7. Summary & The Road Ahead** | Self-test checklist, Socratic study prompts, and how Block 1 & Block 2 connect | [Team](../Team-project/README.md) & [Individual](../Individual-project/README.md) Projects |
+| **10:45–11:25** | **3. AI as Thinking Partner (With Friction!)** *(Core)* | *Centaur/Cyborg* prompting, AI Provenance & exam rules, tracebacks, & **auditing a confident AI bug** | [Lab 3 (GenAI & LLMs)](../Lab3-GenAI-LLM/README.md) · [Exam](../Exam/README.md) |
+| **11:25–12:05** | **4. Consolidating Lab 0 & Bridging to Lab 2 (ML)** *(Bridge)* | `import`, `pandas`, $y \approx f(\mathbf{X}; \theta)$, `DecisionTreeClassifier`, holdout testing, & Lab 2 DL preview | [Lab 0 (ML)](../Lab0-ML/README.md) · [Lab 2 (DL)](../Lab2-DL/README.md) |
+| **12:05–12:30** | **5. Consolidating Lab 1: Patient Similarity Networks** *(Bridge)* | Nodes, weighted edges, degree centrality, & perturbing/thresholding a clinical graph (`NetworkX`) | [Lab 1 (PSN)](../Lab1-NetworkSci-PSN/README.md) |
+| **12:30–12:50** | **6. Pixels, Voxels & Models: The Kiwi 7T MRI Bridge** *(Bridge)* | Images as 2D `NumPy` arrays, naive threshold trap, 3D voxel `mm³` math, & interactive $E_{\max}$ organ growth curve | [Lab 4 Kiwi](../Lab4-Comp-Imag/Kiwi-challenge/README.md) · [Lab 5 Kiwi](../Lab5-Comp-Mod/Kiwi-challenge/README.md) |
+| **12:50–13:00** | **7. Summary & The Road Ahead** | Unassisted retrieval checklist, Socratic study prompts, and how Block 1, Block 2 & assessments connect | [Team](../Team-project/README.md) · [Individual](../Individual-project/README.md) · [Exam](../Exam/README.md) |
+
+> **Pacing guide:** **Modules 1–3 (Core)** are essential for beginners (and ideal as optional Week 1 Colab pre-work); **Modules 4–6 (Guided Bridges)** consolidate Lab 0/1 and connect directly to Lab 2 and Block 2.
 
 ---
 
@@ -107,7 +111,7 @@ After completing this Quick Start session, you should be able to:
 
 | Resource | Description | Open |
 |:---------|:------------|:----:|
-| **[`quickstart-ai-python.ipynb`](./notebooks/quickstart-ai-python.ipynb)** | Interactive hands-on notebook with *Predict-First* prompts, AI-bug audits, graduated `<details>` hints, ML, PSN, and the Kiwi 7T MRI mini-lab | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab-QuickStart/notebooks/quickstart-ai-python.ipynb) |
+| **[`quickstart-ai-python.ipynb`](./notebooks/quickstart-ai-python.ipynb)** | Interactive hands-on notebook (*outputs intentionally cleared for true Predict-First friction*) with `Your Turn!` exercises, automated AI-bug self-checks, graduated `<details>` hints, ML, PSN, and the Kiwi 7T MRI mini-lab | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab-QuickStart/notebooks/quickstart-ai-python.ipynb) |
 | **[`Beamer/main.pdf`](./Beamer/main.pdf)** | Companion Beamer lecture slides (*source:* [`Beamer/main.tex`](./Beamer/main.tex)) | [PDF](./Beamer/main.pdf) |
 
 ---
