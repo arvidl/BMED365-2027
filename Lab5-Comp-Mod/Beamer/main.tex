@@ -1,0 +1,528 @@
+% =====================================================================
+% BMED365-2027: Lab 5 — Computational Modeling in Biomedicine
+% Practical Lab Walkthrough (unifies Z topic deck + 19 notebooks & apps)
+% =====================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{uibred}{RGB}{170,35,45}
+\definecolor{uibblue}{RGB}{32,96,158}
+\definecolor{uibteal}{RGB}{24,132,126}
+\definecolor{uibamber}{RGB}{204,121,0}
+\definecolor{uibslate}{RGB}{65,70,75}
+
+\tikzset{
+    modbox/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!10, thick,
+                   minimum height=1.22cm, text width=2.45cm, align=center, font=\scriptsize},
+    smallbox/.style={rectangle, rounded corners=3pt, draw=#1, fill=#1!10, thick,
+                     minimum height=0.88cm, text width=2.15cm, align=center, font=\scriptsize},
+    pipearr/.style={-{Stealth[length=2.1mm]}, thick, color=black!70},
+    bidir/.style={{Stealth[length=2.0mm]}-{Stealth[length=2.0mm]}, thick, color=uibred}
+}
+
+\title[Lab 5: Computational Modeling]{Lab 5: Computational Modeling in Biomedicine}
+\subtitle{From Mechanistic ODEs, PDEs \& the \texorpdfstring{7\,T}{7 T} Kiwi Digital Twin to SciML \& Local LLMs}
+\author[A. Lundervold (BMED365)]{Arvid Lundervold}
+\institute[UiB \& MMIV]{Department of Biomedicine \& MMIV, University of Bergen\\BMED365 --- Spring 2027}
+\date[19 Feb 2027]{Week 7 --- Friday 19 February 2027 (08:15--10:00, 9a110bp)}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% Frame 1: Title
+% ---------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 2: Course Context, Syllabus Scope & Final-Weeks Calendar
+% ---------------------------------------------------------------------
+\begin{frame}{Course Context, Syllabus Scope \& Final-Weeks Calendar}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.55\textwidth}
+        \textbf{Lab 5 spans 15 of 154 syllabus codes (9.7\%):}
+        \vspace{0.15cm}
+        {\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{0.95}
+        \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+            \toprule
+            \textbf{Deck} & \textbf{Codes} & \textbf{Core Conceptual Coverage} \\
+            \midrule
+            \texttt{Z-CompModeling} & \texttt{Z01--Z03} (3) & Role of math models, mech.\ vs.\ phenom., ODEs \\
+            \texttt{Z-CompModeling} & \texttt{Z04--Z10} (7) & HH axon, tumor/VEGF, flow/ECG, muscle, GRNs \\
+            \texttt{Z-CompModeling} & \texttt{Z11--Z13} (3) & Renal DCE-MRI, wound PDEs, LLM co-modeling \\
+            \texttt{Z-CompModeling} & \texttt{Z14--Z15} (2) & Morphogenesis PDEs, inverse, 7\,T Kiwi Twin \\
+            \bottomrule
+        \end{tabular}
+        }
+
+        \vspace{0.10cm}
+        \begin{block}{\small Completing the BMED365 Arc}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{1.5pt}
+                \item \textbf{From Labs 0--3:} Shifts from purely empirical learners to \textbf{first-principles equations} --- with local LLMs as a \emph{modeling colleague}.
+                \item \textbf{From Lab 4 (08 Feb):} Reverses the arrow on the \emph{same} 7\,T kiwifruit MRI (\textbf{equations $\to$ synthetic 3D MRI}).
+                \item \textbf{To 26 Feb \& Exam:} Notebook \texttt{09} seeds \emph{``AI vs.\ HI''}; ODE/PDE \& validation underpin the Inspera exam.
+            \end{itemize}
+        \end{block}
+
+        \column{0.42\textwidth}
+        \begin{alertblock}{\small Final Weeks Calendar (2027)}
+            \scriptsize\setlength{\tabcolsep}{2pt}
+            \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.31\textwidth} >{\raggedright\arraybackslash}p{0.62\textwidth}@{}}
+                \textbf{08 Feb (Wk 6)} & Lab 4: Computational Imaging \\
+                \textbf{09--10 Feb} & Individual Project poster PDF \& mandatory oral Q\&A \\
+                \textbf{15 Feb (Wk 7)} & Modeling motivation \& live demo (08:15--10:00) \\
+                \textbf{19 Feb (Wk 7)} & \textbf{Lab 5 session (08:15--10:00)} \\
+                \textbf{26 Feb (Wk 8)} & Summary, reflections \& \textbf{``AI vs.\ HI''} (08:15--10:00) \\
+                \textbf{05 Mar (Wk 9)} & \textbf{Home exam (Inspera, 09:00--11:00)} \\
+            \end{tabular}
+        \end{alertblock}
+        \vspace{0.18cm}
+        {\scriptsize\textit{Milestone:} With this deck, \textbf{all 7 lab modules} (\texttt{Quick Start} + \texttt{Labs 0--5}) share unified 16:9 Beamer walkthrough slides alongside the 14 topic decks.}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 3: Unifying Lens — Empirical vs Mechanistic vs SciML
+% ---------------------------------------------------------------------
+\begin{frame}{Unifying Lens: Empirical ML vs.\ Mechanistic Physics vs.\ SciML}
+    \centering
+    \begin{tikzpicture}[node distance=0.45cm and 0.45cm]
+        \node[modbox=uibblue]  (emp) {\textbf{Empirical ML / DL}\\ \texttt{Labs 0--4}\\$y \approx f(\mathbf{X}; \theta)$\\Data $\to$ patterns};
+        \node[modbox=uibamber] (sci) [right=of emp] {\textbf{Hybrid SciML}\\ \texttt{2026--2027 Frontier}\\Neural ODEs, PINNs,\\differentiable simulators};
+        \node[modbox=uibteal]  (mec) [right=of sci] {\textbf{Mechanistic Models}\\ \texttt{Lab 5 Core}\\$\frac{d\mathbf{y}}{dt} = g(\mathbf{y}, t; \theta)$\\Laws $\to$ trajectories};
+        \node[modbox=uibred]   (dt)  [right=of mec] {\textbf{Biomedical Digital Twin}\\ \texttt{DCE-MRI \& Kiwi 7\,T}\\Forward simulation +\\inverse parameter fit};
+        \draw[pipearr] (emp) -- (sci);
+        \draw[pipearr] (mec) -- (sci);
+        \draw[bidir]   (mec) -- (dt);
+    \end{tikzpicture}
+
+    \vspace{0.18cm}
+    {\scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{0.95}
+    \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+        \toprule
+        \textbf{Dimension} & \textbf{Empirical ($y \approx f(\mathbf{X};\theta)$)} & \textbf{Mechanistic ($\dot{\mathbf{y}} = g(\mathbf{y},t;\theta)$)} & \textbf{SciML / Hybrid} \\
+        \midrule
+        Primary ingredient & Large labeled datasets & Conservation laws, kinetics, geometry & Physics equations + learned residuals \\
+        Parameters $\theta$ & Millions of opaque weights & Few, interpretable (with physical units!) & Known constants + neural sub-models \\
+        Extrapolation & Weak outside training range & Strong under new doses / interventions & Constrained to obey physical invariants \\
+        Main failure mode & Confounding, shortcut leakage & Misspecified or omitted mechanisms & Stiff training, identifiability gaps \\
+        BMED365 examples & U-Net BraTS, TabPFN, LLMs & HH axon, 2CFM kidney, Turing PDEs & Neural ODEs, PINNs, virtual cells \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{0.12cm}
+    \begin{exampleblock}{\small George Box (1976) --- Updated for Quantitative Biomedicine}
+        \scriptsize
+        \emph{``All models are wrong, some are useful.''} Always ask: \textbf{What is conserved?} \textbf{What are the units?} \textbf{Is the solver stable?} \textbf{Can the parameters actually be identified from noisy data?}
+    \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 4: Navigating All 19 Notebooks + Apps + Scripts
+% ---------------------------------------------------------------------
+\begin{frame}{Navigating All 19 Notebooks, Interactive Apps \& Extra Scripts}
+    \textbf{You do \emph{not} need to run all 19 notebooks!} Follow a tiered path aligned with your interests:
+    \vspace{0.18cm}
+
+    {\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{0.92}
+    \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}p{0.08\textwidth} >{\raggedright\arraybackslash}p{0.09\textwidth}@{}}
+        \toprule
+        \textbf{Tier} & \textbf{Notebooks / Folder} & \textbf{Core Topics \& Highlights} & \textbf{Count} & \textbf{Runtime} \\
+        \midrule
+        \textbf{Core} & \texttt{notebooks/01, 02, 06, 07} & HH axon, tumor/VEGF, Starling GFR, real 4D DCE-MRI 2CFM & 4 & CPU / Colab \\
+        \textbf{Core (Bridge)} & \texttt{Kiwi-challenge/00, 00a, 01} & Math ``Rosetta Stone'', 7\,T atlas, \texttt{SyGl} switch, Turing ring & 3 & CPU / Colab \\
+        \textbf{Recommended} & \texttt{notebooks/03, 04, 05, 08} & Windkessel/ECG, Hill muscle, gene motifs, wound PDEs & 4 & CPU / Colab \\
+        \textbf{Adv.\ Bridge} & \texttt{Kiwi-challenge/02} & Polyploid Turing, 3D SSI, Tikhonov L-curve, Bloch digital twin & 1 & CPU / Colab \\
+        \textbf{Speculative} & \texttt{notebooks/09} & Consciousness in LLMs (Butlin 2025 + comparator ODE, 21 ROIs) & 1 & CPU / Colab \\
+        \textbf{Optional LLM} & \texttt{00-test-llm}, \texttt{MLX-Bio-Qwen} & Offline-safe Ollama (\texttt{v1}) + Apple Silicon MLX Q\&A \& LoRA & 4 & Local / Colab \\
+        \textbf{Apps \& Extra} & \texttt{Interactive-data-apps}, \texttt{prog4comp} & \texttt{Streamlit}/\texttt{R Shiny} app + 88 Python 3 ODE scripts & 2 + code & CPU \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vspace{0.12cm}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.49\textwidth}
+        \begin{block}{\small Heavy Assets Kept Local (Not Tracked)}
+            \scriptsize
+            Legacy Feb-2026 \texttt{PDFs/}, NotebookLM \texttt{PPTXs/}, unused \texttt{gifs/}, \texttt{llm\_results/} (colon filenames broke Windows \texttt{git clone}!), and the 19.4\,MB psychology CSV are \texttt{.gitignore}d to keep the repo fast and cross-platform.
+        \end{block}
+        \column{0.49\textwidth}
+        \begin{block}{\small Static + Interactive Execution}
+            \scriptsize
+            All runnable notebooks ship with \textbf{static snapshot plots} by default (\texttt{RUN\_INTERACTIVE\_WIDGETS = False}), so they render cleanly on GitHub and \texttt{nbviewer}. Toggle to \texttt{True} locally or in Colab for sliders!
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 5: Excitable Membranes & Tumor Growth (01–02)
+% ---------------------------------------------------------------------
+\begin{frame}{Cellular Biophysics \& Oncology: Notebooks \texttt{01--02}}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \begin{block}{\small \texttt{01-action-potentials.ipynb} (\texttt{Z04})}
+            \scriptsize
+            \textbf{Hodgkin--Huxley (1952) squid giant axon (6.3\,$^\circ$C):}
+            \[
+                C_m \frac{dV}{dt} = I_{\text{ext}} - \bar{g}_{\text{Na}} m^3 h (V - E_{\text{Na}}) - \bar{g}_{\text{K}} n^4 (V - E_{\text{K}}) - g_L (V - E_L)
+            \]
+            \begin{itemize}\setlength\itemsep{2.5pt}
+                \item 4D stiff-adjacent nonlinear ODE: voltage $V(t)$ + gating probabilities $m(t), h(t), n(t) \in [0,1]$.
+                \item \textbf{Refractory period mechanics:} transient $\text{Na}^+$ inactivation ($h \downarrow$) + persistent $\text{K}^+$ conductance ($n \uparrow$) yield \emph{absolute} ($\sim$10\,ms at 6.3\,$^\circ$C) and \emph{relative} refractory windows.
+                \item \textbf{Temperature scaling:} $Q_{10} \approx 3$ links squid 6.3\,$^\circ$C to mammalian 37\,$^\circ$C kinetics ($\sim$2--4\,ms spikes).
+                \item \textbf{Clinical link:} Channelopathies, local anesthetics (lidocaine $\bar{g}_{\text{Na}}$ block), \& cardiac arrhythmia models.
+            \end{itemize}
+        \end{block}
+
+        \column{0.48\textwidth}
+        \begin{block}{\small \texttt{02-tumor-growth.ipynb} (\texttt{Z05--Z06})}
+            \scriptsize
+            \textbf{Classic hierarchy of tumor-volume ODEs:}
+            \begin{itemize}\setlength\itemsep{2pt}
+                \item \textbf{Exponential:} $\dot{N} = r N$ \quad (unconstrained early phase)
+                \item \textbf{Logistic (Verhulst):} $\dot{N} = r N (1 - N/K)$ \quad (symmetric)
+                \item \textbf{Gompertz:} $\dot{N} = r N \ln(K/N)$ \quad (asymmetric slowing)
+            \end{itemize}
+            \vspace{0.12cm}
+            \textbf{Angiogenesis \& spatial invasion:}
+            \begin{itemize}\setlength\itemsep{2.5pt}
+                \item Coupled tumor--vasculature--VEGF dynamics: dynamic carrying capacity $K(t)$ driven by endothelial growth vs.\ anti-angiogenic therapy.
+                \item \textbf{2D reaction--diffusion PDE:} explicit Euler requires the \textbf{CFL stability bound} $D\,\Delta t / \Delta x^2 \le \frac{1}{4}$ (violating it causes numerical blow-up!).
+                \item \textbf{Glioblastoma bridge:} Connects to the \textbf{Team Project} \& \texttt{Lab 4} BraTS 3D volumetry.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.25cm}
+    \centering
+    {\scriptsize\textit{Key takeaway:} Numerical errors (e.g.\ too-large $\Delta t$ or wrong time labels) can masquerade as ``oscillations'' or ``chaos'' --- always check solver stability!}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 6: Hemodynamics, Muscle & Cell Signaling (03–05)
+% ---------------------------------------------------------------------
+\begin{frame}{Organ Mechanics \& Intracellular Networks: Notebooks \texttt{03--05}}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.32\textwidth}
+        \begin{block}{\small \texttt{03} Cardiovascular (\texttt{Z07--Z08})}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item \textbf{Windkessel} (2-/3-elem.\ $R$--$C$--$Z_c$): $C\frac{dP}{dt} + \frac{P}{R} = Q_{\text{in}}(t)$
+                \item Valve-gated systolic ejection ($Q_0$) vs.\ diastolic runoff ($\tau = RC$).
+                \item Synthetic \textbf{ECG (PQRST)} \& arterial BP waveforms (\texttt{Lab 2 B4} link!).
+                \item \textbf{Conceptual:} Poiseuille $R \propto 1/r^4$ \& baroreflex feedback.
+                \item \textit{Clinical:} Stiffening ($C \downarrow \Rightarrow$ wide pulse pressure), $R \uparrow$.
+            \end{itemize}
+        \end{block}
+
+        \column{0.32\textwidth}
+        \begin{block}{\small \texttt{04} Muscle Force (\texttt{Z09})}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item \textbf{Hill (1938):} $(F + a)(v + b) = (F_0 + a)\,b$
+                \item Force--velocity trade-off \& peak mechanical power.
+                \item Isometric force--length overlap + 2-state cross-bridge cycling.
+                \item 2nd-order twitch: \textbf{overdamped} ($\zeta > 1$) relaxation vs.\ tetanus.
+                \item \textbf{CPG motor control:} coupled oscillators for locomotion (2025 refs).
+            \end{itemize}
+        \end{block}
+
+        \column{0.32\textwidth}
+        \begin{block}{\small \texttt{05} Cell Signaling (\texttt{Z10})}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item Central dogma \& custom SVG pathway schematics.
+                \item \textbf{Network motifs} (Milo 2002): autoregulation, FFLs, Hill $n$.
+                \item \textbf{Toggle switch:} mutual repression $\Rightarrow$ \emph{bistable memory}.
+                \item \textbf{Repressilator:} 3-gene ring $\Rightarrow$ limit-cycle oscillations.
+                \item Spatial diffusion PDE ($T{=}10$) \& conceptual MAPK cascades.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.08cm}
+    \begin{block}{\small One Mathematical Grammar Across Scales}
+        \scriptsize
+        Notice the recurring motifs: \textbf{RC low-pass filtering} (membrane \texttt{01}, aorta \texttt{03}, mRNA decay \texttt{05}), \textbf{Hill saturation} (channels, enzyme kinetics, gene switches), and \textbf{bistability / limit cycles} (all-or-none spikes, cell fate, rhythmic gait).
+    \end{block}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 7: Renal Physiology, DCE-MRI & Wound Cybernetics (06–08)
+% ---------------------------------------------------------------------
+\begin{frame}{Renal Filtration, Real 4D DCE-MRI \& Wound Cybernetics: \texttt{06--08}}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.31\textwidth}
+        \begin{block}{\small \texttt{06} Kidney Filtration (\texttt{Z11})}
+            \scriptsize
+            \textbf{Clamped Starling balance:}\\[2pt]
+            $\text{GFR} = K_f \max(0, P_{GC}{-}P_{BS}{-}\pi_{GC})$
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item Physical non-negativity (no back-filtration artifact in shock).
+                \item Afferent vs.\ efferent tone (ACEi / NSAID effects).
+                \item Glucose reabsorption ($T_m$) \& \textbf{CKD-EPI 2021} race-free eGFR.
+            \end{itemize}
+        \end{block}
+
+        \column{0.35\textwidth}
+        \begin{block}{\small \texttt{07} 4D DCE-MRI Kidney (\texttt{Z11, Z13})}
+            \scriptsize
+            \textbf{Real 2005 Capio MRI} ($256{\times}256{\times}20{\times}20$, $\Delta t = 2.508$\,s, oblique coronal):
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item Aortic input $C_b(t) \to$ plasma $C_p(t) = C_b(t)/(1 - \text{Hct})$.
+                \item Fits a \textbf{4-param 2-compartment filtration model (2CFM)} ODE for single-kidney GFR (\texttt{skGFR}, mL/min).
+                \item \textbf{Lesson:} $t_0$ delay or $10\times$ unit bugs wreck \texttt{skGFR} --- always check residuals!
+            \end{itemize}
+        \end{block}
+
+        \column{0.30\textwidth}
+        \begin{block}{\small \texttt{08} Wound Cybernetics (\texttt{Z12})}
+            \scriptsize
+            \textbf{Feedback control of tissue repair:}
+            \begin{itemize}\setlength\itemsep{1.2pt}
+                \item 4 phases: hemostasis $\to$ inflammation $\to$ proliferation $\to$ remodeling.
+                \item \textbf{Bistable ODE:} acute closure \emph{vs.}\ bounded chronic plateau.
+                \item \textbf{Day-25 anti-inflammatory pulse} rescues the stalled wound!
+                \item Fisher--KPP + ECM/GF PDE solved with stiff \textbf{\texttt{BDF}}.
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.08cm}
+    \begin{exampleblock}{\small Biomedical Validation Habit (\texttt{Z13})}
+        \scriptsize
+        Every bug we eliminated in \texttt{06--08} (negative GFR, silent zero AIF from $t_0$ offset, missing $1-\text{Hct}$, unbounded chronic-wound explosion, non-stiff PDE warnings) illustrates a real-world failure mode in published modeling code. \textbf{Plot intermediate curves and verify edge cases!}
+    \end{exampleblock}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 8: Closing the Lab 4 <-> Lab 5 Loop — Kiwi 7T MRI Digital Twin
+% ---------------------------------------------------------------------
+\begin{frame}{Closing the \texttt{Lab 4 $\leftrightarrow$ Lab 5} Loop: Kiwi 7\,T MRI Digital Twin (\texttt{Z14--Z15})}
+    \centering
+    \begin{tikzpicture}[node distance=0.28cm and 0.30cm]
+        \node[smallbox=uibblue]  (l4) {\textbf{Lab 4 (Imaging)}\\Real 2005 7\,T MRI\\128 slices, 98 seeds};
+        \node[smallbox=uibteal]  (n0) [right=of l4] {\textbf{\texttt{00} \& \texttt{00a}}\\Math Rosetta Stone\\+ Multi-Scale Atlas};
+        \node[smallbox=uibamber] (n1) [right=of n0] {\textbf{\texttt{01} Morphogenesis}\\\texttt{SyGl} XY switch +\\Hall ODE + Turing $K{=}33$};
+        \node[smallbox=uibred]   (n2) [right=of n1] {\textbf{\texttt{02} Inverse \& Twin}\\Ploidy, SSI $R{=}1.123$,\\Tikhonov + Bloch MRI};
+        \draw[pipearr] (l4) -- (n0);
+        \draw[pipearr] (n0) -- (n1);
+        \draw[pipearr] (n1) -- (n2);
+        \draw[pipearr, dashed, color=uibred] (n2.south) -- ++(0,-0.32) -| node[pos=0.25, below, font=\tiny, color=uibred] {Synthetic 3D MRI + Rician noise $\to$ Sim-to-Real testing in Lab 4!} (l4.south);
+    \end{tikzpicture}
+
+    \vspace{0.50cm}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.49\textwidth}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \scriptsize
+            \item \textbf{\texttt{00} Visual Math Primer:} Translates $\sum, \int, \frac{dy}{dt}, \nabla^2 c, \arg\min, \mathrm{Re}\,\lambda$ into plain clinical English, 1-line \texttt{NumPy}, and 6 visual toys.
+            \item \textbf{\texttt{00a} Multi-Scale Atlas:} Open-access photography + polarized histology + 7\,T MRI explaining optical vs.\ $T_2$-RARE contrast inversion \& human GI MRI parallels.
+            \item \textbf{\texttt{01} Growth \& Morphogenesis:} \emph{Shy Girl} (\texttt{SyGl}) dioecious XY toggle switch, Hall's 160-day turgor/starch/sugar ODEs $\to$ Bloch $T_2(t)$, 1D ring Turing PDE ($K=33$ locules), 2D paracrine hormone diffusion.
+        \end{itemize}
+
+        \column{0.49\textwidth}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \scriptsize
+            \item \textbf{\texttt{02} Analytical Turing Dispersion:} Dominant wavenumber across $2x / 4x / 6x$ ploidy radii gives \textbf{$35 \to 45 \to 53$ locule modes}.
+            \item \textbf{3D Point-Process Statistics:} Nearest-neighbor repulsion on the 98 Micro-GT seeds yields Clark--Evans / SSI \textbf{$R = 1.123$} ($p = 0.0075$, regular spacing, not CSR!).
+            \item \textbf{Inverse Problems:} Hadamard ill-posedness via SVD decay \& \textbf{Tikhonov L-curve} regularization (Morozov discrepancy).
+            \item \textbf{Two printable PDF guides} in \texttt{Kiwi-challenge/docs/} accompany \texttt{00--02} (zero duplicated MRI bytes!).
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 9: Leading 2026/2027 Modeling Tech — SciML & Interactive Apps
+% ---------------------------------------------------------------------
+\begin{frame}{Leading 2026/2027 Modeling Stack: SciML \& Interactive Apps}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.52\textwidth}
+        \textbf{Scientific Machine Learning (SciML) Beyond Classical \texttt{SciPy}:}
+        \vspace{0.12cm}
+        {\scriptsize\setlength{\tabcolsep}{2pt}
+        \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.40\textwidth} >{\raggedright\arraybackslash}p{0.29\textwidth}@{}}
+            \toprule
+            \textbf{Paradigm} & \textbf{Key Idea} & \textbf{Tooling} \\
+            \midrule
+            \textbf{Classical ODE/PDE} & Explicit physics equations, fast CPU checks & \texttt{scipy.integrate}, \texttt{FEniCSx} \\
+            \textbf{Neural ODEs} & $\frac{d\mathbf{y}}{dt} = f_\theta(\mathbf{y}, t)$ learns unknown vector fields from irregular longitudinal data & \texttt{JAX + Diffrax}, \texttt{torchdiffeq} \\
+            \textbf{PINNs} & Loss $= \mathcal{L}_{\text{data}} + \lambda \mathcal{L}_{\text{PDE}}$ embeds conservation laws & \texttt{DeepXDE}, \texttt{NVIDIA PhysicsNeMo} \\
+            \textbf{Neural Operators} & Learn resolution-invariant PDE solution maps (1000$\times$ faster surrogates) & \texttt{FNO}, \texttt{DeepONet} \\
+            \textbf{AI Virtual Cells} & Perturbation foundation models bridging single-cell omics \& dynamics & Perturb-seq / ODE hybrids \\
+            \bottomrule
+        \end{tabular}
+        }
+
+        \column{0.45\textwidth}
+        \textbf{Turning Models into Interactive Apps:}
+        \vspace{0.12cm}
+        \begin{block}{\small \texttt{Interactive-data-apps/} \& Modern Alternatives}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{2.5pt}
+                \item \textbf{\texttt{Streamlit}} (\texttt{code/app.py}): Pythonic dashboard mirroring \texttt{shiny-app.R} on a multi-lab replication dataset (note: 19.4\,MB CSV downloaded on demand from OSF; paper is CC BY-NC 4.0).
+                \item \textbf{\texttt{Gradio}:} Ideal for instant ML/LLM/imaging demo interfaces (e.g.\ Hugging Face Spaces).
+                \item \textbf{\texttt{marimo} (2025--2027 favorite):} \emph{Reactive} pure-Python notebooks (no hidden out-of-order cell state!), git-friendly diffs, and 1-command deploy as a read-only web app!
+            \end{itemize}
+        \end{block}
+        \vspace{0.10cm}
+        {\scriptsize\textbf{Bonus foundations:} \texttt{prog4comp-SL-HPL-extra/} archives 88 classic Python-3-patched numerical scripts (Linge \& Langtangen, GPL v3.0) + \texttt{Taylor\_exp.ipynb}.}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 10: Local Open-Weight LLMs & Apple Silicon MLX
+% ---------------------------------------------------------------------
+\begin{frame}{Local Open-Weight LLMs \& Apple Silicon \texttt{MLX} (\texttt{Z13})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.56\textwidth}
+        \textbf{VRAM / Unified-Memory Guide (Late 2026 Open Weights, 4-bit):}
+        \vspace{0.12cm}
+        {\scriptsize\setlength{\tabcolsep}{2pt}
+        \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\raggedright\arraybackslash}p{0.22\textwidth}@{}}
+            \toprule
+            \textbf{Machine RAM} & \textbf{Recommended Models} & \textbf{Size (Q4)} & \textbf{Best Role} \\
+            \midrule
+            \textbf{8--16\,GB} & \texttt{Qwen 3 4B/8B}, \texttt{Gemma 3 4B}, \texttt{MedGemma 4B} & $\sim$2.5--5.5\,GB & Fast laptop reasoning, safe teaching default \\
+            \textbf{24--36\,GB} & \texttt{Qwen 3 14B/30B-A3B}, \texttt{Gemma 3 12B}, \texttt{MedGemma 27B*} & $\sim$8--18\,GB & Strong code + equation derivation \\
+            \textbf{64--128\,GB+} & \texttt{Qwen 3 32B/72B}, \texttt{DeepSeek-R1-0528} distills & $\sim$20--45\,GB & Senior colleague + local LoRA fine-tuning \\
+            \textbf{Zero local GPU} & \texttt{chat.uib.no} or Colab \texttt{google.colab.ai} & Cloud & Free student access (no billing setup) \\
+            \bottomrule
+        \end{tabular}
+        }
+        \vspace{0.10cm}
+        {\tiny *Leave $\ge$25--30\% RAM headroom for macOS/KV-cache. Built-in unified-memory guard in \texttt{MLX-Bio-Qwen} prevents 16\,GB Macs from OOMing on 70B/72B weights!}
+
+        \column{0.41\textwidth}
+        \begin{block}{\small \texttt{00-test-llm.ipynb} (Ollama)}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{2pt}
+                \item Runs \textbf{offline-safe} by default (\texttt{RUN\_LIVE\_OLLAMA = False}).
+                \item Sanitizes \texttt{model:tag} $\to$ \texttt{model\_tag} for Windows-safe filenames.
+                \item Uses the portable OpenAI-compatible endpoint \texttt{http://localhost:11434/v1}.
+            \end{itemize}
+        \end{block}
+        \vspace{0.15cm}
+        \begin{block}{\small \texttt{MLX-Bio-Qwen/01--03}}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{2pt}
+                \item Separate \texttt{mlx-bio} env on Apple Silicon (auto-fallback to Colab Gemini).
+                \item Updated \texttt{mlx\_lm} API (\texttt{make\_sampler}, \texttt{python -m mlx\_lm lora --num-layers}).
+                \item \textbf{Privacy benefit:} sensitive biomedical prototypes stay on-device (GDPR!).
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 11: Speculative Capstone — Consciousness in LLMs (09)
+% ---------------------------------------------------------------------
+\begin{frame}{Speculative Capstone: Consciousness Indicators in LLMs (\texttt{09})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.53\textwidth}
+        \textbf{\texttt{09-computational-consciousness-in-LLMs.ipynb}} \textit{(Explicitly framed as scientific hypothesis testing, not dogma!)}
+        \vspace{0.12cm}
+        \begin{itemize}\setlength\itemsep{3pt}
+            \scriptsize
+            \item \textbf{15 evaluation criteria:} 14 theory-derived indicators from \textbf{Butlin et al.\ (2025)} (recurrent processing, Global Workspace, higher-order, agency/embodiment) + \textbf{Gray's Comparator} theory.
+            \item \textbf{Global Workspace \& Comparator ODE:} simulates prediction error, mismatch decay, and behavioral-inhibition switching across 7 sensory/behavioral regimes.
+            \item \textbf{\texttt{nilearn} 3D glass brain:} maps comparator dynamics onto \textbf{21 anatomical ROIs} in MNI space (static multi-regime snapshot + optional sliders).
+            \item \textbf{Mechanistic interpretability:} sparse autoencoders (SAEs) \& Oct 2025--Feb 2026 literature (Berg 2025, Jack Lindsey 2025, Beckmann \& Queloz 2026, Kim 2026).
+        \end{itemize}
+
+        \column{0.44\textwidth}
+        \begin{alertblock}{\small Feeding Next Week: ``AI vs.\ HI'' (26 Feb)}
+            \scriptsize
+            Compare \emph{computational functionalism} with biological skepticism across three questions:
+            \begin{enumerate}\setlength\itemsep{3pt}
+                \item Are transformer self-reports genuine introspection or learned mimicry?
+                \item What is the gap between \textbf{modeling} a biological mechanism (e.g.\ HH spike) and \textbf{instantiating} sentience?
+                \item What ethical asymmetry arises from \emph{false positives} (anthropomorphism in clinics) vs.\ \emph{false negatives}?
+            \end{enumerate}
+        \end{alertblock}
+        \vspace{0.12cm}
+        {\scriptsize\textit{Reminder:} Clear distinction between \textbf{established clinical biophysics} (\texttt{01--08}) and \textbf{open philosophy-of-AI debate} (\texttt{09}).}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 12: 105-Min Live Session Plan, Envs & Toward the Exam
+% ---------------------------------------------------------------------
+\begin{frame}{Live Session Plan (105\,min), Environments \& Toward the Exam}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.56\textwidth}
+        \textbf{Suggested Flow --- Fri 19 Feb 2027 (08:15--10:00, 9a110bp):}
+        \vspace{0.12cm}
+        {\scriptsize\setlength{\tabcolsep}{2pt}
+        \begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.19\textwidth} >{\centering\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}p{0.63\textwidth}@{}}
+            \toprule
+            \textbf{Time} & \textbf{Min} & \textbf{Activity} \\
+            \midrule
+            \texttt{08:15--08:30} & 15 & Walkthrough slides: empirical vs.\ mechanistic vs.\ SciML \\
+            \texttt{08:30--08:50} & 20 & Live ODE/PDE demos: \texttt{01} (HH refractory) \& \texttt{02} (tumor CFL) \\
+            \texttt{08:50--09:05} & 15 & \textit{Break + local env / Colab Q\&A} \\
+            \texttt{09:05--09:25} & 20 & Real data inverse fit: \texttt{07} (4D DCE-MRI 2CFM \texttt{skGFR}) \\
+            \texttt{09:25--09:45} & 20 & \texttt{Kiwi 01--02}: Turing morphogenesis \& synthetic Bloch MRI \\
+            \texttt{09:45--10:00} & 15 & Local LLMs, \texttt{08} wound rescue, \texttt{09} preview $\to$ \emph{``AI vs.\ HI''} \\
+            \bottomrule
+        \end{tabular}
+        }
+
+        \vspace{0.25cm}
+        \begin{block}{\small Two Environments + Zero-Install Colab}
+            \scriptsize
+            \begin{itemize}\setlength\itemsep{1.5pt}
+                \item \textbf{\texttt{bmed365-2027}} (\texttt{uv sync}, Python 3.12): runs \textbf{16 of 19} notebooks + \texttt{app.py} + all 88 \texttt{prog4comp} scripts.
+                \item \textbf{\texttt{mlx-bio}} (optional, Apple Silicon only): runs \texttt{MLX-Bio-Qwen/01--03} locally; Colab uses free Gemini fallback.
+            \end{itemize}
+        \end{block}
+
+        \column{0.41\textwidth}
+        \begin{exampleblock}{\small Centaur / Cyborg Checklist}
+            \scriptsize
+            When asking an AI to write or explain a biomedical model:
+            \begin{itemize}\setlength\itemsep{2pt}
+                \item Verify \textbf{units \& dimensional balance}.
+                \item Test \textbf{edge cases} (zero input, $t{=}0$, $P_{GC} < \pi_{GC}$).
+                \item Check \textbf{solver stability} (CFL / stiff \texttt{BDF}).
+                \item Inspect \textbf{AI-generated citations} (DOIs/PMIDs!).
+                \item Log \textbf{AI Provenance} when submitting work.
+            \end{itemize}
+        \end{exampleblock}
+
+        \vspace{0.18cm}
+        \begin{alertblock}{\small Next: Inspera Home Exam}
+            \scriptsize
+            \textbf{Fri 5 March 2027, 09:00--11:00.}\\
+            Review \texttt{Z01--Z15} alongside all topic decks, Lab 0--5 Beamer walkthroughs, and your \texttt{Your Turn!} reflections!
+        \end{alertblock}
+    \end{columns}
+\end{frame}
+
+\end{document}

@@ -88,12 +88,27 @@ Lab2-DL/notebooks/resources/*_model_history_*
 Lab2-DL/notebooks/resources/latest_*_history.*
 Lab2-DL/notebooks/thebat.npy
 
-# Lab5 DCE-MRI data (downloaded at runtime via gdown)
+# Lab5 DCE-MRI data (downloaded at runtime via gdown) and assets whitelist
 Lab5-Comp-Mod/notebooks/data/
+Lab5-Comp-Mod/notebooks/__MACOSX/
 Lab5-Comp-Mod/notebooks/assets/*
 !Lab5-Comp-Mod/notebooks/assets/william_harvey.jpg
 !Lab5-Comp-Mod/notebooks/assets/windkessel_model.svg
 !Lab5-Comp-Mod/notebooks/assets/kidney_anatomy.png
+!Lab5-Comp-Mod/notebooks/assets/signal_transduction_pathways.svg
+!Lab5-Comp-Mod/notebooks/assets/central_dogma.svg
+!Lab5-Comp-Mod/notebooks/assets/negative_feedback_loop.svg
+
+# Lab5 heavy local exports, Windows-illegal colon outputs & non-MIT / OSF-hosted files
+Lab5-Comp-Mod/PPTXs/
+Lab5-Comp-Mod/PDFs/
+Lab5-Comp-Mod/llm_results/
+Lab5-Comp-Mod/notebooks/gifs/
+Lab5-Comp-Mod/notebooks/09-computational-consciousness-in-LLMs.slides.pdf
+Lab5-Comp-Mod/notebooks/09-computational-consciousness-in-LLMs.slides.html
+Lab5-Comp-Mod/notebooks/plan-09-consciousness-notebook.md
+Lab5-Comp-Mod/Interactive-data-apps/code/prepared-data.csv
+Lab5-Comp-Mod/Interactive-data-apps/assets/vaidis-et-al-2024-a-multilab-replication-of-the-induced-compliance-paradigm-of-cognitive-dissonance.pdf
 
 # Lab5 fine-tuning outputs (LoRA adapters and fused models)
 Lab5-Comp-Mod/**/adapters/

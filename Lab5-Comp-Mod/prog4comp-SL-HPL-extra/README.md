@@ -1,6 +1,14 @@
 # prog4comp-SL-HPL
 
-This directory is derived from https://github.com/slgit/prog4comp_2 (licensed under the GNU General Public License v3.0) beeing source code in python 3.6 associated with the famous book by
+> **Optional Legacy Archive Notice & Third-Party License (`GPL v3.0`)** &nbsp;|&nbsp; *Updated: 2026-12-08 (2027 edition)*
+>
+> This folder is an **optional, supplementary reference archive** of classic scientific-computing Python scripts for biomedicine, medicine, and computational science MSc/PhD students who want extra fundamentals practice (loops, functions, root-finding, ODEs, 1D diffusion).
+>
+> - **Third-Party Source License (`GPL v3.0`):** Derived from Linge & Langtangen, *Programming for Computations – Python* (1st ed. 2016; 2nd ed. 2020, [`slgit/prog4comp_2`](https://github.com/slgit/prog4comp_2)), licensed under the **GNU General Public License v3.0** (see [`./LICENSE`](./LICENSE)) — **distinct from the BMED365-2027 repository's MIT License**.
+> - **Book Text License (`CC BY-NC 4.0`):** The Open Access Springer textbook PDF is licensed under CC BY-NC 4.0.
+> - **Python 3.12 Syntax Status:** All **88/88** scripts in [`./src/`](./src/) have been updated for Python 3 syntax (`print(...)`, `input()`, `time.perf_counter()`, and deprecated Matplotlib `hold()` calls commented out) so every script parses cleanly.
+
+This directory is derived from https://github.com/slgit/prog4comp_2 (licensed under the GNU General Public License v3.0) being source code in python 3.6 associated with the famous book by
 
 #### Svein Linge & the late [Hans Petter Langtangen](http://hpl-memorial.simula.no):<br> "*Programming for Computations - Python: A Gentle Introduction to Numerical Simulations with Python 3.6*"
 
@@ -56,7 +64,7 @@ complex software, avoiding pitfalls, and become a safe user.
 - 2.3 - Numerical Python Arrays [[Quickstart tutorial](https://docs.scipy.org/doc/numpy/user/quickstart.html)]
 - 2.4 - Random Numbers [[throw_2_dice](./src/throw_2_dice.py)]
 - 3.1 - The `for` loop [[average_height](./src/average_height.py)] [[times_tables_4](./src/times_tables_4.py)]
-- 3.2 - The `while` loop [[ball_plot](./src/ball_plot.py)]
+- 3.2 - The `while` loop [[ball_time](./src/ball_time.py)]
 - 3.3 - Branching (`if`, `elif` and `else`)  [[swim_advisor](./src/swim_advisor.py)]
 - 4.1 - Functions: How to Write Them? [[ball_function](./src/ball_function.py)] [[ball_position_xy](./src/ball_position_xy.py)] [[function_as_argument](./src/function_as_argument.py)]
 - 5.3 - Symbolic Computations [[example_symbolic](./src/example_symbolic.py)]
@@ -70,15 +78,22 @@ complex software, avoiding pitfalls, and become a safe user.
 
 ***
 
-**NOTE**: With the course `uv` environment, `NumPy`, `Matplotlib`, and `IPython` are already installed; add `sympy` if needed (`uv run --with sympy python ...`). In the original book, [`Odespy`](https://github.com/thomasantony/odespy/tree/py36/odespy) was also used to demonstrate ready-made ODE solvers.
+### Runtime Dependencies & Legacy Caveats
 
-*) only `NumPy`, `Matplotlib`, `IPython`, and `SymPy` (symbolic mathematics) are required
+With the course `uv` environment (`bmed365-2027`), `NumPy`, `SciPy`, `Matplotlib`, and `IPython` are already installed. Keep the following exceptions in mind when running scripts from [`./src/`](./src/):
 
-***
+- **Legacy / unmaintained Python 2 packages** *(kept for historical reference only — do **not** install into `.venv`)*:
+  - `odespy` (5 scripts — replace with `scipy.integrate.solve_ivp` in modern code): `osc_RK4.py`, `osc_odespy.py`, `osc_odespy_general.py`, `rod_BE.py`, `rod_odespy.py`
+  - `scitools` (1 top-level script + 1 test helper): `Newton_demo.py`, and `Newton.py` *(only inside `_test()`; the `Newton()` function itself is pure Python)*
+  - `PhysicalQuantities` (1 script): `rod_units.py`
+- **Optional `sympy`** *(run without modifying `.venv` via `uv run --with sympy python src/<script>.py`)*:
+  - `MC_double.py`, `example_symbolic.py`, `midpoint_double.py`, `midpoint_triple.py`, `osc_EC_general.py` *(only inside `_test_manufactured_solution()`)*, `test_diffusion_pde_exact_linear.py`
+- **External sample input file `tmp.dat`** *(not bundled in `src/`; create a sample two-column numeric `tmp.dat` first)*:
+  - `file_handling.py`, `file_handling_numpy.py`
+- **Intentional textbook bug demo (Ch. 1.3):**
+  - `ball_angle_first_try.py` deliberately omits `from math import atan, pi` to illustrate `NameError` before introducing imports in `ball_angle.py`.
 
-**SciTools** by HPL et al.<br>
-You will in some cases need `SciTools` (https://github.com/hplgit/scitools) - a Python package containing lots of useful tools for scientific computing in Python.
-This is Python 2.7, so you will need `SciTools3` (https://github.com/onnoeberhard/scitools3) <br> with installion `pip install scitools3` (none of these are maintained or supported).
+*(Background note on **SciTools**: the original textbook referenced `SciTools` (`hplgit/scitools`) and its unofficial port `SciTools3`; both are unmaintained and unsupported on modern Python — please do **not** attempt manual installation into the course `uv` environment.)*
 
 ***
 

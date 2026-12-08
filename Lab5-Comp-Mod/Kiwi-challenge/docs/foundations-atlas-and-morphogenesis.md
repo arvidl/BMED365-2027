@@ -7,7 +7,7 @@
 
 ## Start Here — A Non-Technical Introduction: Big Ideas, Definitions & Visual Intuition
 
-> **Who This Section Is For:** Mathematical models in biology papers often look intimidating because authors show only the finished equations while hiding the physical intuition behind them. Before introducing a single derivative or differential equation, this opening section gives a **plain-English tour** of how we read the kiwifruit's multi-scale anatomy and simulate how living tissue builds a 3D organ — written for biomedicine and health-science master's students with moderate math background.
+> **Who This Section Is For:** Mathematical models in biology papers often look intimidating because authors show only the finished equations while hiding the physical intuition behind them. Before introducing a single derivative or differential equation, this opening section gives a **plain-English tour** of how we read the kiwifruit's multi-scale anatomy and simulate how living tissue builds a 3D organ — written for biomedicine and health-science MSc/PhD students with moderate math background.
 
 ### Why "Mathematize" a Kiwifruit in a Biomedicine Course?
 
@@ -30,7 +30,7 @@ flowchart TB
     end
 
     subgraph B["(B) Bistable Cell-Fate Valleys & Turgor Growth"]
-        B1["One Y-gene nudge (SyGI)<br/>tips flower into Male vs. Female valley"] --> B2["Lockhart viscoplastic expansion:<br/>grows only when pressure > yield<br/>(mild drought cuts volume 42%!)"]
+        B1["One Y-gene nudge (SyGl)<br/>tips flower into Male vs. Female valley"] --> B2["Lockhart viscoplastic expansion:<br/>grows only when pressure > yield<br/>(mild drought cuts volume 43%!)"]
     end
 
     subgraph C["(C) Self-Organizing Chambers (Turing Ring)"]
@@ -49,9 +49,9 @@ flowchart TB
 | **The 5-Step Craft of "Mathematization"** | Never jump straight to giant equations. Climb a ladder one rung at a time: **Algebra** (endpoint size) → **Time ODEs** (growth over days) → **Spatial PDEs** (2D/3D shape). Write every balance sheet in plain English first ("change = in minus out") and keep honest physical units (`mm`, `cm³`, `days`, `MPa`). |
 | **Receptor Saturation & Hill Switch** | Think of **musical chairs on cell receptors**. A gentle curve (exponent `n = 1`) acts like a *dimmer switch*: adding seeds initially grows the fruit rapidly, then saturates once receptors are mostly full (just like clinical drug $E_{\max}$ curves). A steep curve (`n = 3–4`) acts like a *digital light switch* (like oxygen binding hemoglobin, or turning a gene sharply ON/OFF). |
 | **Ordinary Differential Equation (`ODE`)** | A bookkeeping rule for how a quantity changes over time — like an **IV drip into a leaky bucket** ("rate of change = infusion minus clearance"). In Python, simulating an ODE is just stepping forward day-by-day in a loop. |
-| **Bistability & Waddington Valleys** | When a gene reinforces itself (*positive feedback*), the system gains **two deep valleys** separated by a knife-edge hilltop. A tiny nudge from one Y-chromosome gene (*Shy Girl*, `SyGI`, in kiwifruit; `SRY` in human embryos) tips the flower or gonad irreversibly into Male vs. Female fate. |
+| **Bistability & Waddington Valleys** | When a gene reinforces itself (*positive feedback*), the system gains **two deep valleys** separated by a knife-edge hilltop. A tiny nudge from one Y-chromosome gene (*Shy Girl*, `SyGl`, in kiwifruit; `SRY` in human embryos) tips the flower or gonad irreversibly into Male vs. Female fate. |
 | **Viscoplastic Turgor Growth (`Lockhart`)** | A rubber balloon stretches elastically and shrinks back when deflated. Growing cells expand **viscoplastically**: internal water pressure (*turgor*) must push past a stiffness threshold (*yield*) before cell walls stretch permanently — the exact physics behind expanding polycystic kidney (`ADPKD`) cysts and vascular remodeling. |
-| **Osmotic Buffering (Starch → Sugar)** | If a mid-summer berry stored 60 g of loose sugar molecules, osmotic pressure would burst its cells! Instead, it packs carbon into insoluble **starch granules** inside *amyloplasts* (just like human liver cells store glucose as **glycogen**), then cleaves them into sweet soluble sugars right before harvest. |
+| **Osmotic Buffering (Starch → Sugar)** | If a mid-summer `~56 cm³` berry stored `~7.7 g` of loose monomeric hexose molecules instead of insoluble starch, osmotic pressure would jump by `~1.8 MPa` and risk bursting its cells! Instead, it packs carbon into insoluble **starch granules** inside *amyloplasts* (just like human liver cells store glucose as **glycogen**), then cleaves them into sweet soluble sugars right before harvest. |
 | **Optical vs. 7T $T_2$ Spin-Echo Contrast** | Think of water molecules as tiny spinning bells rung by the MRI scanner. In watery jelly (*locular mucilage*), bells ring a long time (bright MRI). In dense fibrous core (*columella*) or woody seed coats (*testa*), bells bump into stiff fibers and fade immediately (dark MRI) — just like glistening white human tendons look dark on clinical $T_2$ MRI. |
 | **The Laplacian ("Compare With Neighbors")** | That upside-down triangle ($\nabla^2$) simply compares a cell's value against the **average of its immediate neighbors**. On a peak, neighbors are lower so diffusion pulls the peak down; in a valley, neighbors are higher so diffusion fills it in. |
 | **Turing Instability (Reaction–Diffusion)** | Alan Turing proved in 1952 that pairing a **slow local activator** ("cheerleader") with a **fast long-range inhibitor** ("firefighter") turns uniform noise into evenly spaced stripes or spots — spacing **33 chambers** in a hexaploid kiwifruit by the same math that spaces **5 fingers** on a human hand. |
@@ -65,7 +65,7 @@ flowchart TB
 | :--- | :--- |
 | **Accessible Science & Landmark Papers** | • **[Guo et al., *Front. Plant Sci.* (2013)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3797463/)** — open-access histological atlas of kiwifruit vascular & carpel anatomy (`PMC3797463`)<br>• **[Richardson et al., *BMC Plant Biol.* (2011)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3261216/)** — standardized `BBCH` growth, starch, and sugar curves (`PMC3261216`)<br>• **[Akagi et al., *The Plant Cell* (2018)](https://doi.org/10.1105/tpc.17.00787)** (*Shy Girl* sex switch) · **[Hall et al., *J. Exp. Bot.* (2013)](https://doi.org/10.1093/jxb/ert317)** (biophysical kiwi growth model)<br>• **[Turing (1952)](https://doi.org/10.1098/rstb.1952.0012)** (chemical morphogenesis) · **[Raspopovic et al., *Science* (2014)](https://doi.org/10.1126/science.1252960)** (human digit Turing network)<br>• **[Wilkinson-Smith et al. (2019)](https://pubmed.ncbi.nlm.nih.gov/30706488/)** & **[Gearry et al. (2023)](https://pubmed.ncbi.nlm.nih.gov/36537785/)** — clinical human gut MRI & Rome IV kiwifruit trials |
 | **Interactive Tutorials & Explainers** | • **[Karl Sims: *Reaction–Diffusion Tutorial*](https://www.karlsims.com/rd.html)** — crystal-clear visual introduction to Turing patterns with animations<br>• **[Quanta Magazine: *Biologists Home In on Turing Patterns*](https://www.quantamagazine.org/biologists-home-in-on-turing-patterns-20130325/)** — non-technical story linking math to embryonic hands and skin<br>• **[MRIQuestions.com: *What is $T_2$ Relaxation?*](https://mriquestions.com/t2-relaxation.html)** — clinician-friendly Q&A explaining spin-echo MRI contrast without heavy physics |
-| **Open-Science Data Portals** | [`Ensembl Plants` (*A. chinensis*)](https://plants.ensembl.org/Actinidia_chinensis/Info/Index) · [`GenBank LC260493.1` (*SyGI*)](https://www.ncbi.nlm.nih.gov/nuccore/LC260493.1) · [`RCSB PDB 2ACT` (Actinidin protease)](https://www.rcsb.org/structure/2ACT) · [`AlphaFold P00785`](https://alphafold.ebi.ac.uk/entry/P00785) |
+| **Open-Science Data Portals** | [`Ensembl Plants` (*A. chinensis*)](https://plants.ensembl.org/Actinidia_chinensis/Info/Index) · [`GenBank LC260493.1` (*SyGl*)](https://www.ncbi.nlm.nih.gov/nuccore/LC260493.1) · [`RCSB PDB 2ACT` (Actinidin protease)](https://www.rcsb.org/structure/2ACT) · [`AlphaFold P00785`](https://alphafold.ebi.ac.uk/entry/P00785) |
 | **Videos & Podcasts** | • **[3Blue1Brown: *Differential Equations Playlist*](https://www.youtube.com/playlist?list=PLZHQObOWTQDNPOjrT6KVlfJuKtYTtzqH6)** — best visual intuition on Earth for ODEs, phase portraits, and PDEs<br>• **[NEJM AI Grand Rounds Podcast](https://ai-podcast.nejm.org/)** — translational discussions on quantitative physiology, imaging, and computational medicine |
 
 ---
@@ -78,12 +78,12 @@ Almost every intimidating equation in computational biomedicine is compact short
 | :--- | :--- | :--- | :--- |
 | $\sum_i x_i$, $\mathbb{E}[x]$ | Total or average across voxels / slices | `np.sum(x)`, `np.mean(x)` | Whole-fruit volume $V_{\text{MRI}}$, mean spacing |
 | $\int x(t)\,dt$ | Area Under the Curve (`AUC`) | `np.trapezoid(x, t)` | Cumulative phloem carbon import |
-| $\frac{x^n}{K^n + x^n}$ | Dimmer ($n=1$) or digital switch ($n\ge 3$) | `x**n / (K**n + x**n)` | Stage 1 size $V(N)$ & Stage 2A `SyGI` switch |
+| $\frac{x^n}{K^n + x^n}$ | Dimmer ($n=1$) or digital switch ($n\ge 3$) | `x**n / (K**n + x**n)` | Stage 1 size $V(N)$ & Stage 2A `SyGl` switch |
 | $\frac{dy}{dt} = \text{In} - \text{Out}$ | Rate of change (Euler update) | `y = y + dt * (k_in - k_out * y)` | Stage 2A sex fate & Stage 2B 160-day growth |
 | $\nabla^2 c$ | Compare cell to immediate neighbors | `c_left + c_right - 2*c_me` | Stage 3A Turing ring & Stage 3B diffusion |
 | $\arg\min_x (\dots)$ | Pick $x$ minimizing error + penalty | `np.linalg.solve(G.T@G + lam*L.T@L, G.T@y)` | Part 2 Tikhonov inverse problem |
 
-> **The "Three Test Numbers" Trick for Reading Any Hill Function (Zero Algebra!):** For $f_{\text{act}}(x) = \frac{x^n}{K^n + x^n}$: plug in $x = 0 \implies 0$ (OFF), $x = K \implies 0.50$ ($K = \text{EC}_{50}$), and $x \gg K \implies 1$ (100% saturated). Exponent $n=1$ gives a smooth graded curve (*seed-count saturation*), whereas $n=3\text{--}4$ snaps abruptly across $x = K$ (*bistable `SyGI` switch*).
+> **The "Three Test Numbers" Trick for Reading Any Hill Function (Zero Algebra!):** For $f_{\text{act}}(x) = \frac{x^n}{K^n + x^n}$: plug in $x = 0 \implies 0$ (OFF), $x = K \implies 0.50$ ($K = \text{EC}_{50}$), and $x \gg K \implies 1$ (100% saturated). Exponent $n=1$ gives a smooth graded curve (*seed-count saturation*), whereas $n=3\text{--}4$ snaps abruptly across $x = K$ (*bistable `SyGl` switch*).
 
 ---
 
@@ -108,7 +108,7 @@ Bridging Lab 4 imaging and Lab 5 modeling requires knowing *what* every bright a
 3. **Phase III (`115–160 DAA`, Harvest):** $\beta$-amylase cleaves starch into soluble glucose, fructose, and sucrose (`6% → 14%` °Brix), sustaining turgor to `86 cm³` while creating crisp `190×` gel-to-seed MRI contrast (**our Feb 2005 scan!**).
 4. **Phase IV (`160–180+ DAA`, Softening):** Autocatalytic ethylene solubilizes cell-wall pectins (firmness drops `80 N → <10 N`) and the cysteine protease **actinidin** ([PDB `2ACT`](https://www.rcsb.org/structure/2ACT), homolog of human lysosomal cathepsins) peaks.
 
-> **Full-Circle Clinical Punchline:** In the Nottingham human gut MRI crossover trial ([Wilkinson-Smith et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30706488/)) and a multicenter Rome IV RCT ([Gearry et al., 2023](https://pubmed.ncbi.nlm.nih.gov/36537785/)), eating green kiwifruit increased small-bowel water trapping and colonic volume measured by clinical $T_1$/$T_2$ abdominal MRI — driven by the **exact same mucilage osmotic water-trapping and $T_2$ physics** modeled inside the berry!
+> **Full-Circle Clinical Punchline:** In the Nottingham human gut MRI crossover trial ([Wilkinson-Smith et al., 2019](https://pubmed.ncbi.nlm.nih.gov/30706488/)) and a multicenter Rome IV RCT ([Gearry et al., 2023](https://pubmed.ncbi.nlm.nih.gov/36537785/)), eating green kiwifruit (`2 fruits twice daily` in *Wilkinson-Smith 2019*; `2 fruits daily` in *Gearry 2023*) increased small-bowel water trapping and improved gut transit and colonic volume measured by clinical $T_1$/$T_2$ abdominal MRI — driven by the **exact same mucilage osmotic water-trapping and $T_2$ physics** modeled inside the berry!
 
 ---
 
@@ -127,7 +127,7 @@ $$V_{\text{fruit}}(N) = V_{\text{basal}} + V_{\max}\,\frac{N}{K_N + N}, \qquad \
 
 $$\frac{dS}{dt} = \alpha_Y I_Y - \delta_S S, \qquad \frac{dC}{dt} = \frac{\beta_{\text{CK}}}{1 + (S/K_S)^n} + \frac{\beta_{\text{auto}}\,C^n}{K_C^n + C^n} - \delta_C C$$
 
-With Hill cooperativity $n = 3$, Y-linked `SyGI` ($S(t)$, *Akagi et al., 2018*) on male vines (`XXXXXY`, $I_Y = 1$) represses cytokinin-driven carpel identity $C(t) \to 0$, whereas on female vines (`XXXXXX`, $I_Y = 0$) positive auto-feedback locks $C(t) \to 2.42$ (explaining DICOM `PatientSex = F`!) — mirroring human embryonic `SRY`/`SOX9` vs. `WNT4`/$\beta$-catenin commitment.
+With Hill cooperativity $n = 3$, Y-linked `SyGl` ($S(t)$, *Akagi et al., 2018*, `PMID: 29626069`; CRISPR-Cas9 knockout yielding hermaphrodites in *Varkonyi-Gasic et al., 2021*, `PMID: 33503269`) on male vines (`XXXXXY`, $I_Y = 1$) represses cytokinin-driven carpel identity $C(t) \to 0$, whereas on female vines (`XXXXXX`, $I_Y = 0$) positive auto-feedback locks $C(t) \to 2.42$ (explaining DICOM `PatientSex = F`!) — mirroring human embryonic `SRY`/`SOX9` vs. `WNT4`/$\beta$-catenin commitment.
 
 ### 3.3 Stage 2B (Coupled ODEs + Bloch $T_2$): Lockhart Expansion & Starch–Sugar Osmosis
 
@@ -136,7 +136,7 @@ $$\frac{dV}{dt} = \phi(t)\,V\,\max\!\big(0,\, P(t) - Y\big), \qquad P(t) = \Psi_
 $$\frac{dM_{\text{starch}}}{dt} = f_{\text{st}}(t)J_{\text{phloem}} - k_{\text{hyd}}(t)M_{\text{starch}}, \qquad \frac{dM_{\text{sugar}}}{dt} = \big(1 - f_{\text{st}}(t)\big)J_{\text{phloem}} + k_{\text{hyd}}(t)M_{\text{starch}} - r_{\text{resp}}M_{\text{sugar}}$$
 
 coupled to $S_{\text{RARE}}(t) \approx \rho\,\exp(-\text{TE}/T_2(t))$ (`TE = 63.9 ms`):
-- Predicts **`86.86 cm³`** at Day 160 ($N = 1{,}440$). Because Lockhart growth scales with *excess* pressure $(P - Y)$ above yield threshold $Y = 0.52\text{ MPa}$, a mild `-0.22 MPa` water deficit (`~18%` of $P$) slashes final volume by **`42%` (`86.9 → 50.0 cm³`)** — analogous to renal `GFR` sensitivity!
+- Predicts **`86.80 cm³`** (`~90.3 g` FW) at Day 160 ($N = 1{,}440$), with physiological peak starch **`7.7 g` (`8.5%` FW @ Day 122)**, Day-160 soluble sugar **`9.8 g` (`10.8%` FW / `~11 °Brix`)**, and turgor pressure **`P(t) = 1.05–1.53 MPa`** (`0.91–1.60 MPa` across regimes). Because Lockhart growth scales with *excess* pressure $(P - Y)$ above yield threshold $Y = 0.52\text{ MPa}$, a mild `-0.10 MPa` water deficit (`~8%` of mean $P \approx 1.20\text{ MPa}$) slashes final volume by **`43%` (`86.8 → 49.2 cm³`)** — analogous to renal `GFR` sensitivity!
 - Reproduces the jump in 7T gel/seed RARE signal contrast from **`1.59×`** at Day 40 to **`190.3×`** at Day 160.
 
 ### 3.4 Stage 3 (Spatial PDEs): 1D Turing Ring (`K = 33`) & 2D Paracrine Canalization
@@ -155,8 +155,9 @@ coupled to $S_{\text{RARE}}(t) \approx \rho\,\exp(-\text{TE}/T_2(t))$ (`TE = 63.
 ```python
 import numpy as np
 
-def step_turing_ring(u: np.ndarray, v: np.ndarray, Du=0.02, Dv=1.0, a=0.1, b=0.9, gamma=280.0, ds=0.1, dt=1e-4):
-    """One explicit periodic-ring step of the 1D Schnakenberg Turing PDE (NB 01 Stage 3A)."""
+def step_turing_ring(u: np.ndarray, v: np.ndarray, Du=0.01, Dv=0.40, a=0.10, b=0.90, gamma=2.23, ds=0.1, dt=0.005):
+    """One explicit periodic-ring step of the 1D Schnakenberg Turing PDE (resolved NB 01 Stage 3A params:
+    q* = 2*pi ≈ 6.28 << Nyquist pi/ds = 31.42, Lambda* = 1.0 = 10*ds, CFL dt <= ds**2 / (2*Dv) = 0.0125)."""
     lap_u = (np.roll(u, -1) + np.roll(u, 1) - 2.0 * u) / (ds ** 2)
     lap_v = (np.roll(v, -1) + np.roll(v, 1) - 2.0 * v) / (ds ** 2)
     u2v = (u * u) * v

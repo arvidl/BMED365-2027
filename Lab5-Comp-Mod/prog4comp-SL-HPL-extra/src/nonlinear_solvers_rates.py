@@ -8,10 +8,10 @@ def dfdx(x):
 
 def print_rates(method, x, x_exact):
     q = ['%.2f' % q_ for q_ in rate(x, x_exact)]
-    print method + ':'
+    print(method + ':')
     for q_ in q:
-        print q_,
-    print
+        print(q_, end=' ')
+    print()
 
 eps = 1e-6
 

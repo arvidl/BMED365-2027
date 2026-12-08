@@ -4,4 +4,4 @@ kappa = PQ('200 W/(m*K)')
 c = PQ('900 J/(K*kg)')
 beta = kappa/(rho*c)
 beta = PQ('%g m**2/s' % beta.getValue())
-print beta
+print(beta)

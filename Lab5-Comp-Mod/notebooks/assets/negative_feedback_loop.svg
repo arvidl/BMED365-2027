@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 240" width="680" height="240" role="img" aria-labelledby="nf-title nf-desc">
+  <title id="nf-title">Transcriptional Negative Feedback Loop</title>
+  <desc id="nf-desc">Schematic of negative autoregulation: an external stimulus drives gene transcription into mRNA and translation into protein P, which feeds back to repress its own gene transcription via the Hill function K^n / (K^n + P^n).</desc>
+  <defs>
+    <marker id="nf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#1F2937"/>
+    </marker>
+    <marker id="nf-deg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#6B7280"/>
+    </marker>
+    <style>
+      .title { font: 700 13.5px "Helvetica Neue", Arial, sans-serif; fill: #111827; }
+      .node-title { font: 700 12.5px "Helvetica Neue", Arial, sans-serif; fill: #FFFFFF; }
+      .node-sub { font: 400 8.8px "Helvetica Neue", Arial, sans-serif; fill: #F9FAFB; }
+      .edge-lbl { font: 600 9.5px "Helvetica Neue", Arial, sans-serif; fill: #374151; }
+      .rate { font: italic 10px Georgia, "Times New Roman", serif; fill: #1F2937; }
+      .rep-lbl { font: 700 10.5px "Helvetica Neue", Arial, sans-serif; fill: #B91C1C; }
+      .rep-eq { font: italic 10.5px Georgia, "Times New Roman", serif; fill: #991B1B; }
+      .footer { font: 500 9.6px "Helvetica Neue", Arial, sans-serif; fill: #4B5563; }
+    </style>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect x="0" y="0" width="680" height="240" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.2"/>
+
+  <!-- Header -->
+  <text x="340" y="25" text-anchor="middle" class="title">Negative Feedback Loop (Transcriptional Autoregulation)</text>
+
+  <!-- Degradation exits upward (keeping bottom clean for feedback arc) -->
+  <line x1="396" y1="80" x2="396" y2="54" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="3.5,2.5" marker-end="url(#nf-deg)"/>
+  <text x="404" y="67" class="rate" fill="#6B7280">γ<tspan dy="2" font-size="7.5">m</tspan><tspan dy="-2"> → ∅</tspan></text>
+
+  <line x1="574" y1="80" x2="574" y2="54" stroke="#6B7280" stroke-width="1.6" stroke-dasharray="3.5,2.5" marker-end="url(#nf-deg)"/>
+  <text x="582" y="67" class="rate" fill="#6B7280">γ<tspan dy="2" font-size="7.5">p</tspan><tspan dy="-2"> → ∅</tspan></text>
+
+  <!-- Node 1: Stimulus -->
+  <rect x="28" y="84" width="102" height="52" rx="26" fill="#E69F00" stroke="#92400E" stroke-width="1.7"/>
+  <text x="79" y="107" text-anchor="middle" class="node-title">Stimulus</text>
+  <text x="79" y="121" text-anchor="middle" class="node-sub">External signal</text>
+
+  <!-- Arrow: Stimulus -> Gene -->
+  <line x1="132" y1="110" x2="171" y2="110" stroke="#1F2937" stroke-width="2.3" marker-end="url(#nf-arrow)"/>
+  <text x="151" y="100" text-anchor="middle" class="edge-lbl">+</text>
+
+  <!-- Node 2: Gene -->
+  <rect x="176" y="82" width="112" height="56" rx="10" fill="#0072B2" stroke="#075985" stroke-width="1.8"/>
+  <!-- Mini promoter TSS elbow -->
+  <path d="M 192 98 L 192 90 L 204 90" fill="none" stroke="#BAE6FD" stroke-width="1.7"/>
+  <path d="M 201 87.5 L 206 90 L 201 92.5" fill="none" stroke="#BAE6FD" stroke-width="1.4"/>
+  <text x="234" y="108" text-anchor="middle" class="node-title">Gene</text>
+  <text x="232" y="124" text-anchor="middle" class="node-sub">Promoter + DNA</text>
+
+  <!-- Arrow: Gene -> mRNA -->
+  <line x1="290" y1="110" x2="337" y2="110" stroke="#1F2937" stroke-width="2.3" marker-end="url(#nf-arrow)"/>
+  <text x="313" y="98" text-anchor="middle" class="edge-lbl">tx</text>
+  <text x="313" y="126" text-anchor="middle" class="rate">k<tspan dy="2" font-size="7.5">tx</tspan><tspan dy="-2">·f(P)</tspan></text>
+
+  <!-- Node 3: mRNA -->
+  <rect x="342" y="82" width="108" height="56" rx="10" fill="#009E73" stroke="#047857" stroke-width="1.8"/>
+  <text x="396" y="108" text-anchor="middle" class="node-title">mRNA</text>
+  <text x="396" y="124" text-anchor="middle" class="node-sub">Transcript</text>
+
+  <!-- Arrow: mRNA -> Protein -->
+  <line x1="452" y1="110" x2="509" y2="110" stroke="#1F2937" stroke-width="2.3" marker-end="url(#nf-arrow)"/>
+  <text x="480" y="98" text-anchor="middle" class="edge-lbl">tl</text>
+  <text x="480" y="126" text-anchor="middle" class="rate">k<tspan dy="2" font-size="7.5">tl</tspan></text>
+
+  <!-- Node 4: Protein (P) -->
+  <rect x="514" y="82" width="120" height="56" rx="10" fill="#D55E00" stroke="#9A3412" stroke-width="1.8"/>
+  <text x="574" y="108" text-anchor="middle" class="node-title">Protein (P)</text>
+  <text x="574" y="124" text-anchor="middle" class="node-sub">Autorepressor</text>
+
+  <!-- Inhibitory negative feedback line (bottom) with bold flat T-bar -->
+  <path d="M 574 140 L 574 176 Q 574 188 562 188 L 244 188 Q 232 188 232 176 L 232 145" fill="none" stroke="#B91C1C" stroke-width="2.6"/>
+  <!-- Flat T-bar (repression symbol ⊣ rotated upward against Gene) -->
+  <line x1="220" y1="145" x2="244" y2="145" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Negative sign badge near T-bar -->
+  <circle cx="212" cy="160" r="8.5" fill="#FEE2E2" stroke="#B91C1C" stroke-width="1.2"/>
+  <text x="212" y="163.5" text-anchor="middle" font-family="Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="700" fill="#B91C1C">−</text>
+
+  <!-- Hill repression pill label on feedback line -->
+  <rect x="282" y="172" width="242" height="31" rx="15.5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="403" y="185" text-anchor="middle" class="rep-lbl">Hill Repression of Transcription</text>
+  <text x="403" y="198" text-anchor="middle" class="rep-eq">f(P) = K<tspan dy="-3" font-size="7.8">n</tspan><tspan dy="3"> / (K</tspan><tspan dy="-3" font-size="7.8">n</tspan><tspan dy="3"> + P</tspan><tspan dy="-3" font-size="7.8">n</tspan><tspan dy="3">)</tspan></text>
+
+  <!-- Bottom summary line -->
+  <text x="340" y="224" text-anchor="middle" class="footer">Maintains homeostasis  •  Accelerates response time  •  Dampens stochastic fluctuations</text>
+</svg>

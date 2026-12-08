@@ -146,7 +146,7 @@
 \section{A Non-Technical Introduction: Big Ideas, Definitions \& Visual Intuition}
 
 \begin{infobox}[Who This Section Is For (Start Here!)]
-Mathematical models in biology papers often look intimidating because authors show only the finished equations while hiding the physical intuition behind them. Before introducing a single derivative or differential equation, this opening section gives a \textbf{plain-English tour} of how we read the kiwifruit's multi-scale anatomy and simulate how living tissue builds a 3D organ --- written for biomedicine and health-science master's students with moderate math background.
+Mathematical models in biology papers often look intimidating because authors show only the finished equations while hiding the physical intuition behind them. Before introducing a single derivative or differential equation, this opening section gives a \textbf{plain-English tour} of how we read the kiwifruit's multi-scale anatomy and simulate how living tissue builds a 3D organ --- written for biomedicine and health-science MSc/PhD students with moderate math background.
 \end{infobox}
 
 \subsection{Why ``Mathematize'' a Kiwifruit in a Biomedicine Course?}
@@ -215,7 +215,7 @@ This is not just botanical trivia. Plants and humans diverged 1.5 billion years 
     \draw[-{Stealth[length=1.4mm]}, thick, color=kiwigreen!85!black] (1.30,1.34) to[bend left=20] (1.75,0.82);
     \node[font=\tiny\bfseries, color=uibred] at (0.55,0.48) {Male};
     \node[font=\tiny\bfseries, color=kiwigreen!75!black] at (1.85,0.48) {Female};
-    \node[font=\tiny, color=gray!80!black] at (1.20,1.60) {\texttt{SyGI} nudge};
+    \node[font=\tiny, color=gray!80!black] at (1.20,1.60) {\texttt{SyGl} nudge};
     \node[below, align=center, font=\tiny] at (1.20,0.28) {\textbf{Toggle switch}\\One gene tips fate\\into two valleys};
 
     % Lockhart pressure gauge
@@ -224,7 +224,7 @@ This is not just botanical trivia. Plants and humans diverged 1.5 billion years 
     \draw[kiwigreen!85!black, very thick] plot[smooth] coordinates {(3.10,0.58) (3.80,0.95) (4.60,1.38) (5.40,1.52) (6.10,1.66) (6.65,1.72)};
     \draw[amberwarn!90!black, thick, dashed] plot[smooth] coordinates {(3.10,0.58) (3.80,0.78) (4.60,0.98) (5.40,1.06) (6.10,1.12) (6.65,1.15)};
     \node[font=\tiny\bfseries, color=kiwigreen!75!black, anchor=west] at (4.15,1.80) {Normal ($87\text{ cm}^3$)};
-    \node[font=\tiny\bfseries, color=amberwarn!85!black, anchor=west] at (4.55,0.82) {Mild drought ($-42\%$)};
+    \node[font=\tiny\bfseries, color=amberwarn!85!black, anchor=west] at (4.55,0.82) {Mild drought ($-43\%$)};
     \node[below, align=center, font=\tiny] at (4.90,0.28) {\textbf{Viscoplastic growth}\\Expands only when pressure $>$ yield};
 \end{scope}
 
@@ -299,9 +299,9 @@ This is not just botanical trivia. Plants and humans diverged 1.5 billion years 
 \textbf{The 5-Step Craft of ``Mathematization''} & Never jump straight to giant equations. Climb a ladder one rung at a time: \textbf{Algebra} (endpoint size) $\to$ \textbf{Time ODEs} (growth over days) $\to$ \textbf{Spatial PDEs} (2D/3D shape). Write every balance sheet in plain English first (``change = in minus out'') and keep honest physical units ($\text{mm}$, $\text{cm}^3$, $\text{days}$, $\text{MPa}$). \\
 \textbf{Receptor Saturation \& Hill Switch} & Think of \textbf{musical chairs on cell receptors}. A gentle curve (exponent $n=1$) acts like a \emph{dimmer switch}: adding seeds initially grows the fruit rapidly, then saturates once receptors are mostly full (just like clinical drug $E_{\max}$ curves). A steep curve ($n=3$--$4$) acts like a \emph{digital light switch} (like oxygen binding hemoglobin, or turning a gene sharply ON/OFF). \\
 \textbf{Ordinary Differential Equation (\texttt{ODE})} & A bookkeeping rule for how a quantity changes over time --- like an \textbf{IV drip into a leaky bucket} (``rate of change = infusion minus clearance''). In Python, simulating an ODE is just stepping forward day-by-day in a loop. \\
-\textbf{Bistability \& Waddington Valleys} & When a gene reinforces itself (\emph{positive feedback}), the system gains \textbf{two deep valleys} separated by a knife-edge hilltop. A tiny nudge from one Y-chromosome gene (\emph{Shy Girl}, \texttt{SyGI}, in kiwifruit; \texttt{SRY} in human embryos) tips the flower or gonad irreversibly into Male vs.\ Female fate. \\
+\textbf{Bistability \& Waddington Valleys} & When a gene reinforces itself (\emph{positive feedback}), the system gains \textbf{two deep valleys} separated by a knife-edge hilltop. A tiny nudge from one Y-chromosome gene (\emph{Shy Girl}, \texttt{SyGl}, in kiwifruit; \texttt{SRY} in human embryos) tips the flower or gonad irreversibly into Male vs.\ Female fate. \\
 \textbf{Viscoplastic Turgor Growth (\texttt{Lockhart})} & A rubber balloon stretches elastically and shrinks back when deflated. Growing cells expand \textbf{viscoplastically}: internal water pressure (\emph{turgor}) must push past a stiffness threshold (\emph{yield}) before cell walls stretch permanently --- the exact physics behind expanding polycystic kidney (\texttt{ADPKD}) cysts and vascular remodeling. \\
-\textbf{Osmotic Buffering (Starch $\to$ Sugar)} & If a mid-summer berry stored 60\,g of loose sugar molecules, osmotic pressure would burst its cells! Instead, it packs carbon into insoluble \textbf{starch granules} inside \emph{amyloplasts} (just like human liver cells store glucose as \textbf{glycogen}), then cleaves them into sweet soluble sugars right before harvest. \\
+\textbf{Osmotic Buffering (Starch $\to$ Sugar)} & If a mid-summer $\sim 56\text{ cm}^3$ berry stored $\sim 7.7\text{ g}$ of loose monomeric hexose instead of insoluble starch, osmotic pressure would jump by $\sim 1.8\text{ MPa}$ and risk bursting its cells! Instead, it packs carbon into insoluble \textbf{starch granules} inside \emph{amyloplasts} (just like human liver cells store glucose as \textbf{glycogen}), then cleaves them into sweet soluble sugars right before harvest. \\
 \textbf{Optical vs.\ 7T $T_2$ Spin-Echo Contrast} & Think of water molecules as tiny spinning bells rung by the MRI scanner. In watery jelly (\emph{locular mucilage}), bells ring a long time (bright MRI). In dense fibrous core (\emph{columella}) or woody seed coats (\emph{testa}), bells bump into stiff fibers and fade immediately (dark MRI) --- just like glistening white human tendons look dark on clinical $T_2$ MRI. \\
 \textbf{The Laplacian (``Compare With Neighbors'')} & That upside-down triangle ($\nabla^2$) simply compares a cell's value against the \textbf{average of its immediate neighbors}. On a peak, neighbors are lower so diffusion pulls the peak down; in a valley, neighbors are higher so diffusion fills it in. \\
 \textbf{Turing Instability (Reaction--Diffusion)} & Alan Turing proved in 1952 that pairing a \textbf{slow local activator} (``cheerleader'') with a \textbf{fast long-range inhibitor} (``firefighter'') turns uniform noise into evenly spaced stripes or spots --- spacing \textbf{33 chambers} in a hexaploid kiwifruit by the same math that spaces \textbf{5 fingers} on a human hand. \\
@@ -338,7 +338,7 @@ $\bullet$ \href{https://www.quantamagazine.org/biologists-home-in-on-turing-patt
 $\bullet$ \href{https://mriquestions.com/t2-relaxation.html}{\textbf{MRIQuestions.com: \emph{What is $T_2$ Relaxation?}}} --- clinician-friendly Q\&A explaining spin-echo MRI contrast without heavy physics. \\
 \textbf{Open-Science Data Portals} &
 \href{https://plants.ensembl.org/Actinidia_chinensis/Info/Index}{\texttt{Ensembl Plants} (\emph{A.\ chinensis})} $\;\cdot\;$
-\href{https://www.ncbi.nlm.nih.gov/nuccore/LC260493.1}{\texttt{GenBank LC260493.1} (\emph{SyGI})} $\;\cdot\;$
+\href{https://www.ncbi.nlm.nih.gov/nuccore/LC260493.1}{\texttt{GenBank LC260493.1} (\emph{SyGl})} $\;\cdot\;$
 \href{https://www.rcsb.org/structure/2ACT}{\texttt{RCSB PDB 2ACT} (Actinidin protease)} $\;\cdot\;$
 \href{https://alphafold.ebi.ac.uk/entry/P00785}{\texttt{AlphaFold P00785}} \\
 \textbf{Videos \& Podcasts} &
@@ -371,7 +371,7 @@ Almost every intimidating equation in computational biomedicine is compact short
 \midrule
 $\sum_i x_i$, $\mathbb{E}[x]$ & Total or average across voxels / slices & \texttt{np.sum(x)}, \texttt{np.mean(x)} & Whole-fruit volume $V_{\text{MRI}}$, mean spacing \\
 $\int x(t)\,dt$ & Area Under the Curve (\texttt{AUC}) & \texttt{np.trapezoid(x, t)} & Cumulative phloem carbon import \\
-$\frac{x^n}{K^n + x^n}$ & Dimmer ($n=1$) or digital switch ($n\ge 3$) & \texttt{x**n / (K**n + x**n)} & Stage~1 size $V(N)$ \& Stage~2A \texttt{SyGI} switch \\
+$\frac{x^n}{K^n + x^n}$ & Dimmer ($n=1$) or digital switch ($n\ge 3$) & \texttt{x**n / (K**n + x**n)} & Stage~1 size $V(N)$ \& Stage~2A \texttt{SyGl} switch \\
 $\frac{dy}{dt} = \text{In} - \text{Out}$ & Rate of change (Euler update) & \texttt{y = y + dt * (k\_in - k\_out * y)} & Stage~2A sex fate \& Stage~2B 160-day growth \\
 $\nabla^2 c$ & Compare cell to immediate neighbors & \texttt{c\_left + c\_right - 2*c\_me} & Stage~3A Turing ring \& Stage~3B diffusion \\
 $\arg\min_x (\dots)$ & Pick $x$ minimizing error + penalty & \texttt{np.linalg.solve(G.T@G + lam*L.T@L, G.T@y)} & Part~2 Tikhonov inverse problem \\
@@ -388,7 +388,7 @@ Whenever you see an activation curve $f_{\text{act}}(x) = \frac{x^n}{K^n + x^n}$
     \item $x = K \implies f_{\text{act}}(K) = \frac{1}{2} = 50\%$ (so $K$ is simply the \textbf{half-maximal concentration} $\text{EC}_{50}$!);
     \item $x \gg K \implies f_{\text{act}}(x) \to 1$ (100\% saturated).
 \end{enumerate}
-Exponent $n=1$ gives a smooth graded curve (\emph{seed-count saturation} in Stage~1), whereas $n=3\text{--}4$ snaps abruptly across $x = K$ (\emph{bistable \texttt{SyGI} switch} in Stage~2A).
+Exponent $n=1$ gives a smooth graded curve (\emph{seed-count saturation} in Stage~1), whereas $n=3\text{--}4$ snaps abruptly across $x = K$ (\emph{bistable \texttt{SyGl} switch} in Stage~2A).
 \end{infobox}
 
 % =====================================================================
@@ -428,7 +428,7 @@ Bridging Lab~4 imaging and Lab~5 modeling requires knowing \emph{what} every bri
 \label{tab:atlas-rosetta}
 \end{table}
 
-\subsection{The Four Physiological Phases (`0--180 DAA`) \& Human Gut MRI Bridge}
+\subsection{The Four Physiological Phases (\texorpdfstring{\texttt{0--180\,DAA}}{0--180 DAA}) \& Human Gut MRI Bridge}
 
 Developmental phenology (\texttt{BBCH} scale \cite{richardson2011}) explains why our February 2005 retail-mature fruit ($\sim 150\text{ DAA}$) was the ideal physical window for Lab~4 segmentation:
 \begin{enumerate}
@@ -439,7 +439,7 @@ Developmental phenology (\texttt{BBCH} scale \cite{richardson2011}) explains why
 \end{enumerate}
 
 \begin{infobox}[Full-Circle Clinical Punchline: From 7T Berry MRI to Human Abdominal MRI]
-In the Nottingham human gut MRI crossover trial (\cite{wilkinsonsmith2019}) and a multicenter Rome~IV RCT (\cite{gearry2023}), eating two green kiwifruits twice daily significantly increased small-bowel water content and colonic volume measured by clinical $T_1$/$T_2$ abdominal MRI. The \textbf{exact same pectic mucilage osmotic water-trapping and $T_2$ relaxation physics} that makes locular gel glow brightest inside our 2005 7\,T berry scan is measured inside the human gastrointestinal tract!
+In the Nottingham human gut MRI crossover trial (\cite{wilkinsonsmith2019}, two green kiwifruits twice daily) and a multicenter Rome~IV RCT (\cite{gearry2023}, two green kiwifruits daily), consuming green kiwifruit significantly increased small-bowel water content, colonic volume, and spontaneous bowel movements measured clinically and by $T_1$/$T_2$ abdominal MRI. The \textbf{exact same pectic mucilage osmotic water-trapping and $T_2$ relaxation physics} that makes locular gel glow brightest inside our 2005 7\,T berry scan is measured inside the human gastrointestinal tract!
 \end{infobox}
 
 % =====================================================================
@@ -460,7 +460,7 @@ Assuming fertilized seeds secrete auxin/cytokinins proportionally to $N$ and bin
 
 \subsection{Stage 2A (ODEs): Bistable \texttt{XY} Floral Sex Switch (\emph{Shy Girl} vs.\ Carpel Fate)}
 
-Every kiwifruit flower starts bisexual. On male vines (\texttt{XXXXXY}, $I_Y = 1$), Y-linked \emph{Shy Girl} (\texttt{SyGI}, $S(t)$ \cite{akagi2018}) represses cytokinin-driven carpel identity $C(t)$ with Hill cooperativity $n=3$; on female vines (\texttt{XXXXXX}, $I_Y = 0$), positive auto-feedback locks $C(t) \to 2.42$ (explaining DICOM \texttt{PatientSex = F}!):
+Every kiwifruit flower starts bisexual. On male vines (\texttt{XXXXXY}, $I_Y = 1$), Y-linked \emph{Shy Girl} (\texttt{SyGl}, $S(t)$ \cite{akagi2018}) represses cytokinin-driven carpel identity $C(t)$ with Hill cooperativity $n=3$; on female vines (\texttt{XXXXXX}, $I_Y = 0$), positive auto-feedback locks $C(t) \to 2.42$ (explaining DICOM \texttt{PatientSex = F}!):
 \begin{equation}
     \frac{dS}{dt} = \alpha_Y I_Y - \delta_S S, \qquad \frac{dC}{dt} = \frac{\beta_{\text{CK}}}{1 + (S/K_S)^n} + \frac{\beta_{\text{auto}}\,C^n}{K_C^n + C^n} - \delta_C C.
 \end{equation}
@@ -477,7 +477,7 @@ Irreversible viscoplastic volume expansion occurs only when hydrostatic turgor p
 \end{equation}
 coupled to transverse spin-echo MRI physics $S_{\text{RARE}}(t) \approx \rho\,\exp\!\big(-\text{TE}/T_2(t)\big)$ at $\text{TE}=63.9\text{ ms}$:
 \begin{itemize}
-    \item \textbf{Volume \& Nonlinear Drought Sensitivity:} Predicts \textbf{$86.86\text{ cm}^3$} at Day~160 ($N=1{,}440$). Because growth depends on \emph{excess} pressure $(P - Y)$, a mild $-0.22\text{ MPa}$ water deficit ($\sim 18\%$ of $P$) slashes final fruit volume by \textbf{$42\%$ ($86.9 \to 50.0\text{ cm}^3$)} --- directly mirroring how a modest arterial pressure drop halts glomerular filtration (\texttt{GFR}) once $P_{\text{GC}}$ approaches $P_{\text{BS}} + \pi_{\text{GC}}$!
+    \item \textbf{Volume, Carbohydrates \& Nonlinear Drought Sensitivity:} Predicts \textbf{$86.80\text{ cm}^3$} ($\sim 90.3\text{ g}$ FW) at Day~160 ($N=1{,}440$), with physiological peak starch \textbf{$7.7\text{ g}$ ($8.5\%$ FW at Day~122)}, Day-160 soluble sugar \textbf{$9.8\text{ g}$ ($10.8\%$ FW / $\sim 11\,^\circ\text{Brix}$)}, and turgor \textbf{$P(t) = 1.05\text{--}1.53\text{ MPa}$} ($0.91\text{--}1.60\text{ MPa}$ across regimes). Because growth depends on \emph{excess} pressure $(P - Y)$, a mild $-0.10\text{ MPa}$ water deficit ($\sim 8\%$ of mean $P \approx 1.20\text{ MPa}$) slashes final fruit volume by \textbf{$43\%$ ($86.8 \to 49.2\text{ cm}^3$)} --- directly mirroring how a modest arterial pressure drop halts glomerular filtration (\texttt{GFR}) once $P_{\text{GC}}$ approaches $P_{\text{BS}} + \pi_{\text{GC}}$!
     \item \textbf{Emergent 7T Contrast:} Gel/seed RARE ratio grows from \textbf{$1.59\times$} at Day~40 (hydrated white ovules) to \textbf{$190.3\times$} at Day~160 (lignified black seeds vs.\ liquefied mucilage).
 \end{itemize}
 
@@ -504,8 +504,9 @@ coupled to transverse spin-echo MRI physics $S_{\text{RARE}}(t) \approx \rho\,\e
 \begin{lstlisting}[style=pybmed]
 import numpy as np
 
-def step_turing_ring(u: np.ndarray, v: np.ndarray, Du=0.02, Dv=1.0, a=0.1, b=0.9, gamma=280.0, ds=0.1, dt=1e-4):
-    """One explicit periodic-ring step of the 1D Schnakenberg Turing PDE (NB 01 Stage 3A)."""
+def step_turing_ring(u: np.ndarray, v: np.ndarray, Du=0.01, Dv=0.40, a=0.10, b=0.90, gamma=2.23, ds=0.1, dt=0.005):
+    """One explicit periodic-ring step of the 1D Schnakenberg Turing PDE (resolved NB 01 Stage 3A params:
+    q* = 2*pi ~= 6.28 << Nyquist pi/ds = 31.42, Lambda* = 1.0 = 10*ds, CFL dt <= ds**2/(2*Dv) = 0.0125)."""
     lap_u = (np.roll(u, -1) + np.roll(u, 1) - 2.0 * u) / (ds ** 2)
     lap_v = (np.roll(v, -1) + np.roll(v, 1) - 2.0 * v) / (ds ** 2)
     u2v = (u * u) * v
@@ -520,10 +521,11 @@ def step_turing_ring(u: np.ndarray, v: np.ndarray, Du=0.02, Dv=1.0, a=0.1, b=0.9
 \begin{thebibliography}{9}
 \scriptsize
 \setlength{\itemsep}{1.5pt}
-    \bibitem{guo2013} Guo X et al. \emph{Anatomical and histological study of kiwifruit vascular and carpel architecture.} \textbf{Frontiers in Plant Science} 4:473 (2013). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3797463/}{PMC3797463}
+    \bibitem{guo2013} Guo X-M, Xiao X, Wang G-X \& Gao R-F. \emph{Vascular anatomy of kiwi fruit and its implications for the origin of carpels.} \textbf{Frontiers in Plant Science} 4:391 (2013). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3797463/}{PMC3797463} / \href{https://pubmed.ncbi.nlm.nih.gov/24137167/}{PMID:24137167}
     \bibitem{richardson2011} Richardson AC et al. \emph{Fruit development of the diploid kiwifruit, Actinidia chinensis `Hort16A'.} \textbf{BMC Plant Biology} 11:182 (2011). \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3261216/}{PMC3261216}
-    \bibitem{pyke1986} Pyke NB \& Alspach PA. \emph{Inter-relationships of fruit weight, seed number and seed weight in kiwifruit.} \textbf{N.Z.\ J.\ Agric.\ Res.} 29:471--476 (1986).
-    \bibitem{akagi2018} Akagi T et al. \emph{A Y-encoded suppressor of feminization arose via lineage-specific duplication of a cytokinin response regulator in kiwifruit.} \textbf{The Plant Cell} 30:780--795 (2018). \href{https://doi.org/10.1105/tpc.17.00787}{doi:10.1105/tpc.17.00787}
+    \bibitem{pyke1986} Pyke NB \& Alspach PA. \emph{Inter-relationships of fruit weight, seed number and seed weight in kiwifruit.} \textbf{N.Z.\ J.\ Agric.\ Sci.} 20:153--156 (1986).
+    \bibitem{akagi2018} Akagi T et al. \emph{A Y-encoded suppressor of feminization arose via lineage-specific duplication of a cytokinin response regulator in kiwifruit.} \textbf{The Plant Cell} 30:780--795 (2018). \href{https://doi.org/10.1105/tpc.17.00787}{doi:10.1105/tpc.17.00787} / \href{https://pubmed.ncbi.nlm.nih.gov/29626069/}{PMID:29626069}
+    \bibitem{varkonyigasic2021} Varkonyi-Gasic E et al. \emph{Mutagenesis of kiwifruit Shy Girl (SyGl) by CRISPR-Cas9 converts male vines into hermaphrodites.} \textbf{New Phytologist} 230:1461--1473 (2021). \href{https://pubmed.ncbi.nlm.nih.gov/33503269/}{PMID:33503269}
     \bibitem{lockhart1965} Lockhart JA. \emph{An analysis of irreversible plant cell elongation.} \textbf{J.\ Theor.\ Biol.} 8:264--275 (1965).
     \bibitem{hall2013} Hall AJ et al. \emph{A biophysical model of kiwifruit (Actinidia deliciosa) berry development.} \textbf{J.\ Exp.\ Bot.} 64:5473--5483 (2013). \href{https://doi.org/10.1093/jxb/ert317}{doi:10.1093/jxb/ert317}
     \bibitem{turing1952} Turing AM. \emph{The chemical basis of morphogenesis.} \textbf{Phil.\ Trans.\ R.\ Soc.\ Lond.\ B} 237:37--72 (1952). \href{https://doi.org/10.1098/rstb.1952.0012}{doi:10.1098/rstb.1952.0012}

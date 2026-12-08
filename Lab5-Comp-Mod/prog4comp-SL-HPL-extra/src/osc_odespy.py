@@ -44,7 +44,7 @@ def compare(odespy_methods,
         p = 6
         m = p*time_intervals_per_period  # no time steps to plot
         plt.plot(t[-m:], u[-m:])
-        plt.hold('on')
+        # plt.hold('on')  # Removed in Matplotlib >= 3.0
         legends.append(solver.name())
         plt.xlabel('t')
     # Plot exact solution too

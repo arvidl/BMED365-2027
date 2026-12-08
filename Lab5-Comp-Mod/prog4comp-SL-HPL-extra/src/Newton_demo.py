@@ -45,7 +45,7 @@ def illustrate_Newton(info, f, df, xmin, xmax):
     for root, value in info:
         a, b = line(root, value, df(root))
         y = a*xvalues + b
-        raw_input('Type CR to continue: ')
+        input('Type CR to continue: ')
         plt.figure()
         plt.plot(xvalues, fvalues, 'r-',
                  [root, root], [ymin, value], 'g-',
@@ -65,7 +65,7 @@ try:
     xmin = float(sys.argv[4])
     xmax = float(sys.argv[5])
 except IndexError:
-    print 'f_formula df_formula x0 xmin max'
+    print('f_formula df_formula x0 xmin max')
     sys.exit(1)
 
 # Clean up all plot files

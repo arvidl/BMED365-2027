@@ -17,9 +17,9 @@ while sqrt(f_eval[[0],[0]]**2 + f_eval[[0],[1]]**2) > error_limit and \
     try:
         x = x - J(float(x[[0],[0]])).I*f(float(x[[0],[0]]),\
                                             float(x[[1],[0]])).T
-        print x, '\n'
+        print(x, '\n')
         f_eval = f(float(x[[0],[0]]), float(x[[1],[0]]))
         no_iterations += 1
     except:
-        print "Error! - Jacobian not invertible for x = ", x
+        print("Error! - Jacobian not invertible for x = ", x)
         sys.exit(1)   # Abort with error

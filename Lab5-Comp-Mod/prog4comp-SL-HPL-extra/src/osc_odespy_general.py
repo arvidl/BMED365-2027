@@ -2,7 +2,7 @@
 
 import odespy
 from matplotlib.pyplot import \
-  plot, savefig, legend, xlabel, figure, title, hold, axis, show
+  plot, savefig, legend, xlabel, figure, title, axis, show
 
 def compare(odespy_methods, f, s, F, m, U_0, V_0, T, dt,
             start_of_plot=0, umin=None, umax=None,
@@ -47,7 +47,7 @@ def compare(odespy_methods, f, s, F, m, U_0, V_0, T, dt,
             plot(t[m:], u[m:], 'b-')  # blue line without markers
         else:
             plot(t[m:], u[m:]) # automatic line marker/color
-        hold('on')
+        # hold('on')  # Removed in Matplotlib >= 3.0
         legends.append(solver.name())
         xlabel('t')
     # Plot exact solution if available

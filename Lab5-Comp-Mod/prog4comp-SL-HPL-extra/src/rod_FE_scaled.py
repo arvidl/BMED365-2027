@@ -41,13 +41,13 @@ U_0 = zeros(N+1)
 U_0[0] = s(0)
 U_0[1:] = 0
 dt = dx**2/(2*beta)
-print 'stability limit:', dt
+print('stability limit:', dt)
 
-t0 = time.clock()
+t0 = time.perf_counter()
 from ode_system_FE import ode_FE
 u, t = ode_FE(rhs, U_0, dt, T=1.2)
-t1 = time.clock()
-print 'CPU time: %.1fs' % (t1 - t0)
+t1 = time.perf_counter()
+print('CPU time: %.1fs' % (t1 - t0))
 
 # Make movie
 import os
@@ -63,7 +63,7 @@ counter = 0
 # Plot each of the first 100 frames, then increase speed by 10x
 change_speed = 100
 for i in range(0, u.shape[0]):
-    print t[i]
+    print(t[i])
     plot = True if i <= change_speed else i % 10 == 0
     lines[0].set_ydata(u[i,:])
     if i > change_speed:

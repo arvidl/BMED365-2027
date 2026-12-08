@@ -12,7 +12,7 @@ for i in range(0, n+1, 1):
     x = a + i*dx
     f_value = f(x)
     if abs(f_value) < eps:
-        print "x: %f , f_value: %f " % (x, f_value)
+        print("x: %f , f_value: %f " % (x, f_value))
 
 x_plot = linspace(a, b, n+1)
 plt.plot(x_plot, f(x_plot), 'b-')

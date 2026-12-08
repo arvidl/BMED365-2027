@@ -39,7 +39,7 @@ U_0 = zeros(N+1)
 U_0[0] = s(0)
 U_0[1:] = 283
 dt = dx**2/(2*beta)
-print 'stability limit:', dt
+print('stability limit:', dt)
 dt *= 100
 
 import odespy
@@ -53,14 +53,14 @@ u, t = solver.solve(time_points)
 # Check how many time steps required by adaptive vs
 # fixed-step methods
 if hasattr(solver, 't_all'):
-    print '# time steps:', len(solver.t_all)
+    print('# time steps:', len(solver.t_all))
     plt.figure()
     plt.plot(array(solver.t_all[1:]) - array(solver.t_all[:-1]))
     plt.title('Evolution of the time step in %s' % solver.__class__.__name__)
     plt.savefig('tmp.png'); plt.savefig('tmp.pdf')
     plt.show()
 else:
-    print '# time steps:', len(t)
+    print('# time steps:', len(t))
 
 # Make movie
 import os
@@ -74,7 +74,7 @@ plt.xlabel('x')
 plt.ylabel('u(x,t)')
 counter = 0
 for i in range(0, u.shape[0]):
-    print t[i]
+    print(t[i])
     lines[0].set_ydata(u[i,:])
     plt.legend(['t=%.3f' % t[i]])
     plt.draw()

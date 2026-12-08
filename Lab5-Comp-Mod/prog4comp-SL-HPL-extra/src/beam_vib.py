@@ -28,8 +28,8 @@ betas = []  # roots
 for beta_L, beta_R in intervals:
     beta, it = bisection(f, beta_L, beta_R, eps=1E-6)
     betas.append(beta)
-    print f(beta)
-print betas
+    print(f(beta))
+print(betas)
 
 # Find corresponding frequencies
 
@@ -44,4 +44,4 @@ A = b*h
 I = b*h**3/12
 
 for beta in betas:
-    print omega(beta, rho, A, E, I)
+    print(omega(beta, rho, A, E, I))

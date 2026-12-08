@@ -1,4 +1,4 @@
-from matplotlib.pyplot import plot, hold, legend, \
+from matplotlib.pyplot import plot, legend, \
      xlabel, ylabel, savefig, title, figure, show
 
 def EulerCromer(f, s, F, m, T, U_0, V_0, dt):
@@ -101,7 +101,7 @@ def _test_manufactured_solution(damping=True):
         # Compare exact and computed curves for this resolution
         figure()
         plot_u(computed_u, t, show=False)
-        hold('on')
+        # hold('on')  # Removed in Matplotlib >= 3.0
         plot(t, exact_u(t), show=True)
         legend(['numerical', 'exact'])
         savefig('tmp_%d.pdf' % n); savefig('tmp_%d.png' % n)

@@ -9,5 +9,5 @@ def f(x):
 a = 0;   b = 1000
 """)
 no_runs = 100000
-print "CPU time (%d runs): %f" % (no_runs, t.timeit(no_runs))
+print("CPU time (%d runs): %f" % (no_runs, t.timeit(no_runs)))
 

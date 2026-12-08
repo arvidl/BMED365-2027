@@ -147,7 +147,7 @@
 \section{A Non-Technical Introduction: Big Ideas, Definitions \& Visual Intuition}
 
 \begin{infobox}[Who This Section Is For (Start Here!)]
-Part~2 tackles four pillars of quantitative computational medicine: \textbf{stability analysis}, \textbf{3D spatial statistics}, \textbf{ill-posed inverse problems}, and \textbf{physics-based Digital Twins}. Before introducing eigenvalues, singular values, or Bloch equations, this opening section translates every idea into plain English and visual intuition --- designed for biomedicine master's students with moderate math background.
+Part~2 tackles four pillars of quantitative computational medicine: \textbf{stability analysis}, \textbf{3D spatial statistics}, \textbf{ill-posed inverse problems}, and \textbf{physics-based Digital Twins}. Before introducing eigenvalues, singular values, or Bloch equations, this opening section translates every idea into plain English and visual intuition --- designed for biomedicine MSc/PhD students with moderate math background.
 \end{infobox}
 
 \subsection{From Forward Simulation to Inverse Detective Work \& Virtual Phantoms}
@@ -220,7 +220,7 @@ In \href{https://github.com/arvidl/BMED365-2027/blob/main/Lab5-Comp-Mod/Kiwi-cha
         \draw[kiwigreen!35, fill=kiwigreen!10] ({2.05+\x},\y) circle (0.19);
         \fill[kiwigreen!85!black] ({2.05+\x},\y) circle (0.055);
     }
-    \node[below, align=center, font=\tiny] at (2.90,0.42) {\textbf{Kiwi seeds}\\Hard-core spacing\\($R = 1.19$, $0.95\text{ mm}$)};
+    \node[below, align=center, font=\tiny] at (2.90,0.42) {\textbf{Kiwi seeds}\\Hard-core spacing\\($R > 1$, $0.95\text{ mm}$)};
 
     % G(r) curve
     \begin{scope}[shift={(4.25,0.52)}]
@@ -293,7 +293,7 @@ In \href{https://github.com/arvidl/BMED365-2027/blob/main/Lab5-Comp-Mod/Kiwi-cha
 \textbf{Polyploid Quantization ($2x \to 4x \to 6x$)} & Because a circle can hold only a \emph{whole integer} number of chambers, enlarging the floral ring via genome duplication ($2x \to 4x \to 6x$) lets the same chemical wavelength fit $22 \to 28 \to 33$ chambers (just as widening an embryonic limb bud adds extra fingers in polydactyly). \\
 \textbf{Spatial Point Process \& Complete Spatial Randomness (\texttt{CSR})} & A statistical framework for analyzing 3D coordinates of discrete objects (seeds, cell nuclei, immune cells). \textbf{\texttt{CSR}} is like \textbf{raindrops on pavement}: totally independent drops actually look surprisingly clumpy, with accidental pairs touching next to empty gaps. \\
 \textbf{Nearest-Neighbor CDF ($G$), Clark--Evans ($R$) \& Ripley's ($\Delta L$)} & Three rulers comparing real points to random raindrops: \textbf{$G(r)$} asks ``what fraction of seeds have a neighbor closer than $r$?'' (a flat dead zone near $r=0$ proves personal space); \textbf{Clark--Evans $R$} compares mean nearest distance to random ($R>1$ = spaced apart, $R<1$ = clustered); \textbf{Ripley's $\Delta L(r)$} scans \emph{every} distance scale simultaneously --- revealing short-range repulsion AND medium-range radial row alignment! \\
-\textbf{Mat\'ern Hard-Core Process} & A generative model for ``commuters in an elevator'': scatter points randomly, but forbid any two points from sitting closer than a physical exclusion radius (e.g., $\sim 0.95\text{ mm}$ for kiwi seeds, or $\sim 9\,\mu\text{m}$ for human lymphocytes). \\
+\textbf{Simple Sequential Inhibition (\texttt{SSI}) vs.\ Mat\'ern Hard-Core} & A generative model for ``commuters in an elevator'': \textbf{\texttt{SSI}} places points sequentially at random, rejecting any candidate closer than an exclusion radius $r_{\text{hc}}$ (e.g., $\sim 0.95\text{ mm}$ for kiwi seeds, or $\sim 9\,\mu\text{m}$ for human lymphocytes); \textbf{Mat\'ern Type~I/II} instead draws a Poisson process first and thins overlapping pairs simultaneously. \\
 \textbf{Forward vs.\ Inverse Problem \& Hadamard Ill-Posedness} & \textbf{Forward:} predicting blurred outer contours from known internal seeds (smooth and stable). \textbf{Inverse:} inferring hidden internal seeds from noisy outer contours --- like \textbf{reading sharp text through frosted glass with a slightly noisy camera}. Because blurring wipes out fine details, inverting it amplifies tiny measurement noise catastrophically (\emph{ill-posed}). \\
 \textbf{Condition Number \& Singular Value Decomposition (\texttt{SVD})} & \textbf{\texttt{SVD}} breaks a blurring matrix into independent patterns sorted from boldest (large singular values) to most blurred-out (tiny singular values). The \textbf{condition number} is the ratio of largest to smallest singular value ($\sim 1.3\times 10^6$ here!) --- measuring how violently noise gets magnified if you divide by those tiny numbers. \\
 \textbf{Tikhonov Regularization, L-Curve \& Morozov Principle} & Adds a \textbf{``smoothness seatbelt''} (tunable weight $\lambda$) that says: \emph{``Fit the outer skin data, but forbid wild jagged spikes inside!''} \textbf{Morozov's discrepancy principle} chooses $\lambda^*$ so the model matches the data only down to the known measurement noise level --- never overfitting noise. \\
@@ -359,9 +359,9 @@ and the winning discrete carpel count on a floral ring of circumference $L(p)$ i
 \rowcolor{uibblue!14}
 \textbf{Taxon / Ploidy Series} & \textbf{Ring Circumference $L(p)$} & \textbf{Fastest Mode $K^*(p)$ [Carpels]} & \textbf{Unstable Modes ($\operatorname{Re}\lambda_k > 0$)} \\
 \midrule
-Diploid $2x$ (\emph{A.\ chinensis}, $2n=58$) & $21.74$ & \textbf{22} & 35 \\
-Tetraploid $4x$ (\emph{A.\ chinensis}, $2n=116$) & $28.29$ & \textbf{28} & 42 \\
-\textbf{Hexaploid $6x$ (\texttt{'Hayward'}, $2n=174$)} & \textbf{33.00} & \textbf{33} (\emph{matches 7T MRI!}) & 40 \\
+Diploid $2x$ (\emph{A.\ chinensis}, $2n=58$) & $21.74$ & \textbf{22} & \textbf{35} ($k \in [10, 44]$) \\
+Tetraploid $4x$ (\emph{A.\ chinensis}, $2n=116$) & $28.29$ & \textbf{28} & \textbf{45} ($k \in [13, 57]$) \\
+\textbf{Hexaploid $6x$ (\texttt{'Hayward'}, $2n=174$)} & \textbf{33.00} & \textbf{33} (\emph{matches 7T MRI!}) & \textbf{53} ($k \in [15, 67]$) \\
 \bottomrule
 \end{tabularx}
 \caption{Analytical Turing mode quantization across \emph{Actinidia} ploidy levels in Notebook~\texttt{02}.}
@@ -376,13 +376,13 @@ Tetraploid $4x$ (\emph{A.\ chinensis}, $2n=116$) & $28.29$ & \textbf{28} & 42 \\
 \section{Module 2 --- 3D Spatial Point-Process Statistics on 98 Curated Micro-GT Seeds}
 \label{sec:point-process}
 
-Within the curated 3D locular domain $\lvert W\rvert = 1{,}099.0\text{ mm}^3$ ($\lambda = 0.0892\text{ seeds/mm}^3$), we test the 98 real 3D seed centroids from Lab~4 against $400$ Monte Carlo \texttt{CSR} realizations inside the exact same curved domain $W$:
+Within the curated 3D locular annulus $W$ ($r/R \in [0.24, 0.62]$, widened from $[0.24, 0.58]$ so all 98/98 seeds fit cleanly inside $W$), we test the 98 real 3D seed centroids from Lab~4 against $400$ Monte Carlo \texttt{CSR} realizations inside the exact same curved domain $W$:
 \begin{equation}
     G(r) = \frac{1}{n}\sum_{i=1}^{n}\mathbb{I}(d_{\text{NN},i} \le r), \qquad R = \frac{\bar{d}_{\text{NN, obs}}}{\mathbb{E}_{\text{CSR}}[\bar{d}_{\text{NN}}\mid W]}, \qquad \Delta L(r) = \left(\frac{3}{4\pi}K_{\text{obs}}(r)\right)^{1/3} - \bar{L}_{\text{CSR}}(r).
 \end{equation}
 \begin{itemize}
-    \item \textbf{Hard-Core Steric Exclusion:} Observed $\min d_{\text{NN}} = \mathbf{0.945\text{ mm}}$ and mean $\bar{d}_{\text{NN}} = \mathbf{1.600\text{ mm}}$ vs.\ \texttt{CSR} expectations $0.372\text{ mm}$ and $1.342\text{ mm}$, yielding \textbf{Clark--Evans $R = 1.192$ ($p = 0.0025$)} --- decisively rejecting spatial randomness! (This exact $0.945\text{ mm}$ floor directly powers Lab~4 Notebook~\texttt{06}'s Mat\'ern hard-core clump splitter $d_{\min}\ge 0.88\text{ mm}$.)
-    \item \textbf{Two-Scale Architecture in $\Delta L(r)$:} At short range ($r \in [0.4, 1.8]\text{ mm}$), $\Delta L(r)$ plunges to $-0.88\text{ mm}$ (steric repulsion); at intermediate range ($r \in [2.3, 4.5]\text{ mm}$), $\Delta L(r)$ climbs \emph{above zero} ($+0.10\text{ mm}$), detecting meso-scale tethering along discrete radial placentae!
+    \item \textbf{Hard-Core Steric Exclusion:} Observed $\min d_{\text{NN}} = \mathbf{0.945\text{ mm}}$ and mean $\bar{d}_{\text{NN}} = \mathbf{1.600\text{ mm}}$ well above \texttt{CSR} expectations, yielding \textbf{Clark--Evans $R = 1.123$} ($p = 0.0075$ on $[0.24, 0.62]$ containing all 98 seeds, vs.\ $1.192$ on $[0.24, 0.58]$; one-sided Monte Carlo tail floor $1/(M+1) = 0.0025$ for $M=400$) --- decisively rejecting spatial randomness! (This exact $0.945\text{ mm}$ floor directly powers Lab~4 Notebook~\texttt{06}'s hard-core clump splitter $d_{\min}\ge 0.88\text{ mm}$ and Notebook~\texttt{07} \texttt{07-kiwi-neurosymbolic-ai.ipynb}!)
+    \item \textbf{Two-Scale Architecture in $\Delta L(r)$:} At short range ($r \in [0.4, 1.8]\text{ mm}$), $\Delta L(r)$ plunges deeply below zero (steric repulsion); at intermediate range ($r \in [2.3, 4.5]\text{ mm}$), $\Delta L(r)$ climbs \emph{above zero} (exact extrema printed by NB~\texttt{02}), detecting meso-scale tethering along discrete radial placentae!
     \item \textbf{Direct \texttt{Lab 4} IMC Tumor--Immune Parallel:} In multiplexed tumor imaging (\texttt{03-imc-intro.ipynb}), the exact same $\Delta L(r)$ signature reveals micro-scale cell-body exclusion ($r < 9\,\mu\text{m}$, $\Delta L < 0$) paired with meso-scale clustering ($r \in [25, 150]\,\mu\text{m}$, $\Delta L \gg 0$) in perivascular cuffs or Tertiary Lymphoid Structures (\texttt{TLS}).
 \end{itemize}
 
@@ -397,7 +397,7 @@ Let $\mathbf{y} = \mathbf{G}\mathbf{x} + \boldsymbol{\varepsilon}$ denote noisy 
     \hat{\mathbf{x}}_{\text{naive}} = \mathbf{x}_{\text{true}} + \sum_{j=1}^{M}\frac{\mathbf{u}_j^\top \boldsymbol{\varepsilon}}{\sigma_j}\mathbf{v}_j, \qquad \hat{\mathbf{x}}_\lambda = \arg\min_{\mathbf{x}}\!\left\{\lVert \mathbf{G}\mathbf{x} - \mathbf{y}\rVert_2^2 + \lambda\lVert \mathbf{L}\mathbf{x}\rVert_2^2\right\} = \big(\mathbf{G}^\top\mathbf{G} + \lambda\mathbf{L}^\top\mathbf{L}\big)^{-1}\mathbf{G}^\top\mathbf{y}.
 \end{equation}
 \begin{itemize}
-    \item \textbf{Catastrophic Naive Blow-Up vs.\ Regularized Recovery:} Under realistic $1\%$ contour noise, $\mathbf{G}^{-1}\mathbf{y}$ explodes to \textbf{$472{,}787.2\%$ relative error}, whereas second-difference Tikhonov regularization tuned by \textbf{Morozov's discrepancy principle} ($\lambda^* = 0.2541$) recovers hidden unilateral seed deficits to \textbf{$5.2\%$ error}!
+    \item \textbf{Catastrophic Naive Blow-Up vs.\ Regularized Recovery:} Under realistic $1\%$ contour noise, $\mathbf{G}^{-1}\mathbf{y}$ explodes to \textbf{$472{,}787.2\%$ relative error}, whereas \textbf{periodic first-difference Tikhonov} regularization tuned by \textbf{Morozov's discrepancy principle} ($\lambda^* = 0.2541$) recovers hidden unilateral seed deficits to \textbf{$5.2\%$ error}!
     \item \textbf{Inference on the 2005 7T Scan:} Inverting our real 2005 equatorial contour yields a flat angular seed index ($0.93\text{--}1.12$), independently confirming uniform $360^\circ$ bee pollination --- directly analogous to clinical \textbf{Electrocardiographic Imaging (\texttt{ECGi})} and \textbf{EEG/MEG source localization}.
 \end{itemize}
 
@@ -407,7 +407,7 @@ Let $\mathbf{y} = \mathbf{G}\mathbf{x} + \boldsymbol{\varepsilon}$ denote noisy 
 \section{Module 4 --- Generative 3D Bloch-MRI Digital Twin (\texttt{Lab 5 $\to$ Lab 4})}
 \label{sec:digital-twin}
 
-To benchmark Lab~4's 3D segmentation pipelines against exact known ground truth ($N_{\text{true}} = 750$ seeds in a $192\times 192\times 88$ 3D phantom), we synthesize tissue signal via the 7\,T Bruker RARE spin-echo Bloch equation ($\text{TR}=18.52\text{ s}$, $\text{TE}=63.9\text{ ms}$) and corrupt complex quadrature $k$-space channels before taking the magnitude (\textbf{Rician noise} \cite{gudbjartsson1995}):
+To benchmark Lab~4's 3D segmentation pipelines against exact known ground truth ($N_{\text{true}} = 750$ seeds in a $192\times 192\times 88$ phantom at $(0.30, 0.30, 0.60)\text{ mm}$ vs.\ real $(0.2344, 0.2344, 0.500)\text{ mm}$), we synthesize tissue signal via the 7\,T Bruker RARE spin-echo Bloch equation ($\text{TR}=18.52\text{ s}$, $\text{TE}=63.9\text{ ms}$) and corrupt complex quadrature $k$-space channels before taking the magnitude (\textbf{Rician noise} \cite{gudbjartsson1995}):
 \begin{align}
     S_{\text{Bloch}}(\mathbf{r}) &= \rho(\mathbf{r})\,\Big(1 - e^{-\text{TR}/T_1(\mathbf{r})}\Big)\,e^{-\text{TE}/T_2(\mathbf{r})}, \\
     I_{\text{MRI}}(\mathbf{r}) &= \sqrt{\big(S_{\text{Bloch}}(\mathbf{r}) + \eta_{\text{Re}}\big)^2 + \eta_{\text{Im}}^2}, \qquad \mathbb{E}[I \mid S\!=\!0] = \sqrt{\tfrac{\pi}{2}}\,\sigma \approx 1.253\,\sigma.
@@ -429,7 +429,7 @@ To benchmark Lab~4's 3D segmentation pipelines against exact known ground truth 
 4.5 & 750 & 768 & 0.953 & 0.976 & \textbf{0.964} & 768 \\
 \bottomrule
 \end{tabularx}
-\caption{Lab~4 3D detector benchmark on our generative 3D Bloch-MRI Digital Twin across SNR levels (Notebook~\texttt{02}).}
+\caption{Lab~4 3D detector benchmark on our generative 3D Bloch-MRI Digital Twin across SNR levels (Notebook~\texttt{02}). The modest $+18$ to $+36$ overshoot in $\widehat{N}_{\text{cal}}$ reflects independent planar ROI cropping (border-jitter); wrap as NIfTI via \texttt{nib.Nifti1Image(vol, np.diag([-0.3, 0.3, 0.6, 1.0]))}.}
 \label{tab:dt-bench}
 \end{table}
 
@@ -452,10 +452,11 @@ Three realistic physical complexities separate our clean first-order Digital Twi
 import numpy as np
 
 def tikhonov_invert(G: np.ndarray, y: np.ndarray, lam: float) -> np.ndarray:
-    """Periodic second-difference Tikhonov inverse solver for y = G @ x + eps (NB 02 Module 3)."""
+    """Periodic first-difference Tikhonov inverse solver for y = G @ x + eps (NB 02 Module 3)."""
     M = G.shape[1]
-    L = np.roll(np.eye(M), -1, axis=1) + np.roll(np.eye(M), 1, axis=1) - 2.0 * np.eye(M)
-    return np.linalg.solve(G.T @ G + lam * (L.T @ L), G.T @ y)
+    dtheta = 2.0 * np.pi / M
+    L_diff = (np.eye(M) - np.roll(np.eye(M), -1, axis=1)) / dtheta
+    return np.linalg.solve(G.T @ G + lam * (L_diff.T @ L_diff), G.T @ y)
 
 def add_rician_noise(S_clean: np.ndarray, sigma: float, rng=np.random.default_rng(42)) -> np.ndarray:
     """Physically authentic quadrature magnitude MRI noise (creates +1.253*sigma dark-voxel floor)."""

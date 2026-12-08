@@ -15,13 +15,13 @@ def T(x, c, N):
     return sum
 
 a = -3; b = 3; maxNoOfTerms = 4
-c = input('Give the parameter c: ')
+c = float(input('Give the parameter c: '))
 xPoints = linspace(a, b, 100)
 
 for i in range(maxNoOfTerms):
     Tapprox = T(xPoints, c, i)
     plt.plot(xPoints, f(xPoints), 'r', xPoints, Tapprox, '--')
     plt.axis([-4.0, 4.0, -2, 15])
-    plt.hold('on')
-plt.hold('off')
+    # plt.hold('on')  # Removed in Matplotlib >= 3.0 (hold is on by default)
+# plt.hold('off')  # Removed in Matplotlib >= 3.0
 plt.show()
