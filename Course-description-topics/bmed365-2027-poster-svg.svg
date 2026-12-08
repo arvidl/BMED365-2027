@@ -210,7 +210,7 @@
     <rect x="59.25" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
     <path d="M59.25 82.20 V82.20 Q59.25 80.00 61.45 80.00 H101.25 Q103.45 80.00 103.45 82.20 V82.20 Z" fill="#00768A"/>
     <text x="81.35" y="88.0" text-anchor="middle" font-size="4.4" font-weight="800" fill="#00768A">90 Notebooks</text>
-    <text x="81.35" y="93.1" text-anchor="middle" font-size="2.5" font-weight="600" fill="#52667A">+ 14 Slide Decks &amp; Companion</text>
+    <text x="81.35" y="93.1" text-anchor="middle" font-size="2.35" font-weight="600" fill="#52667A">+ 14 Topic &amp; 7 Lab Decks</text>
 
     <!-- Card 3 -->
     <rect x="106.5" y="80" width="44.2" height="16.5" rx="2.2" fill="#FFFFFF" stroke="#D8E2EC" stroke-width="0.35"/>
@@ -317,8 +317,8 @@
         <!-- Companion & Cross-Cutting -->
         <circle cx="111.5" cy="166.8" r="1.2" fill="#B07A12"/>
         <text x="114.5" y="167.7"><tspan font-weight="700" fill="#9A680C">Hands-On Course Companion &amp; AI Tools</tspan></text>
-        <text x="114.5" y="171.2" font-size="2.52" fill="#4E6278">Open-access PDF narrative guide with math “Rosetta Stone”,</text>
-        <text x="114.5" y="174.3" font-size="2.52" fill="#4E6278">14 Beamer decks, ChatGPT, Gemini, Claude, Cursor &amp; Antigravity.</text>
+        <text x="114.5" y="171.2" font-size="2.45" fill="#4E6278">Open-access PDF guide (“Rosetta Stone”), 14 topic + 7 lab</text>
+        <text x="114.5" y="174.3" font-size="2.45" fill="#4E6278">walkthrough decks, ChatGPT, Gemini, Claude, Cursor &amp; Antigravity.</text>
 
         <!-- Ethics & Trustworthy AI -->
         <circle cx="111.5" cy="180.0" r="1.2" fill="#AF1C2C"/>

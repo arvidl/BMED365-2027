@@ -524,14 +524,14 @@
             \textbf{Organ, Spatial PDE \& Multi-Scale Biology (Lab 5 \texttt{06--09}):}
             \begin{itemize}\footnotesize
                 \item \textbf{Z11 (\texttt{06--07} Kidney GFR \& DCE-MRI):} Starling hydrostatic/oncotic balance + dynamic contrast tracer pharmacokinetics
-                \item \textbf{Z12 (Systems biology \& multi-scale modeling):} Coupling molecular cascades (\texttt{05}), organ transport (\texttt{06--07}), \textbf{Fisher--KPP wound PDEs} ($\partial_t u = D\nabla^2 u + f(u)$; \texttt{08}), \& 22-ROI comparator neurodynamics (\texttt{09})
+                \item \textbf{Z12 (Systems biology \& multi-scale modeling):} Coupling molecular cascades (\texttt{05}), organ transport (\texttt{06--07}), \textbf{Fisher--KPP wound PDEs} ($\partial_t u = D\nabla^2 u + f(u)$; \texttt{08}), \& 21-ROI comparator neurodynamics (\texttt{09})
             \end{itemize}
         \end{column}
         \begin{column}{0.48\textwidth}
             \textbf{LLMs as Modeling Colleagues (\texttt{MLX-Bio-Qwen}):}
             \begin{itemize}\footnotesize
                 \item Formulate verbal mass/force balance sheets $\to$ dimensional ODE/PDE systems
-                \item Run locally via \textbf{Qwen 2.5 72B (MLX)} on Apple Silicon or \textbf{Gemini 2.5 Flash} in Colab
+                \item Run locally via RAM-tiered \textbf{Qwen~3 / MedGemma / DeepSeek-R1 (MLX)} on Apple Silicon or \textbf{Gemini 2.5 Flash} in Colab
                 \item \textbf{Z13 Validation:} Check physical units, edge regimes, parameter sensitivity, \& real experimental/MRI trajectories
             \end{itemize}
         \end{column}
@@ -547,8 +547,8 @@
             \begin{itemize}\footnotesize
                 \item \textbf{\texttt{00} Visual Math Primer:} Intuition-first Rosetta Stone ($\sum, \frac{dy}{dt}, \nabla^2 c, \arg\min, T_2$/Rician MRI) for biomedicine students
                 \item \textbf{\texttt{00a} Multi-Scale Atlas:} Open histology (\texttt{PMC3797463}), optical vs.\ $T_2$-MRI contrast inversion, \& human GI MRI bridge
-                \item \textbf{\texttt{01} Morphogenesis Ladder:} Hill saturation ($r=0.85$ on MRI), bistable \texttt{XY} switch (\textit{SyGI} $\leftrightarrow$ \texttt{SRY/SOX9}), Lockhart turgor ODEs, \& \textbf{1D Turing Ring PDE} ($K^*=33$ locules $\leftrightarrow$ embryonic digit spacing)
-                \item \textbf{\texttt{02} Point Processes, Inverse \& Digital Twin:} 3D hard-core seed repulsion ($R=1.19$), \textbf{Tikhonov SVD} reconstruction ($\leftrightarrow$ \texttt{ECGi}/EEG), \& \textbf{Generative 3D Bloch-MRI Phantom}
+                \item \textbf{\texttt{01} Morphogenesis Ladder:} Hill saturation ($r=0.85$ on MRI), bistable \texttt{XY} switch (\textit{SyGl} $\leftrightarrow$ \texttt{SRY/SOX9}), Lockhart turgor ODEs, \& \textbf{1D Turing Ring PDE} ($K^*=33$ locules $\leftrightarrow$ embryonic digit spacing)
+                \item \textbf{\texttt{02} Point Processes, Inverse \& Digital Twin:} 3D hard-core seed repulsion ($R=1.123$, $p=0.0075$), \textbf{Tikhonov SVD} reconstruction ($\leftrightarrow$ \texttt{ECGi}/EEG), \& \textbf{Generative 3D Bloch-MRI Phantom}
             \end{itemize}
         \end{column}
         \begin{column}{0.44\textwidth}

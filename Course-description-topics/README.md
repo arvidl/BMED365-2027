@@ -34,6 +34,22 @@ Two editable A4 portrait (`210 × 297 mm`) presentation posters introducing BMED
 | **Y - Computational Imaging** | [Y-ComputationalImaging](./Beamer/Y-ComputationalImaging/) | Computational imaging, 3D segmentation, IMC, MedSAM, and the 7T MRI Kiwi Challenge |
 | **Z - Computational Modeling** | [Z-ComputationalModeling](./Beamer/Z-ComputationalModeling/) | Mechanistic ODE/PDE physiological models, morphogenesis, inverse problems, and MRI Digital Twins |
 
+*(Nine folders — `A`, `B`, `D`, `E`, `F`, `G`, `M`, `N`, `S` — also contain optional nested Norwegian translations; `P`, `T`, `X`, `Y`, `Z` are English-only.)*
+
+## Per-Lab Walkthrough Beamer Decks (7 Decks — 100% Lab Parity)
+
+In addition to the 14 conceptual topic decks above, every lab module includes a concise 16:9 practical walkthrough deck (plus the Day-1 [Kiwi 7T MRI teaser](../Lab4-Comp-Imag/Kiwi-challenge/Beamer/main.pdf)):
+
+| Module | Deck |
+|--------|------|
+| **Quick Start** | [`Lab-QuickStart/Beamer/main.pdf`](../Lab-QuickStart/Beamer/main.pdf) |
+| **Lab 0 — Machine Learning** | [`Lab0-ML/Beamer/main.pdf`](../Lab0-ML/Beamer/main.pdf) |
+| **Lab 1 — Network Science & PSN** | [`Lab1-NetworkSci-PSN/Beamer/main.pdf`](../Lab1-NetworkSci-PSN/Beamer/main.pdf) |
+| **Lab 2 — Deep Learning** | [`Lab2-DL/Beamer/main.pdf`](../Lab2-DL/Beamer/main.pdf) |
+| **Lab 3 — Generative AI & LLMs** | [`Lab3-GenAI-LLM/Beamer/main.pdf`](../Lab3-GenAI-LLM/Beamer/main.pdf) |
+| **Lab 4 — Computational Imaging** | [`Lab4-Comp-Imag/Beamer/main.pdf`](../Lab4-Comp-Imag/Beamer/main.pdf) |
+| **Lab 5 — Computational Modeling** | [`Lab5-Comp-Mod/Beamer/main.pdf`](../Lab5-Comp-Mod/Beamer/main.pdf) |
+
 ## Building the Documents
 
 To compile either LaTeX article (`bmed365-2027-hands-on-companion` or `course-description-and-topics`):
