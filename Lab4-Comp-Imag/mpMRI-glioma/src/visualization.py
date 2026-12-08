@@ -22,14 +22,18 @@ def plot_mri_slice(
     Plot a single slice from a 3D MRI volume in radiological orientation.
     
     Args:
-        volume: 3D numpy array (assumed RAS orientation)
-        slice_idx: Slice index (default: middle slice)
-        axis: Axis for slicing (0=sagittal, 1=coronal, 2=axial)
-        title: Plot title
-        cmap: Colormap
-        figsize: Figure size
-        ax: Existing axes to plot on
-        radiological: If True, display in radiological convention (R on left)
+        volume: 3D numpy array with shape ``(Z, X, Y)`` after Decathlon loading
+                (transposed from NIfTI RAS+ ``(X, Y, Z)``).
+        slice_idx: Slice index (default: middle slice along ``axis``).
+        axis: Axis for slicing ``(Z, X, Y)`` transposed volumes:
+              ``0`` = Axial (Z), ``1`` = Coronal (Y), ``2`` = Sagittal (X).
+              (Default ``2``; pass ``axis=0`` for clinical axial views.)
+        title: Plot title.
+        cmap: Colormap.
+        figsize: Figure size.
+        ax: Existing axes to plot on.
+        radiological: If True, display axial view in radiological convention
+                      (patient's Right on left, Anterior on top).
     
     Returns:
         matplotlib Axes object
@@ -78,16 +82,17 @@ def plot_mri_modalities(
     Plot all MRI modalities side by side.
     
     Args:
-        data: Dictionary with modality names as keys and 3D volumes as values
-        slice_idx: Slice index
-        axis: Slicing axis
-        figsize: Figure size
-        save_path: Optional path to save figure
+        data: Dictionary with modality names as keys and 3D ``(Z, X, Y)`` volumes as values.
+        slice_idx: Slice index (default: middle slice along ``axis``).
+        axis: Slicing axis for ``(Z, X, Y)`` volumes
+              (``0`` = Axial (Z), ``1`` = Coronal (Y), ``2`` = Sagittal (X)).
+        figsize: Figure size.
+        save_path: Optional path to save figure.
     
     Returns:
         matplotlib Figure object
     """
-    modalities = [k for k in ['t1', 't1ce', 't2', 'flair'] if k in data]
+    modalities = [k for k in ['flair', 't1', 't1ce', 't2'] if k in data]
     n_mods = len(modalities)
     
     fig, axes = plt.subplots(1, n_mods, figsize=figsize)
@@ -126,15 +131,19 @@ def plot_segmentation_overlay(
     Plot MRI with segmentation overlay in radiological orientation.
     
     Args:
-        image: 3D MRI volume (assumed RAS orientation)
-        segmentation: 3D segmentation mask
-        slice_idx: Slice index
-        axis: Slicing axis (0=sagittal, 1=coronal, 2=axial)
-        alpha: Overlay transparency
-        title: Plot title
-        figsize: Figure size
-        save_path: Optional path to save figure
-        radiological: If True, display in radiological convention
+        image: 3D MRI volume with shape ``(Z, X, Y)`` after Decathlon loading
+               (transposed from NIfTI RAS+ ``(X, Y, Z)``).
+        segmentation: 3D segmentation mask with matching ``(Z, X, Y)`` shape.
+        slice_idx: Slice index (default: middle slice along ``axis``).
+        axis: Slicing axis for ``(Z, X, Y)`` transposed volumes:
+              ``0`` = Axial (Z), ``1`` = Coronal (Y), ``2`` = Sagittal (X).
+              (Default ``2``; pass ``axis=0`` for clinical axial views.)
+        alpha: Overlay transparency.
+        title: Plot title.
+        figsize: Figure size.
+        save_path: Optional path to save figure.
+        radiological: If True, display axial view in radiological convention
+                      (patient's Right on left, Anterior on top).
     
     Returns:
         matplotlib Figure object

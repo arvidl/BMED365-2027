@@ -7,7 +7,7 @@
 
 ## Start Here — A Non-Technical Introduction: Big Ideas, Definitions & Visual Intuition
 
-> **Who This Section Is For:** The later sections of this guide present equations, PyTorch algorithms, and benchmark tables for four cutting-edge AI families. Before encountering any formal math, this opening section introduces the **clinical motivation**, **plain-English definitions**, and **visual intuition** behind every model and method in the document — designed for biomedicine and life-science master's students with moderate math background.
+> **Who This Section Is For:** The later sections of this guide present equations, PyTorch algorithms, and benchmark tables for four cutting-edge AI families. Before encountering any formal math, this opening section introduces the **clinical motivation**, **plain-English definitions**, and **visual intuition** behind every model and method in the document — designed for biomedicine and life-science MSc/PhD students with moderate math background.
 
 ### Why Look Beyond Standard Deep Learning (`3D U-Net`) and `SAM`?
 
@@ -235,7 +235,7 @@ To make your architectural toolkit complete across `Labs 1–5`, three further f
 
 ## 6. Empirical Benchmark on the 2005 UiB 7T Kiwi MRI
 
-All experiments are executed reproducibly in **[Notebook `06` (`06-kiwi-frontier-ai-paradigms.ipynb`)](../notebooks/06-kiwi-frontier-ai-paradigms.ipynb)** on an Apple MacBook Pro M4 Max (`mps`, `float32`, `PyTorch 2.x`, total notebook runtime `~70 s`) using the exact `80 × 40 × 16` (`52`-seed) held-out test split from Notebooks `04` and `05`.
+All experiments are executed reproducibly in **[Notebook `06` (`06-kiwi-frontier-ai-paradigms.ipynb`)](../notebooks/06-kiwi-frontier-ai-paradigms.ipynb)** on an Apple MacBook Pro M4 Max (`mps`, `float32`, `PyTorch 2.x`, total notebook runtime `~85–90 s`) using the exact `80 × 40 × 16` (`52`-seed) held-out test split from Notebooks `04` and `05`.
 
 ![Frontier Biomedical AI Paradigms on the 2005 UiB 7T Kiwi MRI](../assets/kiwi_frontier_paradigms_benchmark.png)
 
@@ -330,7 +330,7 @@ Connected-component / watershed counting is a **non-local topological functional
 4. Ma J, Li F & Wang B. *U-Mamba: Enhancing Long-range Dependency for Biomedical Image Segmentation.* **arXiv** (2024). [`arXiv:2401.04722`](https://arxiv.org/abs/2401.04722)
 5. Xing Z et al. *SegMamba: Long-range Sequential Modeling Mamba For 3D Medical Image Segmentation.* **MICCAI** (2024). [`arXiv:2401.13560`](https://arxiv.org/abs/2401.13560)
 6. Wu J et al. *MedSegDiff: Medical Image Segmentation with Diffusion Probabilistic Model.* **MIDL / Medical Image Analysis** (2024). [`arXiv:2211.00611`](https://arxiv.org/abs/2211.00611)
-7. Rahman A et al. *Ambiguous Medical Image Segmentation using Diffusion Models (`CIMD`).* **CVPR** (2023). [`arXiv:2302.09868`](https://arxiv.org/abs/2302.09868)
+7. Rahman A et al. *Ambiguous Medical Image Segmentation using Diffusion Models (`CIMD`).* **CVPR** (2023). [`arXiv:2304.04745`](https://arxiv.org/abs/2304.04745)
 8. Liu X, Gong C & Liu Q. *Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow.* **ICLR** (2023). [`arXiv:2209.03003`](https://arxiv.org/abs/2209.03003)
 9. Badreddine S et al. *Logic Tensor Networks.* **Artificial Intelligence** 303:103649 (2022). [`doi:10.1016/j.artint.2021.103649`](https://doi.org/10.1016/j.artint.2021.103649)
 10. Sitzmann V et al. *Implicit Neural Representations with Periodic Activation Functions (`SIREN`).* **NeurIPS** (2020). [`arXiv:2006.09661`](https://arxiv.org/abs/2006.09661)

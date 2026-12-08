@@ -20,17 +20,18 @@ def is_colab() -> bool:
 def get_device(force_cpu_for_3d=False):
     """
     Get the best available device (CUDA, MPS, or CPU).
-    
+
     Args:
         force_cpu_for_3d: If True, returns CPU even if MPS is available.
                           Useful for 3D operations not yet supported on MPS.
-    
+
     Returns:
         torch.device
     """
+    # Enable MPS fallback BEFORE importing PyTorch so unsupported 3D ops fall back cleanly
+    os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
     import torch
-    import os
-    
+
     if torch.cuda.is_available():
         device = torch.device("cuda")
         print(f"Using CUDA: {torch.cuda.get_device_name(0)}")
@@ -39,14 +40,12 @@ def get_device(force_cpu_for_3d=False):
             device = torch.device("cpu")
             print("Using CPU (MPS available but 3D ops not fully supported)")
         else:
-            # Enable MPS fallback for unsupported operations
-            os.environ['PYTORCH_ENABLE_MPS_FALLBACK'] = '1'
             device = torch.device("mps")
             print("Using Apple Silicon MPS (with CPU fallback for unsupported ops)")
     else:
         device = torch.device("cpu")
         print("Using CPU")
-    
+
     return device
 
 
@@ -105,7 +104,7 @@ def download_decathlon_brain_tumor(data_dir: Path, max_samples: int = None) -> P
         Path to the dataset directory
     
     Note:
-        - Download size: ~7.5 GB
+        - Download size: ~7.1 GiB (~7.6 GB)
         - Extracted size: ~16 GB
         - First run will take several minutes
     """
@@ -119,7 +118,7 @@ def download_decathlon_brain_tumor(data_dir: Path, max_samples: int = None) -> P
     print("DOWNLOADING MEDICAL SEGMENTATION DECATHLON - BRAIN TUMOR")
     print("=" * 60)
     print("Dataset: Task01_BrainTumour")
-    print("Size: ~7.5 GB download, ~16 GB extracted")
+    print("Size: ~7.1 GiB (~7.6 GB) download, ~16 GB extracted")
     print("Source: http://medicaldecathlon.com/")
     print("=" * 60)
     
@@ -159,28 +158,30 @@ def download_decathlon_brain_tumor(data_dir: Path, max_samples: int = None) -> P
 def download_brats_subset_github(data_dir: Path) -> Path:
     """
     Download the 50-sample BRATS subset from GitHub Releases.
-    
+
     This provides the same 50 cases (BRATS_001-BRATS_050) as the full
-    Decathlon dataset but downloads only ~1.5 GB instead of ~7.5 GB.
-    
-    The subset is hosted as a GitHub Release asset for reliable access
-    from Google Colab and other environments.
-    
+    Decathlon dataset but downloads only ~460 MB compressed (gzipped NIfTI)
+    instead of ~7.1 GiB (~7.6 GB) for the full archive.
+
+    The subset is hosted as a GitHub Release asset on the public course
+    archive ``arvidl/BMED365-2026`` (tag ``v1.0-data``) and reused by
+    BMED365-2027 so downloads work reliably without duplicating large assets.
+
     The directory structure matches Decathlon format for compatibility:
         brats_subset/Task01_BrainTumour/
             imagesTr/BRATS_001.nii.gz, ..., BRATS_050.nii.gz
             labelsTr/BRATS_001.nii.gz, ..., BRATS_050.nii.gz
-    
+
     Args:
         data_dir: Base directory for data storage (e.g., Path("data"))
-        
+
     Returns:
         Path to the subset directory (contains imagesTr/ and labelsTr/)
-        
+
     Note:
-        - Download size: ~1.5 GB
+        - Download size: ~460 MB (~462 MiB compressed `.nii.gz` files in zip)
         - Cases: BRATS_001 through BRATS_050 (50 total)
-        - Identical to first 50 cases from full Decathlon dataset
+        - Identical to first 50 cases from full Decathlon Task01_BrainTumour
     """
     import urllib.request
     import zipfile
@@ -197,8 +198,8 @@ def download_brats_subset_github(data_dir: Path) -> Path:
         print(f"BRATS subset already exists at {subset_path} ({n_files} cases)")
         return subset_path
     
-    # GitHub Release URL
-    # The release is hosted on the public BMED365-2026 repo for universal access
+    # GitHub Release URL — intentionally points to the public arvidl/BMED365-2026
+    # v1.0-data release asset (reused by BMED365-2027 to avoid duplicate uploads).
     RELEASE_TAG = "v1.0-data"
     REPO = "arvidl/BMED365-2026"
     FILENAME = "brats_subset_50.zip"
@@ -207,9 +208,9 @@ def download_brats_subset_github(data_dir: Path) -> Path:
     print("=" * 60)
     print("DOWNLOADING BRATS SUBSET FROM GITHUB")
     print("=" * 60)
-    print(f"Cases: BRATS_001 to BRATS_050 (50 cases)")
-    print(f"Size: ~1.5 GB (vs 7.5 GB for full Decathlon)")
-    print(f"Source: GitHub Release ({RELEASE_TAG})")
+    print("Cases: BRATS_001 to BRATS_050 (50 cases)")
+    print("Size: ~460 MB compressed (vs ~7.1 GiB for full Decathlon)")
+    print(f"Source: GitHub Release {REPO} ({RELEASE_TAG})")
     print("=" * 60)
     
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -268,49 +269,63 @@ def download_brats_subset_github(data_dir: Path) -> Path:
 
 def load_decathlon_sample(sample_path: Path) -> Dict[str, np.ndarray]:
     """
-    Load a sample from the Medical Segmentation Decathlon brain tumor dataset.
-    
-    The dataset provides 4-channel images (FLAIR, T1w, T1gd, T2w) in a single file.
-    
+    Load a sample from the Medical Segmentation Decathlon ``Task01_BrainTumour`` dataset.
+
+    Channel order (per ``dataset.json``):
+        0: ``FLAIR``, 1: ``T1w``, 2: ``t1gd`` (T1ce), 3: ``T2w``.
+
+    Label conventions (IMPORTANT — differs from raw BraTS!):
+        - **MSD ``Task01_BrainTumour``** (``dataset.json``):
+          ``{0: 'background', 1: 'edema', 2: 'non-enhancing tumor', 3: 'enhancing tumour'}``
+          (Composite BraTS regions: WT = ``{1, 2, 3}``, TC = ``{2, 3}``, ET = ``{3}``.)
+        - **Raw BraTS 2017–2021**:
+          ``{0: 'background', 1: 'NCR/NET', 2: 'ED', 4: 'ET'}``
+          (Label 4 is remapped to 3 here *only* if label 4 is actually present.)
+
     Args:
-        sample_path: Path to the image NIfTI file
-        
+        sample_path: Path to the image NIfTI file (inside ``imagesTr/``).
+
     Returns:
-        Dictionary with 'image' (4, D, H, W), 'seg' (D, H, W), and modality keys
+        Dictionary with ``'image'`` ``(4, D, H, W)`` float32, ``'seg'`` ``(D, H, W)`` uint8,
+        and per-modality float32 views (``'flair'``, ``'t1'``, ``'t1ce'``, ``'t2'``).
     """
     try:
         import nibabel as nib
     except ImportError:
         raise ImportError("nibabel required: pip install nibabel")
-    
-    # Load 4D image (4 modalities stacked)
+
+    sample_path = Path(sample_path)
+
+    # Load 4D image as float32 directly to halve peak RAM vs float64 default
     img = nib.load(sample_path)
-    image_data = img.get_fdata()
-    
-    # Load segmentation (same name but in labelsTr folder)
-    seg_path = str(sample_path).replace("imagesTr", "labelsTr")
-    if Path(seg_path).exists():
+    image_data = img.get_fdata(dtype=np.float32)
+
+    # Load segmentation (same filename inside sibling labelsTr/ folder)
+    seg_path = sample_path.parent.parent / "labelsTr" / sample_path.name
+    if seg_path.exists():
         seg = nib.load(seg_path)
-        seg_data = seg.get_fdata().astype(np.uint8)
-        
-        # BraTS/Decathlon uses non-consecutive labels: 0, 1, 2, 4
-        # Remap to consecutive: 0->0, 1->1, 2->2, 4->3
-        # Label meanings: 0=background, 1=necrotic/non-enhancing, 2=edema, 4->3=enhancing
-        seg_data = np.where(seg_data == 4, 3, seg_data)
+        seg_data = np.rint(seg.get_fdata(dtype=np.float32)).astype(np.uint8)
+
+        # MSD Task01_BrainTumour already uses consecutive labels:
+        #   {0: 'background', 1: 'edema', 2: 'non-enhancing tumor', 3: 'enhancing tumour'}
+        # Only remap 4 -> 3 if a raw BraTS mask containing label 4 is loaded.
+        # (Note: raw BraTS also uses 1=NCR/NET and 2=ED, swapped relative to MSD.)
+        if np.any(seg_data == 4):
+            seg_data = np.where(seg_data == 4, 3, seg_data).astype(np.uint8)
     else:
         seg_data = np.zeros(image_data.shape[:3], dtype=np.uint8)
-    
+
     # Decathlon brain tumor has 4 channels: FLAIR, T1w, T1gd (T1ce), T2w
-    # Transpose from (H, W, D, C) to (C, D, H, W) for PyTorch
+    # Transpose from NIfTI (X, Y, Z, C) to PyTorch (C, Z, X, Y) = (C, D, H, W)
     if image_data.ndim == 4:
         image_data = np.transpose(image_data, (3, 2, 0, 1))
         seg_data = np.transpose(seg_data, (2, 0, 1))
-        
+
         return {
-            'image': image_data.astype(np.float32),  # (4, D, H, W)
+            'image': image_data,     # (4, D, H, W) float32
             'flair': image_data[0],
             't1': image_data[1],
-            't1ce': image_data[2],  # T1 with gadolinium
+            't1ce': image_data[2],   # T1 with gadolinium (T1gd)
             't2': image_data[3],
             'seg': seg_data,
         }
@@ -416,8 +431,8 @@ def _create_synthetic_segmentation(shape: Tuple[int, int, int]) -> np.ndarray:
 
 
 def load_mri_sample(sample_dir: Path) -> Dict[str, np.ndarray]:
-    """Load a single MRI sample with all modalities."""
-    modalities = ['t1', 't1ce', 't2', 'flair', 'seg']
+    """Load a single synthetic MRI sample (MSD channel order: FLAIR, T1w, T1gd, T2w)."""
+    modalities = ['flair', 't1', 't1ce', 't2', 'seg']
     data = {}
     
     for mod in modalities:
@@ -431,25 +446,27 @@ def load_mri_sample(sample_dir: Path) -> Dict[str, np.ndarray]:
 def normalize_volume(volume: np.ndarray, method: str = 'zscore') -> np.ndarray:
     """
     Normalize a 3D volume.
-    
+
     Args:
-        volume: Input volume
-        method: 'zscore' or 'minmax'
-    
+        volume: Input volume (non-negative intensities expected for foreground mask).
+        method: ``'zscore'`` (over voxels ``> 0``) or ``'minmax'``.
+
     Returns:
-        Normalized volume
+        Normalized float32 volume (zeros returned safely if ``mask.sum() == 0``).
     """
     if method == 'zscore':
         mask = volume > 0
+        if mask.sum() == 0:
+            return np.zeros_like(volume, dtype=np.float32)
         mean = volume[mask].mean()
         std = volume[mask].std()
-        normalized = np.where(mask, (volume - mean) / (std + 1e-8), 0)
+        normalized = np.where(mask, (volume - mean) / (std + 1e-8), 0.0)
     elif method == 'minmax':
         vmin, vmax = volume.min(), volume.max()
         normalized = (volume - vmin) / (vmax - vmin + 1e-8)
     else:
         raise ValueError(f"Unknown normalization method: {method}")
-    
+
     return normalized.astype(np.float32)
 
 

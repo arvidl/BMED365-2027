@@ -1,82 +1,23 @@
- We will be using multiparametric magnetic resonance images (mp-MRI) recordings from previous BraTS challenges openly available in the Medical Segmentation Decathlon (MSD) repository (http://medicaldecathlon.com) as `Task01_BrainTumor.tar` (see also https://decathlon-10.grand-challenge.org).
+# Data Notes — `mpMRI-glioma/`
 
+*Last updated: 2026-12-08 (2027 edition)*
 
+Both notebooks in `mpMRI-glioma/` use multiparametric brain tumor MRI from the **Medical Segmentation Decathlon (MSD)** — **`Task01_BrainTumour.tar`** (`~7.09 GB` compressed, 484 labeled training + 266 unlabeled test 4D NIfTI volumes; channels `[FLAIR, T1w, T1gd, T2w]`, labels `{0: background, 1: edema, 2: non-enhancing tumor, 3: enhancing tumour}`).
 
-Some technicalities for downloading data on colab:
-```
-import gdown
-import shutil
-import os
+- **Portal:** [Medical Segmentation Decathlon](https://decathlon-10.grand-challenge.org/) (Simpson et al., 2019; Antonelli et al., *Nat Commun* 2022)
+- **Fast 50-case subset (`01_medical_imaging.ipynb`):** Downloaded automatically in Colab (or when `DATA_SOURCE = "github_subset"`) from the public course release **`arvidl/BMED365-2026`** (`v1.0-data/brats_subset_50.zip`).
+- **Full dataset (`1-BRATS-3D-fastMONAI-extended.ipynb`):** Downloaded automatically via MONAI's `DecathlonDataset(task="Task01_BrainTumour", download=True)`.
+
+> **Git Hygiene:** Raw MSD volumes (`Task01_BrainTumour*`, `decathlon_brain/`, `brats_subset/`) and large legacy 2024 `fastMONAI` model checkpoints (`models/braintumor-model-*.pth`, `*.pkl`) are **git-ignored** in the root `.gitignore` so cloning the repository stays lightweight. Small demo outputs (`results/braintumor/BRATS_634.nii.gz` and `pred_BRATS_634.nii.gz`) remain tracked for quick Freeview/ITK-SNAP inspection.
+
+## Colab Quick Check (Modern Syntax)
+
+```python
 import sys
-```
-
-```
-# This is a quick check of whether the notebook is currently 
-# running on Google Colaboratory or on Kaggle, 
-# as that makes some difference for the code below.
-
-try:
-    import colab
-    colab=True
-except:
-    colab=False
-
-import os
-kaggle = os.environ.get('KAGGLE_KERNEL_RUN_TYPE', '')
-
-#Install `fastMONAI` if notebook is running on Google Colab or on Kaggle
-if (colab or kaggle):
-    %pip install fastMONAI
-    if colab:
-        from fastMONAI.utils import print_colab_gpu_info
-        print_colab_gpu_info()
-else:
-    print('Running locally')
-```
-
-Download `assets.zip` file if ./assets does not exist (as when running in Colab)
-
-
-```
-if os.path.isdir('./assets') == False:
-    
-    ## Download assets.zip from Google Drive (My Drive -> BMED365 -> Lab1-mpMRI-glioblastoma -> assets.zip)
-    # OLD: https://drive.google.com/file/d/1yYoQZR8jSyL1_23wimkMDHQv3cGC8TWN/view?usp=share_link
-    # https://drive.google.com/file/d/1uF32YcNp1DveTqmEg4ao6INTJWv0WkXA/view?usp=sharing
-    
-    file_id = '1uF32YcNp1DveTqmEg4ao6INTJWv0WkXA'
-    url = 'https://drive.google.com/uc?id=%s' % file_id
-    output = './assets.zip'
-    #gdown.download(url, output, quiet=False)
-    !gdown "1uF32YcNp1DveTqmEg4ao6INTJWv0WkXA&confirm=t"
-    
-    ## Unzip the assets.zip file into `./assets`
-    shutil.unpack_archive(output, '.')
-    
-    ## Delete the `assets.zip` file
-    os.remove(output)
-else:
-    print(f'./assets  exists already and will not be overwritten!')
-```
-Download data.zip file if ./data does not exist (as when running in Colab)
-```
-if os.path.isdir('./data') == False:
-    
-    ## Download data.zip from Google Drive  (My Drive -> BMED365 -> Lab1-mpMRI-glioblastoma -> data.zip)
-    # https://drive.google.com/file/d/1y3OvRNthpDdllo--L3WHYXTsjb6H87FT/view?usp=sharing
-    # OLD: https://drive.google.com/file/d/1mKbERWG09Ni5UpnYhLlcebKfxeVu_Y2c/view?usp=share_link
-    
-    file_id = '1y3OvRNthpDdllo--L3WHYXTsjb6H87FT'
-    url = 'https://drive.google.com/uc?id=%s' % file_id
-    output = './data.zip'
-    #gdown.download(url, output, quiet=False)
-    !gdown "1y3OvRNthpDdllo--L3WHYXTsjb6H87FT&confirm=t"
-    
-    ## Unzip the data.zip file into `./data`
-    shutil.unpack_archive(output, '.')
-    
-    ## Delete the `data.zip` file
-    os.remove(output)
-else:
-    print(f'./data  exists already and will not be overwritten!')
+IN_COLAB = "google.colab" in sys.modules
+if IN_COLAB:
+    # Install fastMONAI only when running 1-BRATS-3D-fastMONAI-extended.ipynb:
+    # %pip install -q fastMONAI
+    import torch
+    print("CUDA available:", torch.cuda.is_available())
 ```

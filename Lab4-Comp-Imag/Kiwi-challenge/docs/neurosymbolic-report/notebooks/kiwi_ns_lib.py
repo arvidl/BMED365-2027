@@ -1,7 +1,7 @@
 """kiwi_ns_lib.py — Shared PyTorch & Quantitative Imaging Library for the BMED365
 Differentiable Neurosymbolic AI Technical Report ('Thesis + Code' Package).
 
-All 5 companion notebooks in `docs/neurosymbolic-report/notebooks/` import this
+All six companion notebooks (00–05) in `docs/neurosymbolic-report/notebooks/` import this
 module (or download it automatically from GitHub `main` when run in Google Colab),
 ensuring zero code drift between experiments, figures, tables, and LaTeX prose.
 """
@@ -11,6 +11,7 @@ import json
 import math
 import time
 import urllib.request
+import warnings
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -70,10 +71,27 @@ def resolve_kiwi_file(rel_path: str) -> Path:
 
 
 def resolve_report_dirs() -> tuple[Path, Path]:
-    """Return (figures_dir, results_dir) for the neurosymbolic-report package."""
-    here = Path.cwd()
-    for base in [here / "..", here, here / "Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report"]:
-        if (base / "notebooks").exists() or base.name == "neurosymbolic-report":
+    """Return (figures_dir, results_dir) for the neurosymbolic-report package.
+
+    Checks specifically for ``notebooks/kiwi_ns_lib.py`` so that launching from
+    ``Kiwi-challenge/`` (which has its own sibling ``notebooks/`` directory)
+    does not misresolve outputs into ``Kiwi-challenge/{figures,results}``.
+    """
+    here = Path.cwd().resolve()
+    candidates: list[Path] = []
+    lib_parent = Path(__file__).resolve().parent.parent
+    candidates.append(lib_parent)
+    for root in (here, *here.parents):
+        candidates.extend([
+            root,
+            root / "docs" / "neurosymbolic-report",
+            root / "Kiwi-challenge" / "docs" / "neurosymbolic-report",
+            root / "Lab4-Comp-Imag" / "Kiwi-challenge" / "docs" / "neurosymbolic-report",
+        ])
+        if (root / ".git").exists() or (root / "pyproject.toml").exists():
+            break
+    for base in candidates:
+        if (base / "notebooks" / "kiwi_ns_lib.py").exists():
             figs = (base / "figures").resolve()
             res = (base / "results").resolve()
             figs.mkdir(parents=True, exist_ok=True)
@@ -176,11 +194,28 @@ def load_kiwi_dataset(gt_nii_override: str | Path | None = None) -> KiwiDataset:
     the shared silver standard in `data/kiwi_micro_gt_labels.nii.gz`.
     """
     nii_path = resolve_kiwi_file("data/kiwi_20050217191129_131073_RARE_high_res_axial.nii.gz")
-    gt_nii_path = (
-        Path(gt_nii_override).expanduser().resolve()
-        if gt_nii_override is not None
-        else resolve_kiwi_file("data/kiwi_micro_gt_labels.nii.gz")
-    )
+    if gt_nii_override is not None:
+        raw_gt = Path(gt_nii_override).expanduser()
+        if raw_gt.is_absolute() or raw_gt.exists():
+            gt_nii_path = raw_gt.resolve()
+            if not gt_nii_path.exists():
+                raise FileNotFoundError(f"gt_nii_override not found: {gt_nii_path}")
+        else:
+            gt_nii_path = None
+            cwd_resolved = Path.cwd().resolve()
+            for parent in (cwd_resolved, *cwd_resolved.parents):
+                cand = parent / raw_gt
+                if cand.exists():
+                    gt_nii_path = cand.resolve()
+                    break
+                if (parent / ".git").exists() or (parent / "pyproject.toml").exists():
+                    break
+            if gt_nii_path is None:
+                raise FileNotFoundError(
+                    f"gt_nii_override not found relative to cwd ({cwd_resolved}) or any parent up to repo root: {gt_nii_override}"
+                )
+    else:
+        gt_nii_path = resolve_kiwi_file("data/kiwi_micro_gt_labels.nii.gz")
     gt_json_path = resolve_kiwi_file("data/kiwi_micro_gt_roi.json")
 
     nii_img = nib.load(str(nii_path))
@@ -524,7 +559,16 @@ def train_neurosymbolic_variant(
     seed: int = 2027,
     use_columella_neg: bool = True,
 ) -> tuple[nn.Module, dict[str, list[float]], float]:
-    """Train one controlled variant with CosineAnnealingLR and exact seed determinism."""
+    """Train one controlled variant with CosineAnnealingLR and exact seed determinism.
+
+    Note
+    ----
+    ``ssl_backbone`` is loaded **only** when ``mode`` is ``'additive_gps'`` or
+    ``'coupled_gps'`` (3-channel encoder warm-start). When ``mode`` is
+    ``'baseline'`` or ``'coordconv_inorm'`` (6-channel input), any passed
+    ``ssl_backbone`` is intentionally ignored to match the archived ablation
+    protocol (a ``UserWarning`` is emitted so callers are explicitly alerted).
+    """
     torch.manual_seed(seed)
     np.random.seed(seed)
     t0 = time.perf_counter()
@@ -536,9 +580,21 @@ def train_neurosymbolic_variant(
     y_dist = torch.from_numpy(train_dist_np[None, None]).to(device)
 
     if mode == "baseline":
+        if ssl_backbone is not None:
+            warnings.warn(
+                "ssl_backbone is ignored when mode='baseline' (only loaded for 'additive_gps' and 'coupled_gps', matching the archived ablation).",
+                UserWarning,
+                stacklevel=2,
+            )
         model = MultiTaskUNet3D(in_ch=3, base_ch=16).to(device)
         opt = torch.optim.AdamW(model.parameters(), lr=3.2e-3, weight_decay=1e-4)
     elif mode == "coordconv_inorm":
+        if ssl_backbone is not None:
+            warnings.warn(
+                "ssl_backbone is ignored when mode='coordconv_inorm' (6-channel input; only loaded for 'additive_gps' and 'coupled_gps', matching the archived ablation).",
+                UserWarning,
+                stacklevel=2,
+            )
         model = MultiTaskUNet3D(in_ch=6, base_ch=16).to(device)
         opt = torch.optim.AdamW(model.parameters(), lr=3.2e-3, weight_decay=1e-4)
     elif mode == "additive_gps":
@@ -793,8 +849,19 @@ def run_test_and_whole_fruit(
     r_override: np.ndarray | None = None,
     pole_override: np.ndarray | None = None,
     do_whole_fruit: bool = True,
+    include_anterior_tile: bool = True,
 ) -> dict:
-    """Evaluate strictly on held-out Test Wedge (unmasked) and optionally full 128-slice berry."""
+    """Evaluate strictly on held-out Test Wedge (unmasked) and optionally full 128-slice berry.
+
+    Parameters
+    ----------
+    include_anterior_tile : bool, default True
+        When True, whole-fruit tiling sweeps ``y0 in [16, 56, 96, 136, 176, 216]``
+        so the full interval ``y in [16, 256)`` is evaluated. Pass ``False`` to
+        reproduce the exact legacy 5-tile grid ``[16, 56, 96, 136, 176]`` used by
+        the archived 2026 IMRAD report JSONs, which omitted ``y in [216, 256)``
+        (~62,069 outer-rind tissue voxels, ~3.0% of the berry, with zero seeds affected).
+    """
     x_te, g_te = [
         t.to(device)
         for t in make_3ch_and_gps(ds, ds.rx0, ds.rx1, ds.ry0 + ds.split_y, ds.ry1, ds.rz0, ds.rz1, r_override, pole_override)
@@ -819,9 +886,10 @@ def run_test_and_whole_fruit(
 
     prob_wf = np.zeros(ds.vol.shape, dtype=np.float32)
     dist_wf = np.zeros(ds.vol.shape, dtype=np.float32)
+    y_tiles = [16, 56, 96, 136, 176, 216] if include_anterior_tile else [16, 56, 96, 136, 176]
     with torch.no_grad():
         for x0 in [16, 96, 176]:
-            for y0 in [16, 56, 96, 136, 176]:
+            for y0 in y_tiles:
                 for z0 in range(0, 128, 16):
                     if ds.fruit_mask[x0 : x0 + 80, y0 : y0 + 40, z0 : z0 + 16].sum() < 100:
                         continue

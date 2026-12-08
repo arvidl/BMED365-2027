@@ -5,7 +5,7 @@ Neural network model architectures for medical AI applications.
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from typing import Tuple, Optional
+from typing import Dict, Tuple, Optional
 
 
 class ConvBlock(nn.Module):
@@ -33,7 +33,7 @@ class UNet3D(nn.Module):
     Biomedical Image Segmentation", MICCAI 2015.
     
     Args:
-        in_channels: Number of input channels (e.g., 4 for T1, T1ce, T2, FLAIR)
+        in_channels: Number of input channels (e.g., 4 for FLAIR, T1w, T1gd, T2w in MSD)
         out_channels: Number of output channels (segmentation classes)
         base_features: Base number of features (doubled at each level)
         depth: Number of encoder/decoder levels
@@ -303,32 +303,140 @@ class DiceLoss(nn.Module):
             dice_scores.append(dice)
         
         if not dice_scores:
-            return torch.tensor(0.0, device=pred.device)
+            return (pred * 0.0).sum()
         
         mean_dice = torch.stack(dice_scores).mean()
         return 1 - mean_dice
 
 
 def compute_dice_score(
-    pred: torch.Tensor,
-    target: torch.Tensor,
-    smooth: float = 1e-5
+    pred,
+    target,
+    smooth: float = 1e-5,
+    num_classes: Optional[int] = None,
+    include_background: bool = False,
 ) -> float:
     """
-    Compute Dice score for evaluation.
-    
+    Compute mean foreground Dice score for binary or multi-class segmentation.
+
+    Unlike naive voxel accuracy ``(pred == target).mean()`` (which is inflated by
+    ~98-99% background in brain MRI), this function computes the Sørensen-Dice
+    coefficient per foreground class (``1..C-1`` for multi-class, or ``> 0`` for
+    binary) and averages across classes present in either ``pred`` or ``target``
+    (skipping classes absent in both).
+
     Args:
-        pred: Predicted segmentation (B, ...)
-        target: Ground truth segmentation (B, ...)
-        smooth: Smoothing factor
-    
+        pred: Predicted class indices ``(...,)`` or logits ``(B, C, ...)``
+              (``torch.Tensor`` or ``numpy.ndarray``).
+        target: Ground truth class indices ``(...,)``
+                (``torch.Tensor`` or ``numpy.ndarray``).
+        smooth: Smoothing constant added to numerator and denominator.
+        num_classes: Optional total class count ``C`` (including background).
+                     If ``None``, inferred from ``max(pred, target)``.
+        include_background: If ``True``, include class 0 in the average.
+
     Returns:
-        Mean Dice score
+        Mean foreground Dice score as a Python ``float`` (returns ``1.0`` if
+        no evaluated class is present in either ``pred`` or ``target``).
     """
-    pred = pred.flatten()
-    target = target.flatten()
-    
-    intersection = (pred == target).float().sum()
-    dice = (2 * intersection + smooth) / (pred.numel() + target.numel() + smooth)
-    
-    return dice.item()
+    if not isinstance(pred, torch.Tensor):
+        pred = torch.as_tensor(pred)
+    if not isinstance(target, torch.Tensor):
+        target = torch.as_tensor(target)
+
+    if pred.ndim == target.ndim + 1:
+        if num_classes is None:
+            num_classes = int(pred.shape[1])
+        pred = pred.argmax(dim=1)
+
+    pred = pred.long().reshape(-1)
+    target = target.long().reshape(-1)
+
+    if pred.numel() == 0:
+        return 1.0
+
+    start_class = 0 if include_background else 1
+    if num_classes is None:
+        max_label = int(max(pred.max().item(), target.max().item()))
+        if max_label <= 1:
+            # Binary foreground (> 0)
+            classes = range(start_class, 2)
+        else:
+            classes = range(start_class, max_label + 1)
+    else:
+        classes = range(start_class, max(start_class + 1, int(num_classes)))
+
+    dice_scores = []
+    for c in classes:
+        pred_c = (pred == c)
+        target_c = (target == c)
+        denom = float(pred_c.sum().item() + target_c.sum().item())
+        if denom == 0.0:
+            # Skip classes completely absent in both prediction and ground truth
+            continue
+        inter = float((pred_c & target_c).sum().item())
+        dice_scores.append((2.0 * inter + smooth) / (denom + smooth))
+
+    if not dice_scores:
+        return 1.0
+
+    return float(sum(dice_scores) / len(dice_scores))
+
+
+def compute_brats_composite_dice(
+    pred,
+    target,
+    smooth: float = 1e-5,
+    empty_value: float = float("nan"),
+) -> Dict[str, float]:
+    """
+    Compute standard BraTS composite-region Dice scores using **MSD** label numbering.
+
+    MSD ``Task01_BrainTumour`` label definitions (``dataset.json``):
+        - ``0``: background
+        - ``1``: edema (peritumoral ED / SNFH)
+        - ``2``: non-enhancing / necrotic tumor core (NCR/NET)
+        - ``3``: enhancing tumour (ET)
+
+    Composite nested regions returned:
+        - ``WT`` (Whole Tumor): ``1 ∪ 2 ∪ 3`` (``label > 0``)
+        - ``TC`` (Tumor Core): ``2 ∪ 3``
+        - ``ET`` (Enhancing Tumor): ``3``
+
+    Args:
+        pred: Predicted class indices (or logits ``(B, C, ...)``).
+        target: Ground truth class indices.
+        smooth: Smoothing constant.
+        empty_value: Value returned when a region is absent in both ``pred`` and
+                     ``target`` (default ``nan`` so ``nanmean``/pandas skip it;
+                     pass ``1.0`` for BraTS challenge empty-mask scoring).
+
+    Returns:
+        Dictionary ``{'WT': float, 'TC': float, 'ET': float}``.
+    """
+    if not isinstance(pred, torch.Tensor):
+        pred = torch.as_tensor(pred)
+    if not isinstance(target, torch.Tensor):
+        target = torch.as_tensor(target)
+
+    if pred.ndim == target.ndim + 1:
+        pred = pred.argmax(dim=1)
+
+    pred = pred.long().reshape(-1)
+    target = target.long().reshape(-1)
+
+    regions = {
+        "WT": (pred > 0, target > 0),
+        "TC": ((pred == 2) | (pred == 3), (target == 2) | (target == 3)),
+        "ET": (pred == 3, target == 3),
+    }
+
+    out: Dict[str, float] = {}
+    for name, (p_mask, t_mask) in regions.items():
+        denom = float(p_mask.sum().item() + t_mask.sum().item())
+        if denom == 0.0:
+            out[name] = float(empty_value)
+        else:
+            inter = float((p_mask & t_mask).sum().item())
+            out[name] = float((2.0 * inter + smooth) / (denom + smooth))
+    return out

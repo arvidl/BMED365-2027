@@ -146,7 +146,7 @@
 \section{A Non-Technical Introduction: Big Ideas, Definitions \& Visual Intuition}
 
 \begin{infobox}[Who This Section Is For (Start Here!)]
-The later sections of this guide present equations, PyTorch algorithms, and benchmark tables for four cutting-edge AI families. Before encountering any formal math, this opening section introduces the \textbf{clinical motivation}, \textbf{plain-English definitions}, and \textbf{visual intuition} behind every model and method in the document --- designed for biomedicine and life-science master's students with moderate math background.
+The later sections of this guide present equations, PyTorch algorithms, and benchmark tables for four cutting-edge AI families. Before encountering any formal math, this opening section introduces the \textbf{clinical motivation}, \textbf{plain-English definitions}, and \textbf{visual intuition} behind every model and method in the document --- designed for biomedicine and life-science MSc/PhD students with moderate math background.
 \end{infobox}
 
 \subsection{Why Look Beyond Standard Deep Learning (\texttt{3D U-Net}) and \texttt{SAM}?}
@@ -511,7 +511,7 @@ In addition to our six voxel- and slice-based pillars, three non-grid/set-based 
 \newpage
 \section{Empirical Benchmark on the 2005 UiB 7T Kiwi MRI}
 
-All experiments below run end-to-end in $\sim 70\text{ s}$ on an Apple MacBook Pro M4 Max (\texttt{mps}) or Google Colab \texttt{T4} GPU in Notebook~\texttt{06}:
+All experiments below run end-to-end in $\sim 85\text{--}90\text{ s}$ on an Apple MacBook Pro M4 Max (\texttt{mps}) or Google Colab \texttt{T4} GPU in Notebook~\texttt{06}:
 
 \begin{figure}[H]
     \centering
@@ -577,7 +577,7 @@ def ltn_universal_pmean(violation: torch.Tensor, p: float = 3.0) -> torch.Tensor
     \bibitem{ma2024umamba} Ma J, Li F \& Wang B. \emph{U-Mamba: Enhancing Long-range Dependency for Biomedical Image Segmentation.} (2024). \href{https://arxiv.org/abs/2401.04722}{arXiv:2401.04722}
     \bibitem{xing2024segmamba} Xing Z et al. \emph{SegMamba: Long-range Sequential Modeling Mamba For 3D Medical Image Segmentation.} \textbf{MICCAI} (2024). \href{https://arxiv.org/abs/2401.13560}{arXiv:2401.13560}
     \bibitem{wu2024medsegdiff} Wu J et al. \emph{MedSegDiff: Medical Image Segmentation with Diffusion Probabilistic Model.} \textbf{MIDL / MedIA} (2024). \href{https://arxiv.org/abs/2211.00611}{arXiv:2211.00611}
-    \bibitem{rahman2023cimd} Rahman A et al. \emph{Ambiguous Medical Image Segmentation using Diffusion Models (\texttt{CIMD}).} \textbf{CVPR} (2023). \href{https://arxiv.org/abs/2302.09868}{arXiv:2302.09868}
+    \bibitem{rahman2023cimd} Rahman A et al. \emph{Ambiguous Medical Image Segmentation using Diffusion Models (\texttt{CIMD}).} \textbf{CVPR} (2023). \href{https://arxiv.org/abs/2304.04745}{arXiv:2304.04745}
     \bibitem{liu2023flow} Liu X, Gong C \& Liu Q. \emph{Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow.} \textbf{ICLR} (2023). \href{https://arxiv.org/abs/2209.03003}{arXiv:2209.03003}
     \bibitem{badreddine2022ltn} Badreddine S et al. \emph{Logic Tensor Networks.} \textbf{Artificial Intelligence} 303:103649 (2022). \href{https://doi.org/10.1016/j.artint.2021.103649}{doi:10.1016/j.artint.2021.103649}
     \bibitem{sitzmann2020siren} Sitzmann V et al. \emph{Implicit Neural Representations with Periodic Activation Functions (\texttt{SIREN}).} \textbf{NeurIPS} (2020). \href{https://arxiv.org/abs/2006.09661}{arXiv:2006.09661}

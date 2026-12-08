@@ -15,12 +15,19 @@ __pycache__/
 
 # Ignore large dataset (>= 100 MB)
 
-# Ignore Lab1 data
-Lab1-mpMRI-glioma/data/Task01_BrainTumour*
-
-# Ignore Lab4 medical imaging data (large NIfTI files)
+# Ignore Lab4 medical imaging data, heavy legacy checkpoints & regenerable exports
+Lab4-Comp-Imag/mpMRI-glioma/data/Task01_BrainTumour*
 Lab4-Comp-Imag/mpMRI-glioma/data/brats_subset/
 Lab4-Comp-Imag/mpMRI-glioma/data/decathlon_brain/
+Lab4-Comp-Imag/mpMRI-glioma/models/braintumor-model-*.pth
+Lab4-Comp-Imag/mpMRI-glioma/models/braintumor-model-*.pkl
+Lab4-Comp-Imag/IMC-example/data/
+Lab4-Comp-Imag/IMC-example/refs/Karimi2023.pdf
+Lab4-Comp-Imag/assets/3DT1_spgr_out_of_phase_2_2_mov.gif.png
+Lab4-Comp-Imag/Kiwi-challenge/assets/kiwi-stian-eikeland-vis-video-to-gif.png
+Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/kiwi_freeview_*.gif
+Lab4-Comp-Imag/Kiwi-challenge/**/*_ipynb.pdf
+Lab4-Comp-Imag/Kiwi-challenge/docs/neurosymbolic-report/notebooks/kiwi_ns_lib_py.pdf
 
 # Ignore Lab0 stuff
 Lab0-ML/Lab0-begin-python-pandas-medim/._assets

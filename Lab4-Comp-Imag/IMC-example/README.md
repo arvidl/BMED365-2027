@@ -1,6 +1,6 @@
 # Lab 4: IMC-example using the [steinbock](https://bodenmillergroup.github.io/steinbock) toolkit
 
-This lab is part of our journey through computational imaging and modeling techniques, and the use of AI in biomedical applications related to Imaging Mass Cytometry (IMC). We will explore IMC data ([readimc](https://bodenmillergroup.github.io/readimc)) and use the _steinbock_ [toolkit](https://bodenmillergroup.github.io/steinbock). This uses an isolated `uv` environment defined in [pyproject.toml](./pyproject.toml):
+> **Local-Only Sub-Environment Notice:** This optional module uses `readimc` + `napari` (Qt desktop GUI, not supported in Google Colab or headless servers; [`nbs/read-pat1-imc.ipynb`](./nbs/read-pat1-imc.ipynb) includes a `matplotlib` preview fallback). It runs in an isolated Python 3.11 `uv` environment defined in [pyproject.toml](./pyproject.toml):
 
 ```bash
 cd Lab4-Comp-Imag/IMC-example
@@ -56,7 +56,7 @@ Download Patient1.zip (from https://zenodo.org/records/7575859) and save it in t
 
 - Willie, E., Yang, P., Patrick, E. _The impact of similarity metrics on cell-type clustering in highly multiplexed in situ imaging cytometry data_.  Bioinformatics Advances, Volume 3, Issue 1, 2023, vbad141 [[link](https://academic.oup.com/bioinformaticsadvances/article/3/1/vbad141/7301465)]
 
-- Karimi E. ,...., Walsh L.A. _Single-cell spatial immune landscapes of primary and metastatic brain tumours_. Nature 2023;614:555–563 [[link](https://www.nature.com/articles/s41586-022-05680-3)]
+- Karimi E. et al., Walsh L.A. _Single-cell spatial immune landscapes of primary and metastatic brain tumours_. Nature 2023;614:555–563 [[Nature (CC-BY)](https://www.nature.com/articles/s41586-022-05680-3) · [PMC9931580](https://pmc.ncbi.nlm.nih.gov/articles/PMC9931580/)] *(the 27 MB PDF is git-ignored; download directly from open access above)*
   
 ### Repos:
 
