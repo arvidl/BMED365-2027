@@ -3,16 +3,19 @@ graph [
   node [
     id 0
     label "1"
+    gene "TP53"
     function "Tumor suppressor"
   ]
   node [
     id 1
     label "2"
+    gene "MDM2"
     function "Ubiquitin ligase"
   ]
   node [
     id 2
     label "3"
+    gene "BRCA1"
     function "DNA repair"
   ]
   edge [

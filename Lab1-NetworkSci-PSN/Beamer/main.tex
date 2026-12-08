@@ -1,0 +1,440 @@
+% =====================================================================
+% BMED365-2027: Lab 1 — Network Science & Patient Similarity Networks
+% Practical Lab Walkthrough (complements N-GraphTheory & P-PSN decks)
+% =====================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, fit, calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
+
+\usetheme{Madrid}
+\usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
+
+\definecolor{uibred}{RGB}{170,35,45}
+\definecolor{uibblue}{RGB}{32,96,158}
+\definecolor{uibteal}{RGB}{24,132,126}
+\definecolor{uibamber}{RGB}{204,121,0}
+
+\title[Lab 1: Network Science \& PSN]{Lab 1: Network Science \& Patient Similarity Networks}
+\subtitle{From \texorpdfstring{$y \approx f(\mathbf{X}; \theta)$}{y ≈ f(X; theta)} to Relational Graphs, Communities, and Multimodal Precision Medicine}
+\author[A. Lundervold (BMED365)]{Arvid Lundervold}
+\institute[UiB \& MMIV]{Department of Biomedicine \& MMIV, University of Bergen\\BMED365 --- Spring 2027}
+\date{Week 1 --- Friday 8 January 2027}
+
+\begin{document}
+
+% ---------------------------------------------------------------------
+% Frame 1: Title
+% ---------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 2: Overview
+% ---------------------------------------------------------------------
+\begin{frame}{Overview \& Companion Topic Decks}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.56\textwidth}
+        \tableofcontents
+
+        \column{0.40\textwidth}
+        \begin{block}{\small Role of This Walkthrough Deck}
+            \footnotesize
+            A concise practical guide to the \textbf{8 Lab~1 notebooks}, common silent pitfalls, and course bridges.
+            \vspace{0.2cm}
+
+            For full theory \& exam topic definitions (\textbf{18 / 154} catalog codes):
+            \begin{itemize}
+                \item \textbf{\texttt{N-GraphTheory}} (\texttt{N01--N10})
+                \item \textbf{\texttt{P-PSN}} (\texttt{P01--P08})
+                \item Live visual slides (\textbf{Google Slides S05})
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{From Tabular ML to Relational Graphs}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 3: Unifying Equation -> Relational PSN
+% ---------------------------------------------------------------------
+\begin{frame}{Why Networks? Extending BMED365's Unifying Equation}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.47\textwidth}
+        \begin{block}{Lab 0: Independent Patient Rows}
+            \small
+            \[
+                y_i \approx f(\mathbf{x}_i; \theta)
+            \]
+            \begin{itemize}
+                \item Each patient row $\mathbf{x}_i \in \mathbb{R}^p$ is evaluated \emph{independently}.
+                \item Requires labeled outcomes $y_i$ (supervised classification / regression).
+                \item Great for risk prediction --- less direct for discovering \emph{hidden subgroups}.
+            \end{itemize}
+        \end{block}
+
+        \column{0.49\textwidth}
+        \begin{block}{Lab 1: Relational Patient Similarity Network}
+            \small
+            \[
+                G = (V, E, W), \quad w_{ij} = \kappa(\mathbf{x}_i, \mathbf{x}_j) \in [0, 1]
+            \]
+            \begin{itemize}
+                \item \textbf{Nodes $V$}: patients (or genes, brain regions, hospitals, cells).
+                \item \textbf{Edges $E$}: pairs exceeding threshold $\tau$ or within $k$-nearest neighbors.
+                \item \textbf{Weights $W$}: pairwise similarity $s_{ij}$.
+                \item Formalizes clinical reasoning by analogy: \emph{``Which patients most resemble this person?''}
+            \end{itemize}
+        \end{block}
+    \end{columns}
+
+    \vspace{0.28cm}
+    \centering
+    \begin{tikzpicture}[
+        box/.style={rectangle, rounded corners=3pt, draw=uibblue!80, fill=uibblue!8, minimum height=0.62cm, font=\scriptsize\bfseries, inner xsep=8pt},
+        arr/.style={-{Stealth[length=2.2mm]}, thick, uibblue!80}
+    ]
+        \node[box] (a) {Disease Subtyping};
+        \node[box, right=0.55cm of a] (b) {Prognosis by Analogy};
+        \node[box, right=0.55cm of b] (c) {Rare-Disease Matching};
+        \node[box, right=0.55cm of c] (d) {Multimodal Fusion (\texttt{P08})};
+        \draw[arr] (a) -- (b); \draw[arr] (b) -- (c); \draw[arr] (c) -- (d);
+    \end{tikzpicture}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 4: Graph Building Blocks & NetworkX
+% ---------------------------------------------------------------------
+\begin{frame}{Graph Building Blocks \& Adjacency Matrices (\texttt{00}--\texttt{01})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.55\textwidth}
+        \footnotesize
+        \begin{table}
+            \centering
+            \resizebox{\linewidth}{!}{%
+            \begin{tabular}{@{}lll@{}}
+                \toprule
+                \textbf{NetworkX Class} & \textbf{Matrix $\mathbf{A}$} & \textbf{Biomedical Example} \\
+                \midrule
+                \texttt{nx.Graph} (undir.) & Symmetric ($A_{ij}=A_{ji}$) & Patient similarity, PPI \\
+                \texttt{nx.DiGraph} (dir.) & Asymmetric ($A_{ij}\neq A_{ji}$) & Gene regulation, transfers \\
+                Weighted graph & Continuous $w_{ij}\in[0,1]$ & Correlation, PSN similarity \\
+                \bottomrule
+            \end{tabular}%
+            }
+        \end{table}
+        \vspace{0.15cm}
+        \begin{itemize}
+            \item \textbf{Historical origin:} Euler's Königsberg bridges (1736) --- all 4 landmasses had \emph{odd degree} ($\{3,5,3,3\}$), proving no Eulerian path exists.
+            \item \textbf{Stochastic baselines (\texttt{01}):} Erdős--Rényi (random), Watts--Strogatz (small-world), Barabási--Albert (hub-dominated / heavy-tailed).
+            \item \textbf{Spatial anchoring (\texttt{01}):} Norwegian hospital transfers (2D GPS) \& simulated MNI brain connectivity (2D orthogonal projections; \emph{neurological} L/R convention).
+        \end{itemize}
+
+        \column{0.41\textwidth}
+        \centering
+        \begin{tikzpicture}[
+            nd/.style={circle, draw=uibblue!90, fill=uibblue!18, minimum size=0.68cm, font=\small\bfseries},
+            scale=0.92
+        ]
+            \node[nd] (a) at (0, 1.5) {$P_1$};
+            \node[nd] (b) at (2.2, 2.2) {$P_2$};
+            \node[nd] (c) at (2.2, 0.5) {$P_3$};
+            \node[nd, draw=uibred, fill=uibred!18] (d) at (4.2, 1.35) {$P_4$};
+            \draw[line width=2.2pt, uibteal] (a) -- node[above, sloped, font=\scriptsize] {0.85} (b);
+            \draw[line width=2.6pt, uibteal] (b) -- node[right, font=\scriptsize] {0.91} (c);
+            \draw[line width=1.0pt, gray] (a) -- node[below, sloped, font=\scriptsize] {0.42} (c);
+            \draw[line width=1.6pt, uibamber] (b) -- node[above, sloped, font=\scriptsize] {0.67} (d);
+            \node[font=\scriptsize\itshape, text=gray!70!black] at (2.1, -0.25) {Undirected weighted PSN};
+        \end{tikzpicture}
+
+        \vspace{0.25cm}
+        {\scriptsize
+        \[
+            \mathbf{W} =
+            \begin{pmatrix}
+                0 & 0.85 & 0.42 & 0 \\
+                0.85 & 0 & 0.91 & 0.67 \\
+                0.42 & 0.91 & 0 & 0 \\
+                0 & 0.67 & 0 & 0
+            \end{pmatrix}
+        \]
+        }
+        {\tiny Tip: GML reserves attribute \texttt{'label'} for node ID --- store gene symbols under e.g.\ \texttt{'gene'}.}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Constructing \& Auditing a PSN}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 5: 4-Step PSN Construction Pipeline
+% ---------------------------------------------------------------------
+\begin{frame}{4-Step Pipeline: From Feature Matrix $\mathbf{X}$ to a Sparse PSN}
+    \centering
+    \begin{tikzpicture}[
+        stepbox/.style={rectangle, rounded corners=4pt, draw=uibblue, fill=uibblue!10, text width=2.65cm, align=center, minimum height=1.22cm, font=\scriptsize},
+        arr/.style={-{Stealth[length=2.2mm]}, very thick, uibred!85}
+    ]
+        \node[stepbox] (s1) {\textbf{1. Preprocess}\\[2pt]Handle missing data; \texttt{StandardScaler} ($z$-score) or Gower ranges};
+        \node[stepbox, right=0.38cm of s1] (s2) {\textbf{2. Pairwise Distance}\\[2pt]Compute $d_{ij}$ across all $\frac{n(n-1)}{2}$ patient pairs};
+        \node[stepbox, right=0.38cm of s2] (s3) {\textbf{3. Similarity Kernel}\\[2pt]Inverse $\frac{1}{1+d_{ij}}$, RBF $e^{-d_{ij}^2/(2\sigma^2)}$, or $1-d_{ij}$};
+        \node[stepbox, right=0.38cm of s3] (s4) {\textbf{4. Sparsify Graph}\\[2pt]Threshold $s_{ij} \ge \tau$ and/or symmetric $k$-NN};
+        \draw[arr] (s1) -- (s2); \draw[arr] (s2) -- (s3); \draw[arr] (s3) -- (s4);
+    \end{tikzpicture}
+
+    \vspace{0.35cm}
+    \begin{table}
+        \centering
+        \footnotesize
+        \begin{tabular}{@{}llll@{}}
+            \toprule
+            \textbf{Metric} & \textbf{Data Type} & \textbf{What It Captures} & \textbf{Where in Lab 1} \\
+            \midrule
+            Euclidean ($L_2$) & Continuous & Overall \textbf{level + profile} shape & \texttt{02}, \texttt{03}, \texttt{04} \\
+            Manhattan ($L_1$) & Continuous & More robust to outliers than $L_2$ & \texttt{02a} (Ex.~9) \\
+            Cosine similarity & Continuous & \textbf{Profile shape} (angle, ignores scale) & \texttt{04a} (Task~5a) \\
+            Simple Matching (SMC) & Nominal / binary & Fraction identical ($m/p$); $\neq$ Jaccard! & \texttt{02b} (Ex.~3) \\
+            Gower distance & \textbf{Mixed} (+ \texttt{NaN}s) & Weighted blend of cont./cat./ord./bin. & \texttt{02b}, \texttt{04a} (Task~5d) \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 6: Centrality, Communities & Evaluation
+% ---------------------------------------------------------------------
+\begin{frame}{Centrality, Community Detection \& Honest Evaluation}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{Who is important? (Centrality)}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Degree / Strength:} Number of neighbors ($\deg(v)$) or sum of edge similarities ($\sum_j s_{ij}$).\\
+            \textit{Note:} On a \textbf{complete} graph, unweighted degree centrality is identically \texttt{1.0} for every node!
+            \item \textbf{Betweenness:} Fraction of shortest paths passing through $v$ (\emph{bridge patients / departments}).
+            \item \textbf{Closeness:} Inverse average shortest-path distance.
+            \item \textbf{Eigenvector:} Connected to other well-connected nodes (\emph{core prototypes}).
+        \end{itemize}
+
+        \column{0.48\textwidth}
+        \textbf{Discovering subgroups (Louvain)}
+        \footnotesize
+        Optimizes \textbf{modularity} $Q$ (Blondel et al., 2008):
+        \[
+            Q = \frac{1}{2m} \sum_{ij} \left[ A_{ij} - \frac{k_i k_j}{2m} \right] \delta(c_i, c_j)
+        \]
+        \begin{itemize}
+            \item Dense complete graphs yield artificially low $Q$ (e.g.\ Iris $Q \approx 0.18$) and can merge groups.
+            \item Always set \texttt{random\_state} for reproducibility!
+            \item \textbf{Evaluating against known labels:}
+            \begin{itemize}
+                \scriptsize
+                \item \textit{Purity} cheats when $k$ is large (100\% if every node is its own cluster).
+                \item Prefer \textbf{Adjusted Rand Index (ARI)} (chance-adjusted: $0 =$ random, $1 =$ exact) and \textbf{NMI}.
+            \end{itemize}
+        \end{itemize}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 7: Three Silent PSN Traps
+% ---------------------------------------------------------------------
+\begin{frame}{Three Silent PSN Traps --- Audit Before Trusting!}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.315\textwidth}
+        \begin{alertblock}{\footnotesize 1. Similarity $\neq$ Distance}
+            \scriptsize
+            In NetworkX, \texttt{betweenness\_centrality(G, weight='weight')} treats \texttt{weight} as \textbf{cost/distance}!
+            \vspace{0.18cm}
+
+            Passing similarity routes shortest paths through the \emph{least} similar patients.
+            \vspace{0.18cm}
+
+            \textbf{Fix:} Store \emph{both} \texttt{weight=$s_{ij}$} (for Louvain/eigenvector) and \texttt{distance=$d_{ij}$} (for shortest paths).
+        \end{alertblock}
+
+        \column{0.315\textwidth}
+        \begin{alertblock}{\footnotesize 2. Scale, Diagonal \& Leakage}
+            \scriptsize
+            \begin{itemize}
+                \item \textbf{Diagonal bug:} Mask self-similarity to \texttt{-np.inf} before \texttt{argsort} so ties or \texttt{0}-diagonals never drop rank-1 neighbors (\texttt{03}).
+                \item \textbf{Units / binary jumps:} Unscaled labs or heavy binary weights (e.g.\ \texttt{Gender} = 0.20) can split a PSN arbitrarily.
+                \item \textbf{Target leakage:} Never include the diagnosis label inside $\mathbf{X}$ (\texttt{02b} Ex.~4).
+            \end{itemize}
+        \end{alertblock}
+
+        \column{0.315\textwidth}
+        \begin{alertblock}{\footnotesize 3. Double-Dipping Inference}
+            \scriptsize
+            Building Louvain clusters on features $\mathbf{X}$, then running Kruskal--Wallis tests on the \emph{same} $\mathbf{X}$ yields inflated $p$-values (e.g.\ $p \approx 10^{-70}$!).
+            \vspace{0.18cm}
+
+            \textbf{Fix:} Report $H$ and $\eta^2$ as \emph{descriptive} effect sizes only (\texttt{04a} Task~3). Validate significance on \textbf{external outcomes} (prognosis, response).
+        \end{alertblock}
+    \end{columns}
+
+    \vspace{0.25cm}
+    \centering
+    {\footnotesize \textbf{Productive Friction tip:} Always check whether AI-generated graph code falls into Traps 1--3!}
+\end{frame}
+
+% =====================================================================
+\section{Clinical Case Studies: IBS \& WAIS-IV}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 8: Real Clinical Data — IBS (Notebook 03)
+% ---------------------------------------------------------------------
+\begin{frame}{Clinical Study 1: Real IBS Brain Morphometry \& Cognition (\texttt{03})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.53\textwidth}
+        \footnotesize
+        Open cohort from Bergen (\textbf{Lundervold et al., \textit{Diagnostics} 2025 \& 2026}):
+        \begin{itemize}
+            \item $n = 78$ participants (\textbf{49 IBS}, \textbf{29 HC}; 58~F / 20~M).
+            \item \textbf{36} FreeSurfer v7.4.1 morphometry cols + \textbf{6} RBANS cognitive indices = \textbf{42 features}.
+            \item Clinical severity: \textbf{IBS-SSS} (0--500; Francis et al., 1997: $<75$ remission, $75$--$175$ mild, $175$--$300$ moderate, $>300$ severe).
+        \end{itemize}
+
+        \vspace{0.1cm}
+        \textbf{Honest Real-World Findings (contrast with Iris!):}
+        \begin{itemize}
+            \item Pooled 42-feature PSN (469 edges, 4 comm., $Q=0.411$): \textbf{weak global separation} (\textbf{ARI = 0.011}, NMI = 0.037; \textbf{44.8\%} cross-edges vs.\ \textbf{47.3\%} random mixing).
+            \item Within IBS ($n=49$), centrality does \textbf{not} correlate with IBS-SSS ($p = 0.62$--$0.80$).
+            \item Naive 36:6 concatenation lets MRI (and duplicate aggregate volumes) dominate \textbf{86\%} of dimensions.
+        \end{itemize}
+
+        \column{0.43\textwidth}
+        \begin{block}{\small Multimodal Late Fusion (\texttt{P08})}
+            \footnotesize
+            Build one similarity matrix per modality (removing raw \texttt{eTIV} \& 6 aggregate totals $\to$ 29 regional cols) and blend:
+            \[
+                S_{\text{fused}} = \alpha\, S_{\text{MRI}} + (1 - \alpha)\, S_{\text{RBANS}}
+            \]
+            \vspace{0.02cm}
+            \begin{itemize}
+                \scriptsize
+                \item Balancing MRI \& RBANS ($\alpha = 0.5$) lifts \textbf{ARI $0.011 \to 0.099$}, \textbf{NMI $0.037 \to 0.103$}, and cuts cross-edges $44.8\% \to 41.3\%$ (still modest!).
+                \item Gateway to iterative \textbf{Similarity Network Fusion (SNF)} (Wang et al., 2014).
+                \item Transfers directly to the \textbf{Glioblastoma Team Project} (mpMRI + clinical + \textit{IDH}/\textit{MGMT}).
+            \end{itemize}
+        \end{block}
+    \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 9: Precision Neuropsychology — WAIS-IV (Notebook 04)
+% ---------------------------------------------------------------------
+\begin{frame}{Clinical Study 2: Precision Neuropsychology with WAIS-IV (\texttt{04})}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.52\textwidth}
+        \textbf{Multi-level simulated cohort ($n = 500$):}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Item level (10 core subtests):} Vocabulary, Similarities, Information, Digit Span, Arithmetic, Block Design, Matrix Reasoning, Visual Puzzles, Symbol Search, Coding.
+            \item \textbf{Domain level (4 indices):} VCI, WMI, PRI, PSI.
+            \item \textbf{Composite level:} Pedagogical VIQ/PIQ averages + FSIQ.
+            \item Linked to \textbf{NNF (2024)} qualitative descriptors (\textit{Very Low} $\to$ \textit{Very High}).
+        \end{itemize}
+
+        \vspace{0.15cm}
+        \begin{block}{\footnotesize Core Clinical Takeaway}
+            \footnotesize
+            \textbf{Same FSIQ ($\approx 100$) $\neq$ same cognitive profile!}\\
+            PSN communities separate individuals with contrasting verbal vs.\ perceptual vs.\ processing-speed profiles --- supporting personalized rehabilitation.
+        \end{block}
+
+        \column{0.44\textwidth}
+        \textbf{Key Exercises in \texttt{04} / \texttt{04a}:}
+        \footnotesize
+        \begin{enumerate}
+            \item Sensitivity to $k_{\text{nearest}}$ ($3 \to 100$).
+            \item Young ($<40$) vs.\ Older ($>60$) PSNs --- \textit{watch the sample-size density confound at fixed $k$!}
+            \item Descriptive subtest variance ($H, \eta^2$ --- \textit{no double-dipped $p$-values!}).
+            \item NNF (2024) qualitative band profiling.
+            \item \textbf{Euclidean vs.\ Cosine} similarity + mixed-data \textbf{Gower} (cognitive + gender + education).
+        \end{enumerate}
+        \vspace{0.12cm}
+        {\scriptsize \textit{Section~5} briefly previews our Week~8 closing lecture \textbf{``AI vs.\ HI''} (archetypal capability profiles vs.\ a single leaderboard score).}
+    \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Notebook Roadmap \& Course Bridges}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Frame 10: Roadmap of the 8 Notebooks
+% ---------------------------------------------------------------------
+\begin{frame}{Lab 1 Notebook Roadmap \& Week 1 Pacing (8 Notebooks)}
+    \scriptsize
+    \begin{table}
+        \centering
+        \resizebox{\textwidth}{!}{%
+        \begin{tabular}{@{}clcl@{}}
+            \toprule
+            \textbf{Tier} & \textbf{Notebook} & \textbf{Est.} & \textbf{Focus} \\
+            \midrule
+            \textbf{Core} & \texttt{00-introduction.ipynb} & 25 min & Graph concepts, Königsberg proof, adjacency, centrality, interactive widget \\
+            \textbf{Core} & \texttt{01-networkx\_tutorial.ipynb} & 30 min & \texttt{NetworkX} API, generators, layouts, GPS hospitals, MNI brain, GML I/O \\
+            \textbf{Core} & \texttt{02-patient\_similarity\_network\_iris.ipynb} & 30 min & First PSN on Iris, Louvain, purity vs.\ Hungarian vs.\ ARI, 10 exercises \\
+            \midrule
+            Rec. & \texttt{03-patient\_similarity\_network\_ibs\_brain\_cognition.ipynb} & 40 min & Real IBS cohort ($n=78$), null reporting, BH-FDR, \textbf{late fusion (\texttt{P08})} \\
+            Rec. & \texttt{04-patient\_similarity\_network\_IQ.ipynb} & 40 min & Simulated WAIS-IV ($n=500$), polar radar profiles, NNF, \textit{HI vs.\ AI} teaser \\
+            \midrule
+            Opt. & \texttt{02b-patient\_similarity\_network\_iris\_extended.ipynb} & 25 min & Extended mixed-data Iris ($n=600$), vectorized Gower, SMC vs.\ Jaccard \\
+            Sol. & \texttt{02a-patient\_similarity\_network\_iris\_solutions.ipynb} & --- & Worked solutions to Notebook \texttt{02} (Exercises 1--10) \\
+            Sol. & \texttt{04a-patient\_similarity\_network\_IQ\_solutions.ipynb} & --- & Worked solutions to Notebook \texttt{04} (Tasks 1--5) \\
+            \bottomrule
+        \end{tabular}%
+        }
+    \end{table}
+
+    \vspace{0.12cm}
+    \footnotesize
+    \textbf{Suggested Friday plan (shared with Lab~0):} Complete \textbf{Core \texttt{00}--\texttt{02}} first ($\sim$1.5~h), then pick \textbf{at least one} Recommended clinical notebook (\texttt{03} \emph{or} \texttt{04}). Run in \textbf{Google Colab} (1-click badges) or locally with \texttt{bmed365-2027} (\texttt{uv} in JupyterLab, Antigravity, Cursor, or VS Code).
+\end{frame}
+
+% ---------------------------------------------------------------------
+% Frame 11: Takeaways & Next Stops in BMED365
+% ---------------------------------------------------------------------
+\begin{frame}{Key Takeaways \& Bridges Across BMED365}
+    \begin{itemize}
+        \item \textbf{Relational view:} PSNs model patient-to-patient similarity $G=(V,E,W)$ to reveal heterogeneity, hubs, bridges, and candidate subtypes.
+        \item \textbf{Representation drives topology:} Feature scaling, modality balance (\texttt{P08}), similarity metric (Euclidean vs.\ Cosine vs.\ Gower), and sparsification ($k$, $\tau$) shape every downstream result.
+        \item \textbf{Scientific rigor:} Use \texttt{distance} (not similarity) for betweenness, report null findings honestly (\texttt{03}), evaluate clusters with ARI/NMI, and never double-dip post-clustering $p$-values.
+    \end{itemize}
+
+    \vspace{0.22cm}
+    \begin{block}{\small Where These Exact Ideas Reappear in BMED365}
+        \footnotesize
+        \begin{itemize}
+            \item \textbf{Quick Start Clinic (Tue 12 Jan):} Module~5 live debugging \& consolidation of Lab~1.
+            \item \textbf{Labs 2 \& 3 (DL, GenAI \& LLMs):} Cosine similarity powers \textbf{RAG retrieval}; transformer \textbf{self-attention} is a soft weighted graph over tokens; \textbf{knowledge graphs} anchor neurosymbolic AI.
+            \item \textbf{Block 1 Team Project (Glioblastoma):} Multimodal radiomics + clinical + \textit{IDH}/\textit{MGMT} stratification.
+            \item \textbf{Lab 4 (Imaging) \& Week 8:} MNI brain space, \textbf{IMC spatial cell graphs}, and \textbf{``AI vs.\ HI''} reflections.
+        \end{itemize}
+    \end{block}
+\end{frame}
+
+\end{document}

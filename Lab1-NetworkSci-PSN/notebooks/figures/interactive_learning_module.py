@@ -36,7 +36,10 @@ class InteractiveLearningModule:
         
         # Create sections
         self.sections = self._create_sections()
-        
+        self.answered_quizzes = set()
+        self._score_banner = None
+        self.main_output = widgets.Output()
+
         # CSS for better formatting
         display(HTML("""
         <style>
@@ -49,7 +52,8 @@ class InteractiveLearningModule:
             }
         </style>
         """))
-        
+
+        display(self.main_output)
         self._show_main_menu()
     
     # =========================================================================
@@ -58,79 +62,82 @@ class InteractiveLearningModule:
     
     def _show_main_menu(self):
         """Show the main menu with section selection."""
-        clear_output(wait=True)
-        
-        # Header
-        display(HTML("""
-        <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
-                    color: white; border-radius: 10px; margin-bottom: 20px;">
-            <h1 style="margin: 0;">🎓 Graph Theory in Medicine</h1>
-            <p style="margin: 10px 0 0 0; font-size: 1.1em;">Interactive Learning Module</p>
-        </div>
-        """))
-        
-        # Progress indicator
-        completed = len(self.completed_sections)
-        total = len(self.sections)
-        percent = int(100 * completed / total) if total > 0 else 0
-        
-        display(HTML(f"""
-        <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
-            <strong>📊 Your Progress:</strong> {completed}/{total} sections completed ({percent}%)
-            <div style="background: #e0e0e0; height: 10px; border-radius: 5px; margin-top: 10px;">
-                <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; 
-                           width: {percent}%; border-radius: 5px; transition: width 0.5s;"></div>
+        with self.main_output:
+            clear_output(wait=True)
+
+            # Header
+            display(HTML("""
+            <div style="text-align: center; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                        color: white; border-radius: 10px; margin-bottom: 20px;">
+                <h1 style="margin: 0;">🎓 Graph Theory in Medicine</h1>
+                <p style="margin: 10px 0 0 0; font-size: 1.1em;">Interactive Learning Module</p>
             </div>
-            <p style="margin-top: 10px;">🏆 <strong>Quiz Points:</strong> {self.quiz_points} correct answers</p>
-        </div>
-        """))
-        
-        # Section buttons
-        display(HTML("<h3>📚 Choose a section:</h3>"))
-        
-        for i, section in enumerate(self.sections):
-            completed_mark = "✅ " if i in self.completed_sections else ""
-            button = widgets.Button(
-                description=f"{completed_mark}{section['title']}",
-                layout=widgets.Layout(width='100%', height='50px'),
-                style={'button_color': '#e8f5e9' if i in self.completed_sections else '#e3f2fd'}
-            )
-            button.on_click(lambda _, idx=i: self._show_section(idx))
-            display(button)
+            """))
+
+            # Progress indicator
+            completed = len(self.completed_sections)
+            total = len(self.sections)
+            percent = int(100 * completed / total) if total > 0 else 0
+
+            display(HTML(f"""
+            <div style="margin: 20px 0; padding: 15px; background: #f8f9fa; border-radius: 8px;">
+                <strong>📊 Your Progress:</strong> {completed}/{total} sections completed ({percent}%)
+                <div style="background: #e0e0e0; height: 10px; border-radius: 5px; margin-top: 10px;">
+                    <div style="background: linear-gradient(90deg, #4CAF50, #8BC34A); height: 100%; 
+                               width: {percent}%; border-radius: 5px; transition: width 0.5s;"></div>
+                </div>
+                <p style="margin-top: 10px;">🏆 <strong>Quiz Points:</strong> {self.quiz_points} / 7 correct on first try</p>
+            </div>
+            """))
+
+            # Section buttons
+            display(HTML("<h3>📚 Choose a section:</h3>"))
+
+            for i, section in enumerate(self.sections):
+                completed_mark = "✅ " if i in self.completed_sections else ""
+                button = widgets.Button(
+                    description=f"{completed_mark}{section['title']}",
+                    layout=widgets.Layout(width='100%', height='50px'),
+                    style={'button_color': '#e8f5e9' if i in self.completed_sections else '#e3f2fd'}
+                )
+                button.on_click(lambda _, idx=i: self._show_section(idx))
+                display(button)
     
     def _show_section(self, idx):
         """Show a specific section."""
         self.current_section = idx
         section = self.sections[idx]
-        
-        clear_output(wait=True)
-        
-        # Navigation buttons
-        nav_buttons = widgets.HBox([
-            widgets.Button(description='🏠 Main Menu', layout=widgets.Layout(width='120px')),
-            widgets.Button(description='← Previous', layout=widgets.Layout(width='100px')),
-            widgets.HTML(value=f'<h4 style="margin: 0 20px;">Section {idx + 1}/{len(self.sections)}</h4>'),
-            widgets.Button(description='Next →', layout=widgets.Layout(width='100px'))
-        ], layout=widgets.Layout(justify_content='center', margin='10px 0'))
-        
-        nav_buttons.children[0].on_click(lambda _: self._show_main_menu())
-        nav_buttons.children[1].on_click(lambda _: self._show_section(max(0, idx - 1)))
-        nav_buttons.children[3].on_click(lambda _: self._show_section(min(len(self.sections) - 1, idx + 1)))
-        
-        display(nav_buttons)
-        
-        # Section title
-        display(HTML(f"""
-        <div style="text-align: center; padding: 15px; background: #f0f4f8; border-radius: 8px; margin: 10px 0;">
-            <h2 style="margin: 0; color: #2c3e50;">{section['title']}</h2>
-        </div>
-        """))
-        
-        # Show section content
-        section['content']()
-        
-        # Mark as completed
-        self.completed_sections.add(idx)
+        self._score_banner = None
+
+        with self.main_output:
+            clear_output(wait=True)
+
+            # Navigation buttons
+            nav_buttons = widgets.HBox([
+                widgets.Button(description='🏠 Main Menu', layout=widgets.Layout(width='120px')),
+                widgets.Button(description='← Previous', layout=widgets.Layout(width='100px')),
+                widgets.HTML(value=f'<h4 style="margin: 0 20px;">Section {idx + 1}/{len(self.sections)}</h4>'),
+                widgets.Button(description='Next →', layout=widgets.Layout(width='100px'))
+            ], layout=widgets.Layout(justify_content='center', margin='10px 0'))
+
+            nav_buttons.children[0].on_click(lambda _: self._show_main_menu())
+            nav_buttons.children[1].on_click(lambda _: self._show_section(max(0, idx - 1)))
+            nav_buttons.children[3].on_click(lambda _: self._show_section(min(len(self.sections) - 1, idx + 1)))
+
+            display(nav_buttons)
+
+            # Section title
+            display(HTML(f"""
+            <div style="text-align: center; padding: 15px; background: #f0f4f8; border-radius: 8px; margin: 10px 0;">
+                <h2 style="margin: 0; color: #2c3e50;">{section['title']}</h2>
+            </div>
+            """))
+
+            # Show section content
+            section['content']()
+
+            # Mark as completed
+            self.completed_sections.add(idx)
     
     # =========================================================================
     # QUIZ SYSTEM
@@ -154,11 +161,24 @@ class InteractiveLearningModule:
                 style={'button_color': '#e3f2fd'}
             )
             
-            def check_answer(_, idx=i):
+            def check_answer(_, idx=i, q_key=question):
+                first_attempt = q_key not in self.answered_quizzes
+                if first_attempt:
+                    self.answered_quizzes.add(q_key)
+                    self.total_quizzes += 1
+                    if idx == correct_index:
+                        self.quiz_points += 1
+                if self._score_banner is not None:
+                    self._score_banner.value = self._format_score_banner()
+                for b_idx, btn in enumerate(buttons):
+                    btn.disabled = True
+                    if b_idx == correct_index:
+                        btn.style.button_color = '#c8e6c9'
+                    elif b_idx == idx:
+                        btn.style.button_color = '#ffcdd2'
                 with quiz_output:
                     clear_output()
                     if idx == correct_index:
-                        self.quiz_points += 1
                         display(HTML(f"""
                         <div style="background: #d4edda; padding: 15px; border-radius: 8px; 
                                     border-left: 4px solid #28a745; margin: 10px 0;">
@@ -172,7 +192,6 @@ class InteractiveLearningModule:
                             <strong>❌ Not quite.</strong> Correct answer: <em>{options[correct_index]}</em><br>{explanation}
                         </div>
                         """))
-                    self.total_quizzes += 1
             
             button.on_click(check_answer)
             buttons.append(button)
@@ -415,8 +434,10 @@ class InteractiveLearningModule:
                     G = nx.barabasi_albert_graph(n, max(1, int(n * p / 2)))
                     description = f"Scale-free: {n} nodes with preferential attachment"
                 else:
-                    G = nx.watts_strogatz_graph(n, max(2, int(n * p)), 0.3)
-                    description = f"Small-world: {n} nodes with local clustering"
+                    k_ws = max(2, (int(n * p) // 2) * 2)
+                    k_ws = min(k_ws, n - 1 if (n - 1) % 2 == 0 else max(2, n - 2))
+                    G = nx.watts_strogatz_graph(n, k_ws, 0.3)
+                    description = f"Small-world: {n} nodes (k={k_ws}) with local clustering"
                 
                 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
                 
@@ -551,7 +572,7 @@ class InteractiveLearningModule:
         
         # Quiz
         self._create_quiz(
-            "What does an **edge** represent in a patient similarity network?",
+            "What does an <strong>edge</strong> represent in a patient similarity network?",
             ["A patient", "A disease", "A connection/similarity between two patients", "A symptom"],
             2,
             "Correct! Edges represent relationships – in a patient similarity network, an edge means that two patients have similar characteristics."
@@ -560,7 +581,7 @@ class InteractiveLearningModule:
         # Reflection question
         display(HTML("""
         <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; margin-top: 20px; border-left: 4px solid #9c27b0;">
-            <strong>💭 Reflection:</strong> Think about your own medical experience. Can you identify a scenario 
+            <strong>💭 Reflection:</strong> Think about your own biomedical or clinical studies. Can you identify a scenario 
             where it would be useful to visualize relationships as a network? For example: comorbidity, 
             drug interactions, or contact tracing?
         </div>
@@ -791,18 +812,23 @@ class InteractiveLearningModule:
             "In an adjacency matrix, the row represents the from-node and the column represents the to-node. matrix[i,j] = 1 means there is an edge from i to j."
         )
         
-        # Summary
-        display(HTML(f"""
+        # Dynamic score summary (updates live as quizzes are answered)
+        self._score_banner = widgets.HTML(value=self._format_score_banner())
+        display(self._score_banner)
+
+    def _format_score_banner(self):
+        return f"""
         <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; 
                     padding: 20px; border-radius: 10px; margin-top: 20px; text-align: center;">
-            <h2 style="margin-top: 0;">🎉 Congratulations!</h2>
-            <p style="font-size: 1.2em;">You have completed the learning module on graph theory in medicine.</p>
-            <p>Total quiz points: <strong>{self.quiz_points}</strong></p>
-            <p style="font-size: 0.9em; margin-top: 15px;">
-                Continue exploring network science in the next sections of the notebook!
+            <h2 style="margin-top: 0;">🎉 Progress &amp; Quiz Summary</h2>
+            <p style="font-size: 1.1em;">Score updates automatically as you answer questions across Sections 1–6.</p>
+            <p style="font-size: 1.2em;">Total quiz points: <strong>{self.quiz_points} / 7</strong>
+               &nbsp;(answered: {len(self.answered_quizzes)} / 7)</p>
+            <p style="font-size: 0.9em; margin-top: 12px;">
+                Continue exploring network science in the next notebooks of Lab 1!
             </p>
         </div>
-        """))
+        """
 
 
 # Alias for backward compatibility with the Norwegian class name

@@ -317,8 +317,9 @@ Patient Similarity Networks (PSN) represent patients as nodes in a graph, with e
 
 #### Applications in Neuro-Oncology and Clinical Research
 
-- Lundervold A et al. **Brain Structure, Cognition, and Fatigue in IBS Assessed Through a Patient Similarity Network.** Diagnostics 2025;15(4):470. [[link](https://doi.org/10.3390/diagnostics15040470)]
-  - *Example of PSN methodology applied to neuroimaging and cognitive data.*
+- Lundervold A et al. **Brain Morphometry and Cognitive Features in the Prediction of Irritable Bowel Syndrome.** *Diagnostics* 2025;15(4):470. [[link](https://doi.org/10.3390/diagnostics15040470)]
+- Lundervold A et al. **Patient Similarity Networks for Irritable Bowel Syndrome: Revisiting Brain Morphometry and Cognitive Features.** *Diagnostics* 2026;16(2):357. [[link](https://doi.org/10.3390/diagnostics16020357)]
+  - *Examples of ML and PSN methodology applied to neuroimaging and cognitive data.*
 
 - Research groups have applied PSN to:
   - Stratifying glioma patients based on radiomic features
