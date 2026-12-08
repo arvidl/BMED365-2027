@@ -1,6 +1,10 @@
 # Lab 0: Introduction to Theory and Tools for Machine Learning
 
-In this first lab, we get an introduction to **machine learning**: what it is and what it's used for. Our approach will be practical, using Python and the scikit-learn library.
+In this first lab, we get a practical introduction to **machine learning** using Python and `scikit-learn`, anchored in BMED365's unifying equation:
+
+$$y \approx f(\mathbf{X}; \theta)$$
+
+where measured features $\mathbf{X}$ (e.g., clinical lab values or biomarkers) are mapped to an outcome or diagnosis $y$ via parameters $\theta$ learned from data — and rigorously evaluated on unseen patients.
 
 ---
 
@@ -10,16 +14,16 @@ After completing this lab, you should be able to:
 
 | Topic | Learning Objective |
 |-------|-------------------|
-| **ML concepts** | Define central machine learning concepts (features, labels, training, testing) and distinguish between supervised and unsupervised learning |
-| **Classification** | Understand the classification task and how it differs from regression |
-| **Data splitting** | Explain why we split data into training and test sets, and use `train_test_split` |
-| **Model training** | Train simple classification models (decision tree, logistic regression, k-NN) with scikit-learn |
-| **Evaluation** | Calculate and interpret evaluation metrics such as accuracy, precision, recall, and F1-score |
-| **Confusion matrix** | Read and interpret a confusion matrix to understand model errors |
-| **ROC curve** | Understand the ROC curve and AUC as measures of model quality |
-| **Cross-validation** | Use cross-validation for more robust model evaluation |
-| **AutoML** | Use PyCaret for rapid prototyping and model comparison |
-| **Medical context** | Understand special considerations when using ML in medicine (TRIPOD, overfitting, generalizability) |
+| **ML concepts** | Define central machine learning concepts ($y \approx f(\mathbf{X}; \theta)$, features, labels, training, testing) and distinguish supervised vs. unsupervised learning |
+| **Classification** | Understand binary & multi-class classification and how they differ from regression |
+| **Data splitting & Pipelines** | Explain why we split into train/validation/test sets (`train_test_split`) and prevent data leakage using `Pipeline` + `StandardScaler` |
+| **Model training** | Train and compare classification models (Random Forest, SGDClassifier, Logistic Regression, Gradient Boosting) with `scikit-learn` |
+| **Evaluation** | Calculate and interpret accuracy, precision (PPV), recall (sensitivity), specificity, and F1-score |
+| **Confusion matrix** | Read and interpret a confusion matrix to weigh false positives vs. false negatives clinically |
+| **ROC curve & thresholds** | Understand precision/recall tradeoffs, decision thresholds, ROC curves, and AUC |
+| **Cross-validation** | Use leak-free $K$-fold cross-validation (`Pipeline` + `cross_val_predict`) for robust model evaluation |
+| **AutoML (Optional)** | Use PyCaret for rapid prototyping — while recognizing indirect data leakage and clinical caveats |
+| **Medical context & XAI** | Interpret feature importance / SHAP and apply **TRIPOD+AI**, overfitting checks, and generalizability in medicine |
 
 ---
 
@@ -38,7 +42,9 @@ The live [**Quick Start: AI-Assisted Python Programming**](../Lab-QuickStart/REA
 
 | File | Description |
 |:-----|:------------|
-| [Beamer/main.pdf](Beamer/main.pdf) | Introduction to machine learning and PyCaret |
+| [Beamer/main.pdf](Beamer/main.pdf) | Lab 0 walkthrough: ML concepts, leak-free evaluation, XAI, TRIPOD+AI & optional PyCaret |
+| [M-MachineLearning/main.pdf](../Course-description-topics/Beamer/M-MachineLearning/main.pdf) | Course topic slides: Machine Learning fundamentals (`M01–M10`) |
+| [E-Evaluation/main.pdf](../Course-description-topics/Beamer/E-Evaluation/main.pdf) | Course topic slides: Model Evaluation & Validation (`E01–E10`) |
 
 ### Notebooks:
 
@@ -46,8 +52,8 @@ Start with the two **Core** notebooks (`01` and `02`). Notebook `03` (PyCaret) i
 
 | Priority | Notebook | Description | Run |
 |:--------:|:---------|:------------|:----|
-| **Core** | [01-Simple_examples.ipynb](notebooks/01-Simple_examples.ipynb) | Build predictive models based on simple datasets. Practical introduction to basic ML. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/01-Simple_examples.ipynb) |
-| **Core** | [02-Binary_classification.ipynb](notebooks/02-Binary_classification.ipynb) | Central concepts in binary classification: evaluation, metrics, validation. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/02-Binary_classification.ipynb) |
+| **Core** | [01-Simple_examples.ipynb](notebooks/01-Simple_examples.ipynb) | Build predictive models on Iris & Pima Diabetes (`RandomForestClassifier`), inspect XAI feature importance, and try interactive Gradio web apps. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/01-Simple_examples.ipynb) |
+| **Core** | [02-Binary_classification.ipynb](notebooks/02-Binary_classification.ipynb) | Binary classification on Pima Diabetes: leak-free `Pipeline` scaling, $K$-fold CV, confusion matrix, precision/recall/F1, thresholds, and SGD vs. Random Forest. | [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab0-ML/notebooks/02-Binary_classification.ipynb) |
 | Optional | [03-PyCaret_quickguide.ipynb](notebooks/03-PyCaret_quickguide.ipynb) | AutoML with PyCaret – rapid prototyping with caveats for medical use. *(Local `pycaret-env` recommended; see note below.)* | Local `uv` *(or view pre-run outputs on GitHub)* |
 
 ### Solution Notebooks:
@@ -65,7 +71,7 @@ We use Python, the most popular programming language for machine learning. The p
 
 ### Environments
 
-**Main environment (Notebooks 01 & 02):** Run directly in **Google Colab** (recommended for quick start) or locally using the main course `uv` environment (`uv sync` in the root directory, kernel `bmed365-2027`; see the main [README](../README.md)).
+**Main environment (Notebooks 01 & 02):** Run directly in **Google Colab** (recommended for quick start) or locally using the main course `uv` environment (`uv sync` in the root directory, kernel `bmed365-2027` in JupyterLab, VS Code, Cursor, or **Google Antigravity**; see the main [README](../README.md)).
 
 **PyCaret environment (Notebook 03 — Optional, local `uv` recommended):** Notebook 03 uses PyCaret 3.3.x, which requires **Python 3.11** and pins older `scikit-learn`/`pandas` versions that conflict with the main Python 3.12 environment — and with Google Colab's default Python 3.12+ runtime (while PyCaret 4.0+ dropped the legacy functional API). Use its isolated Python 3.11 `uv` sub-environment in [`pycaret-env/`](pycaret-env/pyproject.toml):
 
@@ -108,4 +114,4 @@ uv run jupyter lab ..
 ### Medical ML
 
 * [Machine Learning for Healthcare](https://ocw.mit.edu/courses/6-s897-machine-learning-for-healthcare-spring-2019/) - MIT OpenCourseWare course on ML in healthcare.
-* [TRIPOD Statement](https://www.tripod-statement.org/) - Guidelines for reporting predictive models in medicine.
+* [TRIPOD+AI Statement](https://www.tripod-statement.org/) - Guidelines for reporting clinical prediction models using regression or machine learning (BMJ 2024).

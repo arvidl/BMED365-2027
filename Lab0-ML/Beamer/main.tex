@@ -1,213 +1,274 @@
-\documentclass[aspectratio=169]{beamer}
+% =====================================================================
+% BMED365-2027: Lab 0 — Machine Learning, Evaluation & Optional AutoML
+% =====================================================================
+\documentclass[aspectratio=169, 10pt]{beamer}
+
 \usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage[english]{babel}
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black
+}
 
 \usetheme{Madrid}
 \usecolortheme{beaver}
+\setbeamertemplate{navigation symbols}{}
 
-\title{Lab 0: Machine Learning and PyCaret}
-\subtitle{BMED365-2027: Computational Imaging, Modeling and AI in Biomedicine}
-\author{BMED365}
-\date{Spring 2027}
+\title[Lab 0: Machine Learning]{Lab 0: Introduction to Machine Learning in Biomedicine}
+\subtitle{From $y \approx f(\mathbf{X}; \theta)$ to Leak-Free Validation, XAI, and Optional AutoML}
+\author[A. Lundervold (BMED365)]{Arvid Lundervold}
+\institute[UiB \& MMIV]{Department of Biomedicine \& MMIV, University of Bergen\\BMED365 --- Spring 2027}
+\date{Week 1 (January 2027)}
 
 \begin{document}
 
-\frame{\titlepage}
+% ---------------------------------------------------------------------
+\begin{frame}
+    \titlepage
+\end{frame}
 
+% ---------------------------------------------------------------------
 \begin{frame}{Overview}
     \tableofcontents
 \end{frame}
 
+% =====================================================================
 \section{Introduction to Machine Learning}
+% =====================================================================
+
 \begin{frame}{What is Machine Learning (ML)?}
-    \begin{columns}
-        \column{0.6\textwidth}
-        Machine learning is the study of computer algorithms that improve automatically through experience.
-        
-        \vspace{0.5cm}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.58\textwidth}
+        Machine learning is the study of computer algorithms that learn predictive patterns from data rather than hard-coded rules.
+
+        \vspace{0.35cm}
         \textbf{Formal definition (Tom Mitchell):}
-        A computer program is said to learn from experience \textbf{E} with respect to a task \textbf{T} and performance measure \textbf{P}, if its performance on T, as measured by P, improves with experience E.
-        
-        \vspace{0.5cm}
-        \textit{In medicine:} 
+        A program learns from experience \textbf{E} with respect to task \textbf{T} and performance measure \textbf{P} if its performance on \textbf{T}, as measured by \textbf{P}, improves with \textbf{E}.
+
+        \vspace{0.35cm}
+        \textit{In clinical medicine:}
         \begin{itemize}
-            \item \textbf{T}: Diagnose a disease.
-            \item \textbf{E}: Historical patient data.
-            \item \textbf{P}: Accuracy.
+            \item \textbf{T}: Screen or diagnose a disease (e.g., diabetes).
+            \item \textbf{E}: Historical patient measurements ($\mathbf{X}, y$).
+            \item \textbf{P}: Clinically appropriate metrics (Sensitivity, Specificity, F$_1$, ROC-AUC --- \textit{not just Accuracy!}).
         \end{itemize}
-        
-        \column{0.4\textwidth}
+
+        \column{0.39\textwidth}
         \centering
         \includegraphics[width=0.95\textwidth]{images/ml_pipeline.pdf}
     \end{columns}
 \end{frame}
 
-\begin{frame}{ML Paradigms}
-    \begin{itemize}
-        \item \textbf{Supervised Learning:}
-        We have input data $X$ and ground truth (labels) $y$. The goal is to learn a function $f: X \rightarrow y$.
+% ---------------------------------------------------------------------
+\begin{frame}{ML Paradigms \& Our Unifying Equation}
+    \begin{block}{The Unifying BMED365 Equation}
+        \[
+            y \approx f(\mathbf{X}; \theta)
+        \]
+        Measured features $\mathbf{X}$ (clinical labs, biomarkers, image pixels) are mapped to an outcome $y$ via a model $f$ with parameters $\theta$ learned from training data.
+    \end{block}
+
+    \vspace{0.2cm}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{Supervised Learning} (given $\mathbf{X}$ and labels $y$):
         \begin{itemize}
-            \item \textit{Classification:} $y$ is a category (Sick/Healthy).
-            \item \textit{Regression:} $y$ is a continuous value (Blood pressure, Length of stay).
+            \item \textit{Classification:} $y$ is discrete (Diabetes / No diabetes; tumor subtype).
+            \item \textit{Regression:} $y$ is continuous (blood pressure, length of stay).
         \end{itemize}
-        
-        \item \textbf{Unsupervised Learning:}
-        We only have input data $X$. The goal is to find structure in the data.
+
+        \column{0.48\textwidth}
+        \textbf{Unsupervised Learning} (only $\mathbf{X}$, no labels):
         \begin{itemize}
-            \item \textit{Clustering:} Find patient groups.
-            \item \textit{Dimensionality reduction:} Simplify complex data.
+            \item \textit{Clustering:} Discover patient subgroups.
+            \item \textit{Dimensionality reduction:} Compress high-dimensional omics/imaging data.
         \end{itemize}
-    \end{itemize}
+    \end{columns}
 \end{frame}
 
+% =====================================================================
 \section{Classification vs. Regression}
+% =====================================================================
+
 \begin{frame}{Classification vs. Regression}
-    \begin{columns}
-        \column{0.5\textwidth}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
         \textbf{Classification}
         \begin{itemize}
-            \item Discrete output.
-            \item E.g.: Diagnoses (ICD-10 codes).
-            \item Algorithms: Logistic Regression, Decision Trees, Random Forest, SVM.
+            \item Discrete output classes.
+            \item E.g., diagnoses (ICD-10), malignant vs.\ benign.
+            \item Algorithms: Logistic Regression, SGD, Decision Trees, Random Forest, Gradient Boosting.
         \end{itemize}
-        
-        \column{0.5\textwidth}
+
+        \column{0.48\textwidth}
         \textbf{Regression}
         \begin{itemize}
-            \item Continuous output.
-            \item E.g.: Time to event, dosage.
+            \item Continuous numerical output.
+            \item E.g., drug dosage, survival time, organ volume.
             \item Algorithms: Linear Regression, Random Forest Regressor, XGBoost.
         \end{itemize}
     \end{columns}
-    
+
     \vspace{0.2cm}
     \centering
-    \includegraphics[width=0.62\textwidth]{images/class_vs_reg.pdf}
+    \includegraphics[width=0.60\textwidth]{images/class_vs_reg.pdf}
 \end{frame}
 
-\section{Model Evaluation}
-\begin{frame}{How Do We Measure Success?}
-    For classification we use a \textbf{Confusion Matrix}:
-    
-    \begin{table}[]
+% =====================================================================
+\section{Model Evaluation, Validation \& XAI}
+% =====================================================================
+
+\begin{frame}{How Do We Measure Clinical Success?}
+    For binary classification we inspect the \textbf{Confusion Matrix}:
+
+    \begin{table}
         \centering
-        \begin{tabular}{|c|c|c|}
-            \hline
-             & \textbf{Predicted Positive} & \textbf{Predicted Negative} \\ \hline
-            \textbf{Actual Positive} & True Positive (TP) & False Negative (FN) \\ \hline
-            \textbf{Actual Negative} & False Positive (FP) & True Negative (TN) \\ \hline
+        \small
+        \begin{tabular}{@{}lcc@{}}
+            \toprule
+             & \textbf{Predicted Positive} & \textbf{Predicted Negative} \\
+            \midrule
+            \textbf{Actual Positive} & True Positive (TP) & False Negative (FN --- \textit{missed case}) \\
+            \textbf{Actual Negative} & False Positive (FP --- \textit{false alarm}) & True Negative (TN) \\
+            \bottomrule
         \end{tabular}
     \end{table}
-    
-    \vspace{0.2cm}
+
+    \vspace{0.15cm}
     \begin{itemize}
-        \item \textbf{Accuracy:} $\frac{TP + TN}{Total}$ (Can be misleading with imbalanced data!)
-        \item \textbf{Precision:} $\frac{TP}{TP + FP}$ (How many of those we called sick are actually sick?)
-        \item \textbf{Recall (Sensitivity):} $\frac{TP}{TP + FN}$ (How many of the sick did we find?)
-        \item \textbf{F1-Score:} Harmonic mean of Precision and Recall.
+        \item \textbf{Accuracy:} $\frac{TP + TN}{Total}$ \textit{(misleading under class imbalance!)}
+        \item \textbf{Precision (PPV):} $\frac{TP}{TP + FP}$ \textit{(of those flagged sick, how many truly are?)}
+        \item \textbf{Recall / Sensitivity:} $\frac{TP}{TP + FN}$ \textit{(of truly sick patients, how many did we catch?)}
+        \item \textbf{Specificity:} $\frac{TN}{TN + FP}$ \quad $\cdot$ \quad \textbf{F$_1$-Score:} harmonic mean of Precision and Recall.
+        \item \textbf{Thresholds \& ROC-AUC:} Moving the decision threshold trades Sensitivity against Specificity; AUC summarizes ranking across all thresholds.
     \end{itemize}
 \end{frame}
 
-\begin{frame}{Bias-Variance Tradeoff}
-    A central challenge in ML is the balance between \textit{bias} and \textit{variance}.
-    
-    \begin{columns}
-        \column{0.5\textwidth}
-        \textbf{Underfitting (High Bias):}
+% ---------------------------------------------------------------------
+\begin{frame}{Bias--Variance Tradeoff, Cross-Validation \& Data Leakage}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        \textbf{Underfitting vs.\ Overfitting:}
         \begin{itemize}
-            \item The model is too simple.
-            \item Does not capture the pattern in the data.
-            \item Poor on both training and test.
+            \item \textbf{Underfitting (High Bias):} Too simple; poor on both training and test data.
+            \item \textbf{Overfitting (High Variance):} Memorizes training noise; great on training, poor on unseen patients.
         \end{itemize}
-        
-        \column{0.5\textwidth}
-        \textbf{Overfitting (High Variance):}
+
+        \vspace{0.2cm}
+        \textbf{Validation Strategy:}
         \begin{itemize}
-            \item The model is too complex.
-            \item Learns "noise" in the training data.
-            \item Good on training, poor on test.
+            \item Lock away an untouched \textbf{hold-out test set} for final reporting only.
+            \item Use \textbf{$K$-fold cross-validation} on training data for model selection.
         \end{itemize}
+
+        \column{0.48\textwidth}
+        \begin{alertblock}{Preventing Data Leakage with \texttt{Pipeline}}
+            \footnotesize
+            Never fit \texttt{StandardScaler} (or imputation / feature selection) on all of $X_{\text{train}}$ \textit{before} cross-validation!\\
+            \vspace{0.15cm}
+            Wrap preprocessing + classifier inside \texttt{make\_pipeline(StandardScaler(), clf)} so each CV fold fits scaling strictly on its own training split.
+        \end{alertblock}
+
+        \vspace{0.15cm}
+        {\footnotesize \textbf{Clinical Reporting:} Follow \href{https://www.tripod-statement.org/}{\textbf{TRIPOD+AI}} (BMJ 2024) for transparent validation, calibration, and subgroup reporting.}
     \end{columns}
-    \vspace{0.5cm}
-    \textit{The goal is to find the "sweet spot" that generalizes well to new data.}
 \end{frame}
 
-\section{PyCaret}
-\begin{frame}{PyCaret: Automated ML}
-    PyCaret is a "low-code" library that automates large parts of the ML workflow.
-    
+% ---------------------------------------------------------------------
+\begin{frame}{Explainable AI (XAI) \& Trustworthy Medical ML}
+    A high AUC is not enough for clinical adoption --- clinicians need to understand \textit{why} a model predicts high risk:
     \begin{itemize}
-        \item \textbf{setup():} Initializes the environment, handles missing values, encodes categorical variables, splits data.
-        \item \textbf{compare\_models():} Trains and evaluates many algorithms side-by-side.
-        \item \textbf{create\_model():} Trains a specific model.
-        \item \textbf{tune\_model():} Optimizes hyperparameters automatically.
-        \item \textbf{plot\_model():} Generates standardized figures (ROC, Feature Importance).
+        \item \textbf{Global explanations:} Which biomarkers drive the model overall? (Random Forest feature importance, permutation importance, summary SHAP plots).
+        \item \textbf{Local explanations:} Why was \textit{this specific patient} flagged? (SHAP waterfall plots, feature deviation tables in interactive Gradio demos).
+        \item \textbf{Dataset bias \& provenance:} Pima Indians Diabetes (1988, 768 women from one population, missing values encoded as \texttt{0}) illustrates why historical bias and domain shift must always be audited!
     \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{Example PyCaret Code}
-    \begin{verbatim}
+% =====================================================================
+\section{Optional AutoML: PyCaret}
+% =====================================================================
+
+\begin{frame}[fragile]{Optional AutoML: PyCaret (Rapid Prototyping with Caveats)}
+    \begin{columns}[T,onlytextwidth]
+        \column{0.48\textwidth}
+        PyCaret automates boilerplate ML comparisons:
+        \begin{itemize}
+            \item \texttt{setup()}: preprocessing, splits, CV folds.
+            \item \texttt{compare\_models()}: benchmarks 15+ models.
+            \item \texttt{tune\_model()} / \texttt{plot\_model()}: ROC, calibration, SHAP.
+        \end{itemize}
+        \begin{alertblock}{\scriptsize Optional \& Local Python 3.11 Only}
+            \scriptsize PyCaret 3.3.x requires Python 3.11 (\texttt{Lab0-ML/pycaret-env}, incompatible with Colab's Python 3.12+). Beware \textbf{indirect data leakage} from comparing many models blindly --- never deploy AutoML without clinical audit!
+        \end{alertblock}
+
+        \column{0.49\textwidth}
+        {\scriptsize
+        \begin{verbatim}
 from pycaret.classification import *
 
-# 1. Setup
-exp = setup(data=diabetes_df, target='Class variable', session_id=123)
+# 1. Setup on Pima Diabetes ('diabetes' target)
+exp = setup(
+    data=diabetes,
+    target='diabetes',
+    session_id=42
+)
 
-# 2. Compare models
-best_model = compare_models()
+# 2. Benchmark models via CV
+best = compare_models()
 
-# 3. Analyze
-evaluate_model(best_model)
+# 3. Inspect ROC, calibration & SHAP
+plot_model(best, plot='auc')
 
-# 4. Predict
-predictions = predict_model(best_model, data=new_data)
-    \end{verbatim}
+# 4. Evaluate on hold-out test set
+preds = predict_model(best)
+        \end{verbatim}
+        }
+    \end{columns}
 \end{frame}
 
-\section{Notebooks and Exercises}
-\begin{frame}{Overview of Lab 0 Notebooks}
+% =====================================================================
+\section{Lab 0 Notebooks \& The Road Ahead}
+% =====================================================================
+
+\begin{frame}{Overview of Lab 0 Notebooks (Core vs.\ Optional)}
     \begin{enumerate}
-        \item \textbf{01-Simple\_examples.ipynb}:
+        \item \textbf{\texttt{01-Simple\_examples.ipynb}} \textit{(Core --- Colab or local \texttt{uv})}:
         \begin{itemize}
-            \item Manual implementation of simple ML concepts.
-            \item Understand decision trees and logistic regression "under the hood".
+            \item End-to-end \texttt{RandomForestClassifier} on Iris and Pima Diabetes ($y \approx f(\mathbf{X}; \theta)$).
+            \item Evaluation metrics, XAI feature importance, 15 ethics/coding tasks, and interactive Gradio web apps.
         \end{itemize}
-        
-        \item \textbf{02-Binary\_classification.ipynb}:
+
+        \item \textbf{\texttt{02-Binary\_classification.ipynb}} \textit{(Core --- Colab or local \texttt{uv})}:
         \begin{itemize}
-            \item Classify the Pima Indians Diabetes dataset.
-            \item Focus on data exploration (EDA) and model validation.
+            \item Deep dive on Pima Diabetes: leak-free \texttt{StandardScaler} \texttt{Pipeline}, $K$-fold CV, confusion matrix, precision/recall/F$_1$, threshold tuning, and SGD vs.\ Random Forest.
         \end{itemize}
-        
-        \item \textbf{03-PyCaret\_quickguide.ipynb}:
+
+        \item \textbf{\texttt{03-PyCaret\_quickguide.ipynb}} \textit{(Optional --- local \texttt{pycaret-env} or view on GitHub)}:
         \begin{itemize}
-            \item Efficient ML workflow with PyCaret on the same dataset.
-            \item Comparison of how much time you save!
+            \item Rapid AutoML benchmarking, calibration, SHAP, and critical warnings on indirect data leakage in medical research.
         \end{itemize}
     \end{enumerate}
+    {\footnotesize \textit{Solution notebooks (\texttt{01a}, \texttt{02a}, \texttt{03a}) are provided --- practice Productive Friction and attempt tasks first!}}
 \end{frame}
 
-\begin{frame}{Key Learning Points}
+% ---------------------------------------------------------------------
+\begin{frame}{Key Takeaways \& Next Stops in BMED365}
     \begin{itemize}
-        \item \textbf{Data is most important:} "Garbage in, garbage out". Spend time understanding the data.
-        \item \textbf{Validation:} Never trust training score alone. Use cross-validation or a hold-out test set.
-        \item \textbf{Base rate:} Always check if the model beats a simple guess (e.g., "everyone is healthy").
-        \item \textbf{Interpretability:} Sometimes a simple model (Linear Regression) is better than a complex one (Black Box) if we need to understand \textit{why}.
+        \item \textbf{Data quality first:} ``Garbage in, garbage out'' --- inspect distributions, zero-coded missing values, and population bias before modeling.
+        \item \textbf{Leak-free validation:} Keep preprocessing inside a \texttt{Pipeline}, use $K$-fold CV for selection, and touch the hold-out test set only once.
+        \item \textbf{Clinical metrics over raw accuracy:} Choose thresholds and metrics (Sensitivity, Specificity, PPV, AUC, calibration) according to clinical consequences.
+        \item \textbf{Companion slides:} See \texttt{M-MachineLearning/main.pdf} and \texttt{E-Evaluation/main.pdf} for full topic coverage (\texttt{M01--M10}, \texttt{E01--E10}).
     \end{itemize}
-\end{frame}
 
-\begin{frame}{Summary}
-    Today we have laid the foundation for the rest of the course.
-    \begin{itemize}
-        \item We have defined ML.
-        \item We have looked at the difference between classification and regression.
-        \item We have introduced PyCaret as a powerful tool.
-    \end{itemize}
-    
-    In the next lab (Lab 1) we will look at how we can use \textbf{Network Science} to find patients that are similar to each other (PSN).
+    \vspace{0.25cm}
+    \textbf{Next in Block 1:} \textbf{Lab 1} introduces \textbf{Network Science \& Patient Similarity Networks (PSN)}, followed by the \textbf{Quick Start} clinic (Tue 12 Jan) and \textbf{Lab 2 (Deep Learning, Fri 15 Jan)}.
 \end{frame}
 
 \end{document}
