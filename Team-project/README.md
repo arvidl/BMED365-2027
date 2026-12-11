@@ -240,7 +240,7 @@ The **BraTS Challenge** is an annual international competition focusing on brain
 
 - Lundervold AS, Lundervold A. **An overview of deep learning in medical imaging focusing on MRI.** Zeitschrift für Medizinische Physik 2019;29(2):102-127. [[link](https://www.sciencedirect.com/science/article/pii/S0939388918301181)]
 
-- Rudie JD et al. **Emerging Applications of Artificial Intelligence in Neuro-Oncology.** Radiology 2019;290(3):607-618. [[link](https://pubs.rsna.org/doi/10.1148/radiol.2019181928)]
+- Rudie JD et al. **Emerging Applications of Artificial Intelligence in Neuro-Oncology.** Radiology 2019;290(3):607-618. [[link](https://pubs.rsna.org/doi/10.1148/radiol.2018181928)]
 
 #### Clinical Applications
 
@@ -373,7 +373,7 @@ Even though you will not run code yourself, it is useful to know which tools exi
 | Dataset | Description | Link |
 |---------|-------------|------|
 | **BraTS Challenge Data** | Multimodal MRI with expert segmentations | [[synapse.org/brats](https://www.synapse.org/brats)] |
-| **TCGA-GBM** | The Cancer Genome Atlas Glioblastoma collection | [[TCIA](https://wiki.cancerimagingarchive.net/display/Public/TCGA-GBM)] |
+| **TCGA-GBM** | The Cancer Genome Atlas Glioblastoma collection | [[TCIA](https://www.cancerimagingarchive.net/collection/tcga-gbm/)] |
 | **UCSF-PDGM** | Preoperative Diffuse Glioma MRI (500 patients) | [[TCIA](https://wiki.cancerimagingarchive.net/pages/viewpage.action?pageId=119705830)] |
 | **The Cancer Imaging Archive** | General repository for cancer imaging data | [[cancerimagingarchive.net](https://www.cancerimagingarchive.net/)] |
 

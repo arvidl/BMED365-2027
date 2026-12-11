@@ -41,13 +41,9 @@ Download Patient1.zip (from https://zenodo.org/records/7575859) and save it in t
 
 ### Video lectures:
 
-- _Imaging Mass Cytometry in View: Researchers talk about how Imaging Mass Cytometry is driving high-multiplex tissue imaging_  by [Standard BioTools](https://www.standardbio.com/products/technologies/imaging-mass-cytometry) (previously Fluidigm) [[link](https://share.vidyard.com/watch/neWdnyfKFwf7wewcpErsZ6)] (2:31 min)
-  
 - _Uncovering Cellular Networks by Imaging Mass Cytometry_ by [Bernd Bodenmiller](https://scholar.google.com/citations?user=-crrFJYAAAAJ&hl=en), University of Zurich & ETH Zurich [[link](https://youtu.be/j3DSbg-oB8w?si=0PDiQHuHfvlUy26j)] (27:45 min)
    - see also the [Bodenmiller lab](https://www.bodenmillerlab.com) and their GitHub repo (https://github.com/BodenmillerGroup)
 
-- _Tools and Trailblazers: Data Analysis Strategies and User-Developed Software Approaches_ by Standard BioTools IMC Forum [[link](https://videos.imaging.standardbio.com/watch/13scaWcA12JnXCZg8fsLQh)] (1:55:56 hrs)
-   
 ### Readings:
 
 - Standard BioTools. _Need some tips on getting started with IMC?_ Blog [[link](https://www.standardbio.com/resources/blog-articles/2022/imc-data-analysis-forum-session1)]
@@ -68,7 +64,7 @@ Download Patient1.zip (from https://zenodo.org/records/7575859) and save it in t
    - Data on [Zenodo](https://zenodo.org/records/7884599)
    - Nature paper (01 Feb 2023) [link](https://www.nature.com/articles/s41586-022-05680-3)
 
-- _MCD Viewer_ [[link](https://www.standardbio.com/FluidigmSite_Assets/PrdSrv_Software/Software-Packages/MCD_Viewer/MCDViewer_V1.0.560.6_InstallationPack.zip)] A free software for viewing and exporting MCD files (Windows only).
+- _MCD Viewer_ [[Standard BioTools software](https://standardbio.com/products-services/software/)] A free software for viewing and exporting MCD files (Windows only; registration required on the Standard BioTools website).
 
 <!--
 - _100 Days of NLP </>_ by Raviraja Ghanta [[link](https://github.com/graviraja/100-Days-of-NLP)] A visual guide through NLP with Jupyter notebooks (using colab).

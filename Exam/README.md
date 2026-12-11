@@ -14,7 +14,7 @@ To sit the final digital home exam in Inspera, students must have **individually
 > **Assessment architecture (aligned with UiB & NOU 2026:14):** Physical attendance and live oral performance in these two compulsory campus activities serve as BMED365's **supervised, individually registered controlling elements**. Together with the 2-hour digital home exam (which permits *Centaur/Cyborg* AI use with mandatory provenance logging), they verify both independent conceptual mastery and responsible, transparent use of medical AI.
 
 ## Location and Preparation
-The digital home exam will take place in [Inspera](https://www.inspera.com). Please make sure you are able to login to [UiB/Inspera](https://vurdering.uib.no) at least 15 minutes before the scheduled start time (more details at https://www.uib.no/en/student/125772/preparing-exams). Note: In addition to preparing yourself academically, you must also remember to check that your computer and login are ready to use at the examination. This is your responsibility as a student.
+The digital home exam will take place in [Inspera](https://www.inspera.com). Please make sure you are able to login to [UiB/Inspera](https://vurdering.uib.no) at least 15 minutes before the scheduled start time (more details on [preparing for your written exam](https://www.uib.no/en/for-students/exams-and-submissions/get-ready-for-your-written-exam) and [Inspera at UiB](https://www.uib.no/en/for-students/tools-and-services/exam-system-inspera)). Note: In addition to preparing yourself academically, you must also remember to check that your computer and login are ready to use at the examination. This is your responsibility as a student.
 
 ## Exam Format
 

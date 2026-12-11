@@ -156,13 +156,13 @@ Rules:
 8. **Shen, J. H., & Tamkin, A.** (2026). [How AI Impacts Skill Formation](https://doi.org/10.48550/arXiv.2601.20245). *arXiv:2601.20245*.
 9. **Lee, H.-P., Sarkar, A., Tankelevitch, L., et al.** (2025). [The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects from a Survey of Knowledge Workers](https://doi.org/10.1145/3706598.3713778). *Proceedings of ACM CHI '25*.
 10. **Dell'Acqua, F., McFowland III, E., Mollick, E. R., et al.** (2023). [Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality](https://doi.org/10.2139/ssrn.4573321). *Harvard Business School Working Paper 24-013*.
-11. **Mollick, E. R., & Mollick, L.** (2023). [Assigning AI: Seven Approaches for Students, with Prompts](https://doi.org/10.2139/ssrn.4475995). *Wharton Generative AI Labs* ([genai.wharton.upenn.edu](https://genai.wharton.upenn.edu/)).
+11. **Mollick, E. R., & Mollick, L.** (2023). [Assigning AI: Seven Approaches for Students, with Prompts](https://doi.org/10.2139/ssrn.4475995). *Wharton Generative AI Labs* ([gail.wharton.upenn.edu](https://gail.wharton.upenn.edu/)).
 12. **Bjork, E. L., & Bjork, R. A.** (2011). [Making Things Hard on Yourself, But in a Good Way: Creating Desirable Difficulties to Enhance Learning](https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/04/EBjork_RBjork_2011.pdf). In *Psychology and the Real World* (pp. 56–64).
 
 ### Python & Jupyter Self-Study
 - [Kaggle Learn: Intro to Python](https://www.kaggle.com/learn/python) — Free, short interactive exercises
 - [Jupyter Notebook 101](https://www.kaggle.com/code/jhoward/jupyter-notebook-101) — Jeremy Howard's practical introduction
-- [Wharton Generative AI Labs Prompt Library](https://genai.wharton.upenn.edu/prompt-library/) — Open educational prompts for tutoring and simulation
+- [Wharton Generative AI Labs Prompt Library](https://gail.wharton.upenn.edu/prompt-library/) — Open educational prompts for tutoring and simulation
 
 ---
 
