@@ -28,7 +28,8 @@ The repo is developed on two machines (a MacBook Pro M4 Max and a Dell Precision
 
 - Running a notebook rewrites its outputs, execution counts and metadata. Do not commit a notebook that was only run as a test; discard the changes with `git restore <notebook>`.
 - To test a notebook without touching it, execute it into a directory outside the repo:
-  `uv run jupyter nbconvert --to notebook --execute <nb>.ipynb --ExecutePreprocessor.kernel_name=python3 --output-dir <scratch dir>`
+  `uv run jupyter nbconvert --to notebook --execute <nb>.ipynb --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.kernel_manager_class=jupyter_client.manager.KernelManager --output-dir <scratch dir>`
+  Use the synchronous `KernelManager` to avoid a macOS `AsyncKernelManager` / `pyzmq` 27.3 missed-wakeup bug in `nbclient` 0.11.0 where a completed cell can stall for the full cell `timeout` before reading an already-delivered `execute_reply`. Do not use `--ExecutePreprocessor.store_widget_state=False` with `nbclient` 0.11.0 (it raises `KeyError` on `ipywidgets.Output()`).
 - Commit changed outputs only when updating them is the purpose of the change.
 - Keep each notebook's `kernelspec` as `"name": "python3"` and a `display_name` that matches the local uv kernel: `bmed365-2027` for the root environment, `Python (BMED365 - PyCaret)`, `BMED365IMC`, or `Python (BMED365 - MLX Bio)` for the three separate environments. Colab only knows `python3`. Selecting a kernel in Cursor rewrites `name` to that kernel (for example `bmed365-2027` or `.venv`); do not commit that rewrite. Restore `name` to `python3` before committing.
 - Many notebooks contain large embedded images. Do not print or read whole notebooks into context; search for the specific cell.
