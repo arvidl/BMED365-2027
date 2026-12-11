@@ -362,7 +362,7 @@ Even though you will not run code yourself, it is useful to know which tools exi
 
 - 3DUnetCNN pretrained models for BraTS: [[Zenodo](https://zenodo.org/record/4289225)]
 
-![Brain Tumor Segmentation Illustration](https://github.com/ellisdg/3DUnetCNN/raw/master/legacy/doc/tumor_segmentation_illusatration.gif)
+![Brain Tumor Segmentation Illustration](https://raw.githubusercontent.com/ellisdg/3DUnetCNN/master/doc/viz/tumor_segmentation_illusatration.gif)
 *Brain tumor segmentation example from the 3DUnetCNN BraTS tutorial*
 
 ---
