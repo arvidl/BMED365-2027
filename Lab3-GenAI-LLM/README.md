@@ -163,7 +163,7 @@ For those who want to go deeper into special topics:
 ### Technical Supplement
 | # | Notebook | Description | 1-Click Colab |
 |---|----------|-------------|---------------|
-| 00 | [Test LLM Locally](../Lab5-Comp-Mod/00-test-llm.ipynb) | Running local models with Ollama | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab5-Comp-Mod/00-test-llm.ipynb) |
+| 00 | [Test LLM Locally](../Lab5-Comp-Mod/00-test-llm.ipynb) | Running local models with Ollama (local for live runs; offline-safe `RUN_LIVE_OLLAMA = False` in Colab) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/arvidl/BMED365-2027/blob/main/Lab5-Comp-Mod/00-test-llm.ipynb) |
 
 ---
 
@@ -303,7 +303,7 @@ All notebooks in this lab follow best practices for scientific reproducibility:
 - Familiarity with graphs/PSNs ([Lab 1](../Lab1-NetworkSci-PSN/README.md)) and deep learning ([Lab 2](../Lab2-DL/README.md))
 - Google account for **Google Colab** (all 9 notebooks run fast on free CPU), or local `uv sync` (`bmed365-2027` kernel in **Google Antigravity**, JupyterLab, VS Code, or Cursor)
 - UiB login for **[chat.uib.no](https://chat.uib.no)** (free, GDPR-safe institutional AI chat)
-- For notebook `09`: runs **100% offline in simulation mode** (`RUN_LIVE_API = False`); OpenAI/Anthropic API keys are strictly optional
+- Neither notebook `04` nor `09` requires API keys to run (`04` checks optional SDKs only; `09` runs **100% offline in simulation mode** with `RUN_LIVE_API = False`); OpenAI/Anthropic API keys are strictly optional
 
 ---
 
