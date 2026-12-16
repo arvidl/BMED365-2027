@@ -15,6 +15,10 @@ Two editable A4 portrait (`210 × 297 mm`) presentation posters introducing BMED
 - **LaTeX / TikZ version (Swiss-academic design):** [bmed365-2027-poster-tikz.pdf](./bmed365-2027-poster-tikz.pdf) ([editable LaTeX/TikZ source](./bmed365-2027-poster-tikz.tex)) — Pure `pdflatex` + TikZ poster with top-level `\newcommand` semester metadata macros, native TeX math, `fontawesome5` icons, and `qrcode` blocks
 - **Prompt & AI provenance:** [bmed365-2027-poster-prompt-and-provenance.pdf](./bmed365-2027-poster-prompt-and-provenance.pdf) ([Markdown source](./bmed365-2027-poster-prompt-and-provenance.md)) — Exact prompt, AI platform/model, and local build toolchain used to create both posters
 
+## Course AI Assistant (Google NotebookLM)
+
+- **Prompt, source manifest & AI provenance:** [bmed365-2027-assistant-prompt-and-provenance.md](./bmed365-2027-assistant-prompt-and-provenance.md) — Transparent configuration, curated source list, and Socratic *Centaur/Cyborg* tutoring instructions for the free BMED365 Medical AI Assistant in Google NotebookLM (also portable to `chat.uib.no`, `copilot.uib.no`, Claude, ChatGPT, or Gemini)
+
 ## Topic Presentations (Beamer)
 
 | Topic | Folder | Description |
