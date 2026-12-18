@@ -1,19 +1,18 @@
 \documentclass[11pt]{article}
 \usepackage[utf8]{inputenc}
-\usepackage{graphicx}
+\usepackage[T1]{fontenc}
 \usepackage[left=2.5cm,top=2.5cm,right=2.5cm,bottom=2.5cm]{geometry}
 \usepackage{times} % font type
-\usepackage{url} % for clickable web addresses in PDF document
 \usepackage{graphicx} % for figures
 \usepackage{float} % to force figure or table here [H]
-\usepackage{multirow} % For tables with different rows and columns
-\usepackage{lipsum}  % for placeholder text (lorem ipsum ...)
+\usepackage{multirow} % for tables with different rows and columns
+\usepackage{lipsum} % for placeholder text (lorem ipsum ...)
 \usepackage{booktabs} % for toprule, midrule, bottomrule
+\usepackage[hidelinks]{hyperref} % clickable URLs and cross-references in PDF
 %\usepackage{biblatex}
 
-
 \title{Precision medicine and quantitative imaging in glioblastoma}
-\author{BMED365  (Computational imaging, modelling and AI in biomedicine) \\
+\author{BMED365 (Computational imaging, modelling and AI in biomedicine) \\
 4 - 28 January 2027\\
 {\footnotesize \url{https://github.com/arvidl/BMED365-2027}}}
 \date{Team \#k}
@@ -21,12 +20,11 @@
 
 \maketitle
 
-
 \noindent Team \#k members:\, ($b_1$, $b_2$, $b_3$, $b_4$) \\
 
-\noindent John Smith $b_1$)\\
+\noindent John Smith ($b_1$)\\
 $\cdots$\\
- Mary Johnson ($b_4$)
+Mary Johnson ($b_4$)
 
 \begin{scriptsize}
 \subsection*{Report Organization}
@@ -39,11 +37,11 @@ $\cdots$\\
 \toprule
 \textbf{Section} & \textbf{Content} & \textbf{Questions to Consider} \\
 \midrule
-Background & Brief introduction to the field & What is the clinical problem? What are current approaches? \\
-Objectives & Aims and expected outcomes & What do you want to achieve? Why is it relevant? \\
-Materials & Data sources, patient cohorts & Which datasets would you use? What kind of images? \\
-Methods & Imaging analysis, ML approaches & How would you process images? Which methods would you apply? \\
-Evaluation & How to assess results & How would you know if your approach works? \\
+Background & Brief introduction to the field & What is the clinical problem? What are current standards (WHO CNS5, RANO 2.0)? \\
+Objectives & Aims and expected outcomes & What do you want to achieve? Why is it clinically relevant? \\
+Materials & Data sources, patient cohorts & Which WHO CNS5 / longitudinal datasets and modalities would you use? \\
+Methods & Imaging analysis, AI/ML approaches & How would you preprocess, model, and validate across sites? \\
+Evaluation & How to assess results & Which overlap, boundary, calibration, and reporting standards apply? \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -58,53 +56,49 @@ Evaluation & How to assess results & How would you know if your approach works? 
 Background and Objectives & 20\% & Clear description of the problem, well-defined aims, understanding of clinical relevance \\
 Materials and Methods & 30\% & Appropriate choice of data and methods, logical workflow, demonstration of understanding \\
 Relevance and Impact & 20\% & Why this project matters, potential benefits, realistic scope \\
-Ethics and Data Management & 20\% & Awareness of privacy and ethical issues, basic data management plan, FAIR principles \\
-Writing Quality & 10\% & Clear structure, appropriate use of references, readable figures, good language \\
+Ethics and Data Management & 20\% & Awareness of privacy, bias, EU AI Act/GDPR/EHDS, basic DMP, FAIR principles \\
+Writing Quality & 10\% & Clear structure, verified references, readable figures, good language \\
 \bottomrule
 \end{tabular}
 \end{table}
 \begin{quote}
-\textbf{Note}: We do not expect you to propose something completely novel or to have deep technical expertise. We are looking for evidence that you understand the field, can describe a reasonable approach, and have thought carefully about the ethical dimensions.
+\textbf{Note}: We do not expect you to propose something completely novel or to have deep technical expertise. We are looking for evidence that you understand the field, can describe a reasonable approach, and have thought carefully about validation and ethical dimensions. Remember to include the mandatory \textbf{AI Provenance Declaration} at the end of your submitted PDF (excluded from page limits).
 \end{quote}
 \end{scriptsize}
 
-\vspace{3mm}
+\newpage
 \section{Research plan} % 3-5 pages incl. figures and bibliography
-
-\vspace{3mm}
 
 \subsection{A brief background to the field}
 
-Glioblastoma is ...  \cite{Louis2021}. ...  Aldape et al. \cite{Aldape2019} ... 
-DUMMY TEXT:
-%\lipsum
-\lipsum[5]
+Glioblastoma (\textit{IDH}-wildtype, CNS WHO grade 4) remains the most aggressive primary brain tumor in adults, with median overall survival around 14--16 months despite maximal safe resection, radiotherapy, and temozolomide \cite{Aldape2019}. Under WHO CNS5 \cite{Louis2021} and recent cIMPACT-NOW updates \cite{Wesseling2026}, integrated diagnosis combines histology with molecular criteria (\textit{IDH}-wildtype status, \textit{TERT} promoter mutation, \textit{EGFR} amplification, +7/$-$10, \textit{MGMT} methylation, and DNA methylation profiling). Quantitative pre- and post-treatment imaging is increasingly standardized through RANO~2.0 \cite{Wen2023}, volumetric resection criteria (RANO resect), and amino acid PET (PET RANO~1.0 \cite{Albert2024}), particularly to address post-surgical monitoring and pseudoprogression.
+
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[5]
 
 \subsection{Objectives and expected impact}
 
-DUMMY TEXT:
-%\lipsum
-\lipsum[5]
+Describe 2--4 concrete, realistic specific aims---for example, combining multiparametric MRI (mpMRI) with multiscale histopathology/spatial heterogeneity \cite{Mathur2024,Kondepudi2025}, physics-informed tumor growth modeling for individualized radiotherapy \cite{Balcerak2025}, or patient similarity networks (PSN) for multimodal patient stratification \cite{Pai2018}.
 
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[5]
 
 \subsection{Material and methods}
 
-DUMMY TEXT:
-%\lipsum
-\lipsum[6] \\
+Outline your preprocessing (co-registration, skull-stripping/defacing, intensity normalization, handling missing sequences or post-treatment resection cavities) and modeling choices---such as a self-configuring 3D segmentation baseline (\texttt{nnU-Net} \cite{Isensee2024} or MONAI/\texttt{fastMONAI}), neuroimaging or medical foundation models (\texttt{BrainIAC} \cite{Tak2026}, \texttt{MedSAM} \cite{Ma2024}), privacy-preserving federated learning (\texttt{FeTS} \cite{Pati2022}), neurosymbolic WHO CNS5 reasoning, or PSN-based multimodal fusion \cite{Pai2018}. If proposing radiogenomics (e.g., predicting \textit{IDH} or \textit{MGMT} from MRI), explicitly address domain shift and external validation pitfalls \cite{Saeed2023}.
+
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[6]
 
 Table is given in Tab.~\ref{tab:bmed365-dummy} ...
 
 % See: https://www.overleaf.com/learn/latex/tables#Creating_a_simple_table_in_LaTeX
 \begin{table}[H]
 \begin{center}
-\begin{tabular}{ |c|c|c| } 
+\begin{tabular}{ |c|c|c| }
  \hline
- header 1 & header 2 & header 3 \\ 
+ header 1 & header 2 & header 3 \\
  \hline
- cell1 & cell2 & cell3 \\ 
- cell4 & cell5 & cell6 \\ 
- cell7 & cell8 & cell9 \\ 
+ cell1 & cell2 & cell3 \\
+ cell4 & cell5 & cell6 \\
+ cell7 & cell8 & cell9 \\
  \hline
 \end{tabular}
 \end{center}
@@ -112,34 +106,60 @@ Table is given in Tab.~\ref{tab:bmed365-dummy} ...
 \label{tab:bmed365-dummy}
 \end{table}
 
-
-
 Data is illustrated in Fig.~\ref{fig:bmed365-dummy} ...
 
 \begin{figure}[H]
-a)  \hspace{32mm} b) \hspace{32mm}  c) \hspace{32mm}  d) \\
+\centering
+a) \hspace{32mm} b) \hspace{32mm} c) \hspace{32mm} d) \\
 \includegraphics[width=0.9\textwidth]{bmed365_dummy_fig.png}
-\caption{This is a BMED365 dummy figure. (a) T2w, (b) FLAIR, (c) T1w, (d) T1wGd. (Image taken from study TCGA-06-1802 in the TCGA-GBM data collection [ref \cite{TCGA-GBM} in Section 2])}
+\caption{This is a BMED365 dummy figure. (a) T2w, (b) FLAIR, (c) T1w, (d) T1wGd. (Illustrative preoperative mpMRI from study TCGA-06-1802 in the TCGA-GBM collection [ref~\cite{TCGA-GBM} in Section~2]; see Section~2 for modern WHO CNS5 and post-treatment cohorts.)}
 \label{fig:bmed365-dummy}
 \end{figure}
 
-
-
 \subsection{Evaluation}
 
-DUMMY TEXT:
-%\lipsum
-\lipsum[7]
+Specify patient-level splitting, multi-center external validation (including underrepresented populations such as BraTS-Africa), and clinically meaningful metrics following \textit{Metrics Reloaded} \cite{MaierHein2024}---pairing overlap metrics (Dice) with boundary metrics (HD95 / NSD) for segmentation, and discrimination (AUROC/PR-AUC) with calibration and uncertainty estimation for clinical prediction. Align study reporting with \texttt{CLAIM} 2024 \cite{Tejani2024} and \texttt{TRIPOD+AI} \cite{Collins2024}.
 
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[7]
 
 \begin{footnotesize}
-\begin{thebibliography}{14} 
+\begin{thebibliography}{15}
 
-\bibitem{Louis2021} Louis DN, Perry A, Wesseling P et al. The 2021 WHO Classification of Tumors of the Central Nervous System: a summary. Neuro-Oncology 2021;23(8):1231–1251.\\ \scriptsize{\url{https://doi.org/10.1093/neuonc/noab106}}
+\bibitem{Louis2021} Louis DN, Perry A, Wesseling P et al. The 2021 WHO Classification of Tumors of the Central Nervous System: a summary. \textit{Neuro-Oncology} 2021;23(8):1231--1251.\\ \scriptsize{\url{https://doi.org/10.1093/neuonc/noab106}}
 
-\bibitem{Aldape2019} Aldape K, Brindle KM, Chesler L et al. Challenges to curing primary brain tumours. Nat Rev Clin Oncol 2019;16:509–520.\\ \scriptsize{\url{https://doi.org/10.1038/s41571-019-0177-5}}
+\bibitem{Wesseling2026} Wesseling P, Capper D, Reifenberger G et al. cIMPACT-NOW update 11: Proposal on adaptation of diagnostic criteria for \textit{IDH}- and \textit{H3}-wildtype diffuse high-grade gliomas and for posterior fossa ependymal tumors. \textit{Brain Pathology} 2026;36(1):e70035.\\ \scriptsize{\url{https://doi.org/10.1111/bpa.70035}}
 
-% Add references being used
+\bibitem{Aldape2019} Aldape K, Brindle KM, Chesler L et al. Challenges to curing primary brain tumours. \textit{Nat Rev Clin Oncol} 2019;16:509--520.\\ \scriptsize{\url{https://doi.org/10.1038/s41571-019-0177-5}}
+
+\bibitem{Wen2023} Wen PY, van den Bent MJ, Youssef G et al. RANO 2.0: Update to the Response Assessment in Neuro-Oncology Criteria for High- and Low-Grade Gliomas in Adults. \textit{J Clin Oncol} 2023;41(29):5187--5199.\\ \scriptsize{\url{https://doi.org/10.1200/JCO.23.01059}}
+
+\bibitem{Albert2024} Albert NL, Galldiks N, Ellingson BM et al. PET-based response assessment criteria for diffuse gliomas (PET RANO 1.0): a report of the RANO group. \textit{Lancet Oncol} 2024;25(1):e29--e41.\\ \scriptsize{\url{https://doi.org/10.1016/S1470-2045(23)00525-9}}
+
+\bibitem{Mathur2024} Mathur R, Wang Q, Schupp PG et al. Glioblastoma evolution and heterogeneity from a 3D whole-tumor perspective. \textit{Cell} 2024;187(2):446--463.e16.\\ \scriptsize{\url{https://doi.org/10.1016/j.cell.2023.12.013}}
+
+\bibitem{Kondepudi2025} Kondepudi A, Pekmezci M, Hou X et al. Foundation models for fast, label-free detection of glioma infiltration. \textit{Nature} 2025;637(8045):439--445.\\ \scriptsize{\url{https://doi.org/10.1038/s41586-024-08169-3}}
+
+\bibitem{Balcerak2025} Balcerak M, Weidner J, Karnakov P et al. Individualizing glioma radiotherapy planning by optimization of a data and physics-informed discrete loss. \textit{Nat Commun} 2025;16:5982.\\ \scriptsize{\url{https://doi.org/10.1038/s41467-025-60366-4}}
+
+\bibitem{Isensee2024} Isensee F, Wald T, Ulrich C et al. nnU-Net Revisited: A Call for Rigorous Validation in 3D Medical Image Segmentation. \textit{MICCAI 2024}, LNCS 15007, pp. 488--498.\\ \scriptsize{\url{https://doi.org/10.1007/978-3-031-72114-4_47}}
+
+\bibitem{Tak2026} Tak D, Garomsa BA, Zapaishchykova A et al. A generalizable foundation model for analysis of human brain MRI. \textit{Nat Neurosci} 2026;29(4):945--956.\\ \scriptsize{\url{https://doi.org/10.1038/s41593-026-02202-6}}
+
+\bibitem{Ma2024} Ma J, He Y, Li F et al. Segment anything in medical images. \textit{Nat Commun} 2024;15:654.\\ \scriptsize{\url{https://doi.org/10.1038/s41467-024-44824-z}}
+
+\bibitem{Pati2022} Pati S, Baid U, Edwards B et al. Federated learning enables big data for rare cancer boundary detection. \textit{Nat Commun} 2022;13:7346.\\ \scriptsize{\url{https://doi.org/10.1038/s41467-022-33407-5}}
+
+\bibitem{Saeed2023} Saeed N, Ridzuan M, Alasmawi H, Sobirov I, Yaqub M. \textit{MGMT} promoter methylation status prediction using MRI scans? An extensive experimental evaluation of deep learning models. \textit{Med Image Anal} 2023;90:102989.\\ \scriptsize{\url{https://doi.org/10.1016/j.media.2023.102989}}
+
+\bibitem{Pai2018} Pai S, Bader GD. Patient Similarity Networks for Precision Medicine. \textit{J Mol Biol} 2018;430(18):2924--2938.\\ \scriptsize{\url{https://doi.org/10.1016/j.jmb.2018.05.037}}
+
+\bibitem{MaierHein2024} Maier-Hein L, Reinke A, Godau P et al. Metrics reloaded: recommendations for image analysis validation. \textit{Nat Methods} 2024;21(2):195--212.\\ \scriptsize{\url{https://doi.org/10.1038/s41592-023-02151-z}}
+
+\bibitem{Tejani2024} Tejani AS, Klontzas ME, Gatti AA et al. Checklist for Artificial Intelligence in Medical Imaging (CLAIM): 2024 Update. \textit{Radiol Artif Intell} 2024;6(4):e240300.\\ \scriptsize{\url{https://doi.org/10.1148/ryai.240300}}
+
+\bibitem{Collins2024} Collins GS, Moons KGM, Dhiman P et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. \textit{BMJ} 2024;385:e078378.\\ \scriptsize{\url{https://doi.org/10.1136/bmj-2023-078378}}
+
+% Replace or expand with the references actually cited in your proposal
 
 \end{thebibliography}
 \end{footnotesize}
@@ -147,60 +167,59 @@ DUMMY TEXT:
 \newpage
 
 \section{Data management plan and ethical considerations}
-% 1 1/2-2 1/2 pages incl. graphics / links
+% 1.5-2.5 pages incl. graphics / links
 
 \subsection{Description of generated data and code}
 
-We will be using data from the TCGA-GBM data collection \cite{TCGA-GBM} and The University of California San Francisco Preoperative Diffuse Glioma MRI (UCSF-PDGM) collection \cite{UCSF-PDGM,Calabrese2022} provided with a CC BY 4.0 License.
+We will use curated, WHO CNS5-aligned and longitudinal glioblastoma MRI collections such as UCSF-PDGM \cite{Calabrese2022}, UPenn-GBM \cite{Bakas2022}, MU-Glioma-Post \cite{Mahmoud2025}, LUMIERE \cite{Suter2022}, and BraTS post-treatment benchmarks \cite{Correia2024} (noting that legacy collections such as TCGA-GBM \cite{TCGA-GBM} predate WHO CNS5 and contain mixed \textit{IDH} genotypes). Specify imaging/clinical formats (DICOM, NIfTI, BIDS), approximate storage volume, and generated derivative outputs (segmentation masks, radiomic tables, model weights).
 
-...
-
-DUMMY TEXT:
-%\lipsum
-\lipsum[8]
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[8]
 
 \subsection{Sharing of data and code}
 
-DUMMY TEXT:
-%\lipsum
-\lipsum[9]
+Describe how data, metadata, code, and trained models will adhere to the FAIR Guiding Principles \cite{Wilkinson2016}---using persistent identifiers (DOIs), standard formats, clear open licenses (e.g., CC BY 4.0 / MIT), and trusted repositories (GitHub/GitLab for code, Zenodo or Hugging Face for model weights, TCIA/Synapse for de-identified imaging).
+
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[9]
 
 \subsection{Ethical considerations}
 
-According to Vollmer et al. \cite{Vollmer2020} ...
-DUMMY TEXT:
-%\lipsum
-\lipsum[10]
+Address patient consent, GDPR compliance (remembering that \textit{pseudonymized} data remains personal data and 3D head MRI requires defacing/skull-stripping), Norwegian REK approval if collecting local data, algorithmic bias and global equity \cite{Kocak2025}, trustworthy human-in-the-loop deployment following \texttt{FUTURE-AI} \cite{Lekadir2025} and \cite{Vollmer2020}, and alignment with the EU AI Act (Regulation (EU) 2024/1689 \cite{Aboy2024}) and the European Health Data Space (EHDS, Regulation (EU) 2025/327).
 
+\textit{DUMMY TEXT (replace with your team's text):} \lipsum[10]
 
 \begin{footnotesize}
-\begin{thebibliography}{2}
+\begin{thebibliography}{10}
 
-\bibitem{Calabrese2022} Calabrese E, Villanueva-Meyer J, Rudie J, Rauschecker A, Baid U, Bakas S, Cha S, Mongan J, Hess, C (2022). The University of California San Francisco Preoperative Diffuse Glioma MRI (UCSF-PDGM) (Version 2) [Dataset].  The Cancer Imaging Archive.  DOI: \scriptsize{\url{https://doi.org/10.7937/tcia.bdgf-8v37}}
+\bibitem{Calabrese2022} Calabrese E, Villanueva-Meyer JE, Rudie JD et al. The University of California San Francisco Preoperative Diffuse Glioma MRI Dataset. \textit{Radiol Artif Intell} 2022;4(6):e220058. TCIA collection: \scriptsize{\url{https://www.cancerimagingarchive.net/collection/ucsf-pdgm/}} (DOI: \url{https://doi.org/10.1148/ryai.220058})
 
-\bibitem{TCGA-GBM} The TCGA-GBM data collection. Accessed on 01/05/2026.\\ \scriptsize{\url{https://wiki.cancerimagingarchive.net/pages/viewpage.action?pageId=1966258}}
+\bibitem{Bakas2022} Bakas S, Sako C, Akbari H et al. The University of Pennsylvania glioblastoma (UPenn-GBM) cohort: advanced MRI, clinical, genomics, \& radiomics. \textit{Sci Data} 2022;9:453. TCIA collection: \scriptsize{\url{https://www.cancerimagingarchive.net/collection/upenn-gbm/}} (DOI: \url{https://doi.org/10.1038/s41597-022-01560-7})
 
-\bibitem{UCSF-PDGM} The University of California San Francisco Preoperative Diffuse Glioma MRI (UCSF-PDGM) data collection. Accessed on 01/05/2026.\\ 
-\scriptsize{\url{https://wiki.cancerimagingarchive.net/pages/viewpage.action?pageId=119705830}}
+\bibitem{Mahmoud2025} Mahmoud E, Gass J, Dhemesh Y et al. MU-Glioma Post: A comprehensive dataset of automated MR multi-sequence segmentation and clinical features. \textit{Sci Data} 2025;12:1847. TCIA collection: \scriptsize{\url{https://www.cancerimagingarchive.net/collection/mu-glioma-post/}} (DOI: \url{https://doi.org/10.1038/s41597-025-06011-7})
 
-\bibitem{Vollmer2020} Vollmer S, Mateen BA, Bohner G et al. Machine learning and artificial intelligence research for patient benefit: 20 critical questions on transparency, replicability, ethics, and effectiveness. BMJ 2020;368:l6927. \\
-\scriptsize{\url{https://www.bmj.com/content/368/bmj.l6927}}
+\bibitem{Suter2022} Suter Y, Knecht U, Valenzuela W et al. The LUMIERE dataset: Longitudinal Glioblastoma MRI with expert RANO evaluation. \textit{Sci Data} 2022;9:768.\\ \scriptsize{\url{https://doi.org/10.1038/s41597-022-01881-7}}
 
-% Add references being used
+\bibitem{Correia2024} Correia de Verdier M, Saluja R, Gagnon L et al. The 2024 Brain Tumor Segmentation (BraTS) Challenge: Glioma Segmentation on Post-treatment MRI. \textit{arXiv} 2024.\\ \scriptsize{\url{https://arxiv.org/abs/2405.18368}}
+
+\bibitem{TCGA-GBM} The Cancer Genome Atlas Glioblastoma Multiforme (TCGA-GBM) Collection. The Cancer Imaging Archive (accessed December 2026).\\ \scriptsize{\url{https://www.cancerimagingarchive.net/collection/tcga-gbm/}} (DOI: \url{https://doi.org/10.7937/K9/TCIA.2016.RNYFUYE9})
+
+\bibitem{Wilkinson2016} Wilkinson MD, Dumontier M, Aalbersberg IJ et al. The FAIR Guiding Principles for scientific data management and stewardship. \textit{Sci Data} 2016;3:160018.\\ \scriptsize{\url{https://doi.org/10.1038/sdata.2016.18}}
+
+\bibitem{Vollmer2020} Vollmer S, Mateen BA, Bohner G et al. Machine learning and artificial intelligence research for patient benefit: 20 critical questions on transparency, replicability, ethics, and effectiveness. \textit{BMJ} 2020;368:l6927.\\ \scriptsize{\url{https://doi.org/10.1136/bmj.l6927}}
+
+\bibitem{Lekadir2025} Lekadir K, Frangi AF, Porras AR et al. FUTURE-AI: international consensus guideline for trustworthy and deployable artificial intelligence in healthcare. \textit{BMJ} 2025;388:e081554.\\ \scriptsize{\url{https://doi.org/10.1136/bmj-2024-081554}}
+
+\bibitem{Kocak2025} Ko\c{c}ak B, Ponsiglione A, Stanzione A et al. Bias in artificial intelligence for medical imaging: fundamentals, detection, avoidance, mitigation, challenges, ethics, and prospects. \textit{Diagn Interv Radiol} 2025;31(2):75--88.\\ \scriptsize{\url{https://doi.org/10.4274/dir.2024.242854}}
+
+\bibitem{Aboy2024} Aboy M, Minssen T, Vayena E. Navigating the EU AI Act: Implications for regulated digital medical products. \textit{npj Digit Med} 2024;7:237.\\ \scriptsize{\url{https://doi.org/10.1038/s41746-024-01232-3}}
+
+% Replace or expand with the references actually cited in your DMP & Ethics section
 
 \end{thebibliography}
 \end{footnotesize}
 
+\vspace{4mm}
+\section*{AI Provenance Declaration \textnormal{\small (Mandatory; excluded from page limits)}}
+
+\textit{Adapt to your team's actual workflow before submission:} During preparation of this proposal, our team used [Tool/Model(s), e.g., UiB Chat / Claude / ChatGPT / Elicit] in \textit{Centaur/Cyborg} mode for [e.g., literature screening, LaTeX table formatting, and English language editing; representative prompts/context: \ldots]. All scientific design choices, clinical reasoning, and text were authored and reviewed by the team, and every reference was verified directly against its primary DOI. \textit{(Or state explicitly: No AI tools were used in preparing this report.)}
+
 \end{document}
-
-
-
-
-
-
-
-
-
-
-
-
