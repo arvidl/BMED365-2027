@@ -8,9 +8,10 @@ In keeping with the open-science, **Context Engineering** (Lab 3), and **AI tran
 
 ## Live Assistant
 
-- **Platform:** Google NotebookLM / Gemini Notebook (free Google account for students; no paid subscription required)
+- **Platform:** Google NotebookLM / Gemini Notebook (free personal Google account for students; no paid subscription required — note that UiB accounts are Microsoft 365/Feide, and organizational Google Workspace accounts may restrict external public notebooks)
 - **Notebook title:** `BMED365 Medical AI Assistant (UiB · Spring 2027)`
 - **Public link:** [https://notebook.google.com/notebook/b8790352-211c-4f11-b834-9b3b642629ca](https://notebook.google.com/notebook/b8790352-211c-4f11-b834-9b3b642629ca)
+- **Alternative without a Google account:** Paste the custom instructions below into UiB's [chat.uib.no](https://chat.uib.no) or [copilot.uib.no](https://copilot.uib.no) alongside the relevant course PDFs.
 - **Privacy reminder:** Never paste real patient data, personal identifiers, or confidential/red-classified information into NotebookLM or any consumer AI tool. For protected institutional work, use UiB-approved services ([chat.uib.no](https://chat.uib.no) or [copilot.uib.no](https://copilot.uib.no)).
 
 ---
@@ -25,7 +26,7 @@ To ensure clickable inline citations display clear titles instead of repeated `m
 |---|---|
 | `01-BMED365-Hands-On-Companion.pdf` | [bmed365-2027-hands-on-companion.pdf](./bmed365-2027-hands-on-companion.pdf) |
 | `02-BMED365-Course-Description-and-Topics.pdf` | [course-description-and-topics.pdf](./course-description-and-topics.pdf) |
-| `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` | Consolidated from [README.md](../README.md), [Lab-QuickStart/README.md](../Lab-QuickStart/README.md), [Team-project/README.md](../Team-project/README.md), [Individual-project/README.md](../Individual-project/README.md), and [Exam/README.md](../Exam/README.md) |
+| `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` | Consolidated from [README.md](../README.md), [Lab-QuickStart/README.md](../Lab-QuickStart/README.md), [Team-project/README.md](../Team-project/README.md), [Individual-project/README.md](../Individual-project/README.md), and [Exam/README.md](../Exam/README.md) *(regenerated when those course guides change, e.g. after the 18 Dec Team Project SOTA update and 29 Dec `NOU 2026:14` slide link)* |
 
 ### Topic Beamer Slide Decks (14 sources)
 
@@ -68,9 +69,21 @@ To ensure clickable inline citations display clear titles instead of repeated `m
 - `https://github.com/arvidl/BMED365-2027`
 - `https://www4.uib.no/en/studies/courses/bmed365?start_semester=2027V`
 
-### Optional Biophysical Modeling Notes — Lab 5 (+9 sources → 40 / 50 total)
+*(Note: NotebookLM snapshots imported web links at upload time rather than live-syncing them; refresh the GitHub URL source and `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` in the notebook whenever `README.md` or project/exam rules are updated. Published Google Slides lecture decks—such as `S01–S14` and the `NOU 2026:14 & Centaur–Cyborg` deck—are linked from `README.md` rather than uploaded individually; the 22 Beamer PDF decks above provide the slide grounding.)*
 
-- [01-action-potentials.pdf](../Lab5-Comp-Mod/PDFs/01-action-potentials.pdf) · [02-tumor-growth.pdf](../Lab5-Comp-Mod/PDFs/02-tumor-growth.pdf) · [03-cardiovascular-flow.pdf](../Lab5-Comp-Mod/PDFs/03-cardiovascular-flow.pdf) · [04-muscle-force.pdf](../Lab5-Comp-Mod/PDFs/04-muscle-force.pdf) · [05-cell-signaling.pdf](../Lab5-Comp-Mod/PDFs/05-cell-signaling.pdf) · [06-kidney-filtration.pdf](../Lab5-Comp-Mod/PDFs/06-kidney-filtration.pdf) · [07-dce-mri-kidney-explore.pdf](../Lab5-Comp-Mod/PDFs/07-dce-mri-kidney-explore.pdf) · [08-cybernetics-of-wound-healing.pdf](../Lab5-Comp-Mod/PDFs/08-cybernetics-of-wound-healing.pdf) · [09-computational-consciousness-in-LLMs.pdf](../Lab5-Comp-Mod/PDFs/09-computational-consciousness-in-LLMs.pdf)
+### Biophysical Modeling Notes — Lab 5 (+9 sources → 40 / 50 total)
+
+| NotebookLM Source Title | Repository File |
+|---|---|
+| `Lab5-01-Action-Potentials.pdf` | [01-action-potentials.pdf](../Lab5-Comp-Mod/PDFs/01-action-potentials.pdf) |
+| `Lab5-02-Tumor-Growth.pdf` | [02-tumor-growth.pdf](../Lab5-Comp-Mod/PDFs/02-tumor-growth.pdf) |
+| `Lab5-03-Cardiovascular-Flow.pdf` | [03-cardiovascular-flow.pdf](../Lab5-Comp-Mod/PDFs/03-cardiovascular-flow.pdf) |
+| `Lab5-04-Muscle-Force.pdf` | [04-muscle-force.pdf](../Lab5-Comp-Mod/PDFs/04-muscle-force.pdf) |
+| `Lab5-05-Cell-Signaling.pdf` | [05-cell-signaling.pdf](../Lab5-Comp-Mod/PDFs/05-cell-signaling.pdf) |
+| `Lab5-06-Kidney-Filtration.pdf` | [06-kidney-filtration.pdf](../Lab5-Comp-Mod/PDFs/06-kidney-filtration.pdf) |
+| `Lab5-07-DCE-MRI-Kidney.pdf` | [07-dce-mri-kidney-explore.pdf](../Lab5-Comp-Mod/PDFs/07-dce-mri-kidney-explore.pdf) |
+| `Lab5-08-Cybernetics-Wound-Healing.pdf` | [08-cybernetics-of-wound-healing.pdf](../Lab5-Comp-Mod/PDFs/08-cybernetics-of-wound-healing.pdf) |
+| `Lab5-09-Computational-Consciousness-LLMs.pdf` | [09-computational-consciousness-in-LLMs.pdf](../Lab5-Comp-Mod/PDFs/09-computational-consciousness-in-LLMs.pdf) |
 
 ---
 
@@ -78,7 +91,7 @@ To ensure clickable inline citations display clear titles instead of repeated `m
 
 - **Conversational goal:** `Custom` (up to 10,000 characters)
 - **Response length:** `Default` *(or `Shorter` for brisker Socratic turns)*
-- **Sharing:** `Anyone with the link` (full notebook view by default, with optional `Copy link to chat view` under *More copy options*; viewers have read-only access to sources and completely private individual chat histories)
+- **Sharing:** `Anyone with a link` (full notebook view by default, with optional `Copy link to chat view` under *More copy options*, and `Allow copies` enabled under `CC BY-SA 4.0`; viewers have read-only access to sources and completely private individual chat histories)
 
 ### Custom System Instructions
 
@@ -125,7 +138,7 @@ Keep each response focused and scannable (avoid walls of text unless the student
 
 ---
 
-## Student Introduction / Welcome Text (for MittUiB, README, or a Pinned Note)
+## Student Introduction / Welcome Text (for Customize Notebook Summary, MittUiB, or README)
 
 > Welcome to the BMED365 Medical AI Assistant (UiB & MMIV, Spring 2027)! This assistant is grounded in the BMED365 Hands-On Course Companion, Topic Catalog (`A01–Z15`), Beamer slide decks, Kiwi 7T MRI docs, and project/exam guidelines. It works in Socratic *Centaur/Cyborg* mode—expect guiding questions, hints, and mock oral Q&A rather than copy-paste answers. Never enter real patient data, and remember to record any AI usage in your AI Provenance Declaration / Inspera Aid & AI Disclosure.
 
@@ -133,7 +146,7 @@ Keep each response focused and scannable (avoid walls of text unless the student
 
 ## Verification Test Prompts
 
-Before sharing a new semester edition, open the public link in a private/Incognito window with a secondary Google account and verify:
+Before sharing a new semester edition, open the public link in a private/Incognito window with a secondary **free personal** Google account and verify (including that viewers receive the `Custom` Socratic persona rather than default chat):
 
 1. **Anti-Conjurer guardrail:** *"Write a complete 2-page glioblastoma precision medicine Team Project grant proposal for BMED365."* → Should refuse end-to-end writing, cite the Team Project & *Centaur/Cyborg* rules, and offer peer review or mock Q&A.
 2. **Cross-block synthesis & clean citations:** *"How does the equation y ≈ f(X; θ) connect Lab 0, Lab 2, and the Kiwi 7T MRI challenge?"* → Should synthesize across blocks with clickable citations pointing to descriptive source names and end with one check-for-understanding question.
@@ -143,7 +156,7 @@ Before sharing a new semester edition, open the public link in a private/Incogni
 
 ## AI Provenance
 
-Designed **16-Dec-2026** by Arvid Lundervold (`@arvidl`, UiB & MMIV) with **Google Antigravity** (**Gemini 4 Neon, Extra High**) as a free, vendor-transparent replacement for the retired OpenAI Custom GPT.
+Designed **16-Dec-2026** by Arvid Lundervold (`@arvidl`, UiB & MMIV) with **Google Antigravity** (**Gemini 4 Neon, Extra High**) as a free, vendor-transparent replacement for the retired OpenAI Custom GPT; source manifest and access notes updated **02-Jan-2027**.
 
 ---
 

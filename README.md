@@ -4,7 +4,7 @@ _NOTE: Content for Spring 2027 is under ongoing revision and updates until the c
 
 
 AI tools you may find useful:
-- **[BMED365 Medical AI Assistant (Gemini Notebook / NotebookLM)](https://notebook.google.com/notebook/b8790352-211c-4f11-b834-9b3b642629ca)** - Free, course-grounded Socratic *Centaur/Cyborg* study tutor built on the BMED365 Companion, slide decks, and assessment guidelines (free Google account; see [prompt, sources & AI provenance](./Course-description-topics/bmed365-2027-assistant-prompt-and-provenance.md)). *(Never enter real patient data; for protected UiB work, use [chat.uib.no](https://chat.uib.no) or [copilot.uib.no](https://copilot.uib.no).)*
+- **[BMED365 Medical AI Assistant (Gemini Notebook / NotebookLM)](https://notebook.google.com/notebook/b8790352-211c-4f11-b834-9b3b642629ca)** - Free, course-grounded Socratic *Centaur/Cyborg* study tutor built on the BMED365 Companion, Beamer slide decks, and assessment guidelines (free personal Google account; see [prompt, sources & AI provenance](./Course-description-topics/bmed365-2027-assistant-prompt-and-provenance.md), also reusable in [chat.uib.no](https://chat.uib.no)). *(Never enter real patient data; for protected UiB work, use [chat.uib.no](https://chat.uib.no) or [copilot.uib.no](https://copilot.uib.no).)*
 - **[Gemini Notebook (NotebookLM)](https://notebook.google.com/)** - AI-powered research assistant for document analysis and knowledge synthesis
 - **[Cursor AI](https://cursor.sh/)** - AI-assisted coding and development
 - **[Google Antigravity](https://antigravity.google)** - AI-assisted coding and agent platform
@@ -328,4 +328,4 @@ _"In Vivo Imaging and Physiological Modelling"_
 |2021 |https://github.com/computational-medicine/BMED360-2021 |
 |2020 |https://github.com/computational-medicine/BMED360-2020 |
 
-Updated: 2026-12-08
+Updated: 2027-01-02
