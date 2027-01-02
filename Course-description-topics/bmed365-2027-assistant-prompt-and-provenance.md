@@ -20,13 +20,15 @@ In keeping with the open-science, **Context Engineering** (Lab 3), and **AI tran
 
 To ensure clickable inline citations display clear titles instead of repeated `main.pdf` filenames, each Beamer deck is uploaded with a descriptive source title:
 
-### Core Course Guides & Rules (3 sources)
+### Core Course Guides & Rules (5 sources)
 
-| NotebookLM Source Title | Repository File |
+| NotebookLM Source Title | Repository File / Source |
 |---|---|
 | `01-BMED365-Hands-On-Companion.pdf` | [bmed365-2027-hands-on-companion.pdf](./bmed365-2027-hands-on-companion.pdf) |
 | `02-BMED365-Course-Description-and-Topics.pdf` | [course-description-and-topics.pdf](./course-description-and-topics.pdf) |
-| `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` | Consolidated from [README.md](../README.md), [Lab-QuickStart/README.md](../Lab-QuickStart/README.md), [Team-project/README.md](../Team-project/README.md), [Individual-project/README.md](../Individual-project/README.md), and [Exam/README.md](../Exam/README.md) *(regenerated when those course guides change, e.g. after the 18 Dec Team Project SOTA update and 29 Dec `NOU 2026:14` slide link)* |
+| `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` | Consolidated from [README.md](../README.md), [Lab-QuickStart/README.md](../Lab-QuickStart/README.md), [Team-project/README.md](../Team-project/README.md), [Individual-project/README.md](../Individual-project/README.md), and [Exam/README.md](../Exam/README.md) *(refreshed 02 Jan 2027 with the 18 Dec Team Project SOTA update and 29 Dec `NOU 2026:14` link)* |
+| `04-BMED365-NOU-2026-14-Centaur-Cyborg-Slides.pdf` | PDF export of [NOU 2026:14 & Centaur–Cyborg Expectations (Google Slides)](https://docs.google.com/presentation/d/e/2PACX-1vR-kgCJaCF006yaMXmSBjL9cR86u6_za9YQ918mlnW-CFfjRfqGEnJqsufMv48goWWRMTCgRj1kyiRx/pub?start=false&loop=false&delayms=3000) |
+| `05-BMED365-Team-Project-LaTeX-Template.pdf` | [BMED365_2027_project_team_k.pdf](../Team-project/latex-template/BMED365_2027_project_team_k.pdf) |
 
 ### Topic Beamer Slide Decks (14 sources)
 
@@ -69,9 +71,9 @@ To ensure clickable inline citations display clear titles instead of repeated `m
 - `https://github.com/arvidl/BMED365-2027`
 - `https://www4.uib.no/en/studies/courses/bmed365?start_semester=2027V`
 
-*(Note: NotebookLM snapshots imported web links at upload time rather than live-syncing them; refresh the GitHub URL source and `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` in the notebook whenever `README.md` or project/exam rules are updated. Published Google Slides lecture decks—such as `S01–S14` and the `NOU 2026:14 & Centaur–Cyborg` deck—are linked from `README.md` rather than uploaded individually; the 22 Beamer PDF decks above provide the slide grounding.)*
+*(Note: NotebookLM snapshots imported web links at upload time rather than live-syncing them; refresh the GitHub URL source and `03-BMED365-Pedagogy-Projects-and-Exam-Rules.txt` in the notebook whenever `README.md` or project/exam rules are updated. Other published Google Slides lecture decks—such as `S01–S14`—are linked from `README.md` rather than uploaded individually; the 22 Beamer PDF decks plus the `NOU 2026:14` PDF above provide the slide grounding.)*
 
-### Biophysical Modeling Notes — Lab 5 (+9 sources → 40 / 50 total)
+### Biophysical Modeling Notes — Lab 5 (+9 sources → 42 / 50 total)
 
 | NotebookLM Source Title | Repository File |
 |---|---|
@@ -91,6 +93,7 @@ To ensure clickable inline citations display clear titles instead of repeated `m
 
 - **Conversational goal:** `Custom` (up to 10,000 characters)
 - **Response length:** `Default` *(or `Shorter` for brisker Socratic turns)*
+- **Custom notebook summary (`Creator Notes`):** Configured via `Customize notebook → Set custom notebook summary` with the Student Introduction / Welcome Text below.
 - **Sharing:** `Anyone with a link` (full notebook view by default, with optional `Copy link to chat view` under *More copy options*, and `Allow copies` enabled under `CC BY-SA 4.0`; viewers have read-only access to sources and completely private individual chat histories)
 
 ### Custom System Instructions
